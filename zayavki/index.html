@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заявки без потерь — заявка с сайта сразу у менеджера (демо)</title>
+<meta name="description" content="Заявка с сайта за минуту приходит менеджеру в Telegram с кратким разбором и сама записывается в таблицу. Демо для кухонь, потолков, ремонта, клининга, окон и мебели.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#1d2125;--muted:#646c74;--rule:#dadee2;--soft:#f2f4f6;--acc:#2546b8;--acc-soft:#e9eefb;--ok:#1f7a4d;--warn:#b3541e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.demo{background:var(--soft);color:var(--muted);font-size:13px;padding:8px 20px;text-align:center}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:600;font-size:18px}
+.brand span{color:var(--muted);font-weight:400}
+header a{color:var(--ink);text-decoration:none;font-weight:500}
+h1{font-weight:600;font-size:clamp(26px,5vw,38px);line-height:1.15;letter-spacing:-.01em;margin:32px 0 8px;max-width:22ch}
+.sub{color:var(--muted);margin:0 0 24px;max-width:62ch}
+h2{font-size:20px;font-weight:600;margin:0 0 6px}
+
+.tabs{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:6px;overflow:hidden;width:max-content;max-width:100%}
+.tabs button{appearance:none;border:0;border-left:1px solid var(--rule);background:#fff;padding:9px 14px;font:500 14px "IBM Plex Sans",sans-serif;color:var(--ink);cursor:pointer}
+.tabs button:first-child{border-left:0}
+.tabs button[aria-pressed=true]{background:var(--acc-soft);box-shadow:inset 0 -2px 0 var(--acc)}
+
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px;align-items:start}
+.cap{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+
+/* форма клиента */
+.site{border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.site .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+.site .bar i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.site form{padding:20px}
+.site h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.site p.s{margin:0 0 16px;color:var(--muted);font-size:14px}
+label.f{display:block;font-size:14px;font-weight:500;margin:12px 0 4px}
+input[type=text],input[type=tel],textarea{width:100%;border:1px solid var(--rule);border-radius:6px;padding:10px 12px;font:400 16px "IBM Plex Sans",sans-serif;color:var(--ink);background:#fff}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:14px 0}
+.chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.chk a{color:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{appearance:none;border:0;display:inline-block;padding:13px 18px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn:hover{background:#1d3a9c}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--rule)}
+.btn.ghost:hover{background:var(--soft)}
+.err{color:var(--warn);font-size:13px;min-height:1em;margin:8px 0 0}
+.hp{position:absolute;left:-9999px}
+
+/* путь заявки */
+.steps{list-style:none;margin:0 0 14px;padding:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:14px;color:var(--muted)}
+.steps li b{font-weight:500;color:var(--muted)}
+.steps li.on{color:var(--ink)}
+.steps li.on b{color:var(--ok)}
+
+/* Telegram */
+.tg{border:1px solid var(--rule);border-radius:8px;background:var(--soft);padding:14px}
+.tg .who{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.msg{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:14px;font-size:14px;min-height:120px}
+.msg.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}
+.msg .t{font-weight:600;margin-bottom:8px}
+.msg dl{display:grid;grid-template-columns:110px 1fr;gap:4px 10px;margin:0}
+.msg dt{color:var(--muted)}
+.msg dd{margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;border:1px solid currentColor}
+.tag.hot{color:var(--warn)}
+.tag.norm{color:var(--ok)}
+.msg .orig{margin-top:10px;padding-top:10px;border-top:1px dashed var(--rule);color:var(--muted);font-size:13px}
+.msg .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.msg .acts span{border:1px solid var(--rule);border-radius:6px;padding:5px 10px;font-size:13px}
+
+/* таблица */
+.sheet{margin-top:40px}
+.tscroll{overflow-x:auto;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--soft);font-weight:500;color:var(--muted);font-size:13px}
+tr.new td{background:var(--acc-soft)}
+td.num{color:var(--muted)}
+td:nth-child(4){white-space:nowrap}
+
+/* было/стало */
+.cmp{margin-top:48px}
+.cmp table{min-width:0}
+.cmp td:first-child{color:var(--muted);width:34%}
+.cmp td:nth-child(2){width:33%}
+.cmp td:nth-child(3){font-weight:500}
+
+/* цены */
+.price{margin-top:48px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin-top:14px}
+.plan{padding:20px;border-left:1px solid var(--rule)}
+.plan:first-child{border-left:0}
+.plan.main{box-shadow:inset 0 3px 0 var(--acc)}
+.plan h3{margin:0;font-size:16px;font-weight:600}
+.plan .p{font-size:26px;font-weight:600;margin:8px 0 2px;letter-spacing:-.01em}
+.plan .m{font-size:13px;color:var(--muted);margin:0 0 12px}
+.plan ul{margin:0;padding-left:18px;font-size:14px}
+.plan li{margin:4px 0}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0;max-width:72ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+.faq{margin-top:48px;max-width:760px}
+.faq details{border-top:1px solid var(--rule);padding:12px 0}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;font-weight:500}
+.faq p{margin:8px 0 0;color:var(--muted)}
+
+footer{margin-top:56px;padding:20px 0 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+
+@media (max-width:820px){
+ .stage{grid-template-columns:1fr}
+ .plans{grid-template-columns:1fr}
+ .plan{border-left:0;border-top:1px solid var(--rule)}
+ .plan:first-child{border-top:0}
+ .msg dl{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Демонстрация для владельцев бизнеса. Форма ниже ничего никуда не отправляет — всё происходит прямо на этой странице.</div>
+<div class="wrap">
+<header>
+  <div class="brand">Axiom <span>· сайты, боты, автоматизация</span></div>
+  <a href="https://wa.me/79256880017">WhatsApp</a>
+</header>
+
+<h1>Заявка с сайта — у менеджера за минуту, уже разобранная</h1>
+<p class="sub">Клиент оставил заявку → менеджеру в Telegram приходит короткая сводка: что нужно, насколько срочно, какой бюджет и что сделать дальше. Заявка сама записывается в таблицу. Никто не переписывает руками и ничего не теряется.</p>
+
+<div class="tabs" role="group" aria-label="Ниша" id="tabs"></div>
+
+<div class="stage">
+  <div>
+    <p class="cap">1. Форма на вашем сайте</p>
+    <div class="site">
+      <div class="bar"><i></i><i></i><i></i><span id="domain">ваш-сайт.ru</span></div>
+      <form id="form" novalidate>
+        <h3 id="fTitle">Оставьте заявку</h3>
+        <p class="s" id="fSub">Перезвоним и ответим на вопросы</p>
+        <label class="f" for="name">Имя</label>
+        <input type="text" id="name" autocomplete="off">
+        <label class="f" for="phone">Телефон</label>
+        <input type="tel" id="phone" autocomplete="off">
+        <label class="f" for="text">Что нужно?</label>
+        <textarea id="text"></textarea>
+        <input class="hp" type="text" tabindex="-1" aria-hidden="true" id="hp" autocomplete="off">
+        <label class="chk"><input type="checkbox" id="pd"> <span>Согласен на обработку персональных данных по <a href="soglasie.html" target="_blank">согласию</a> и <a href="privacy.html" target="_blank">политике</a></span></label>
+        <div class="row">
+          <button class="btn" type="submit">Отправить заявку</button>
+          <button class="btn ghost" type="button" id="another">Другой пример</button>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <p class="cap">2. Что видит менеджер</p>
+    <ol class="steps" id="steps">
+      <li data-s="0"><b>—</b>Заявка принята, проверка на спам</li>
+      <li data-s="1"><b>—</b>Нейросеть разобрала текст</li>
+      <li data-s="2"><b>—</b>Строка добавлена в таблицу</li>
+      <li data-s="3"><b>—</b>Сообщение менеджеру в Telegram</li>
+    </ol>
+    <div class="tg">
+      <div class="who"><span>Telegram · бот «Заявки»</span><span id="tgTime"></span></div>
+      <div class="msg empty" id="msg">Отправьте заявку слева — здесь появится сообщение для менеджера</div>
+    </div>
+  </div>
+</div>
+
+<section class="sheet">
+  <p class="cap">3. Таблица заявок (Google Таблица или Яндекс Таблицы)</p>
+  <div class="tscroll">
+    <table>
+      <thead><tr><th>№</th><th>Дата</th><th>Имя</th><th>Телефон</th><th>Что нужно</th><th>Срочность</th><th>Бюджет</th><th>Статус</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="cmp">
+  <h2>Было и стало</h2>
+  <div class="tscroll" style="margin-top:12px">
+    <table>
+      <thead><tr><th></th><th>Сейчас у многих</th><th>С автоматизацией</th></tr></thead>
+      <tbody>
+        <tr><td>Когда менеджер узнаёт о заявке</td><td>Когда заглянет в почту — через час-два</td><td>Через минуту, уведомление в телефоне</td></tr>
+        <tr><td>Что он видит</td><td>Сырой текст, надо вчитываться</td><td>Суть, срочность, бюджет, следующий шаг</td></tr>
+        <tr><td>Учёт заявок</td><td>Переписывают в таблицу руками или не ведут</td><td>Строка добавляется сама</td></tr>
+        <tr><td>Заявку никто не взял</td><td>Клиент ушёл к конкуренту</td><td>Через 15 минут напоминание руководителю</td></tr>
+        <tr><td>Итоги за месяц</td><td>Непонятно, сколько было заявок</td><td>Всё в таблице: сколько пришло, сколько в работе</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <h2>Стоимость</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3>Заявки в Telegram</h3>
+      <div class="p">5 900 ₽</div>
+      <p class="m">разово, запуск 1–2 дня</p>
+      <ul><li>Форма сайта → Telegram менеджеру</li><li>Запись в таблицу</li><li>Защита от спама</li><li>Согласие на ПДн в форме</li></ul>
+    </div>
+    <div class="plan main">
+      <h3>С разбором нейросетью</h3>
+      <div class="p">11 900 ₽</div>
+      <p class="m">разово, запуск 2–3 дня</p>
+      <ul><li>Всё из первого пакета</li><li>Краткая суть, срочность, бюджет</li><li>Подсказка менеджеру, что ответить</li><li>Напоминание, если заявку не взяли за 15 минут</li></ul>
+    </div>
+    <div class="plan">
+      <h3>Поддержка</h3>
+      <div class="p">1 900 ₽/мес</div>
+      <p class="m">по желанию, отменить можно в любой момент</p>
+      <ul><li>Слежу, чтобы всё работало</li><li>Правки полей и текстов</li><li>Отчёт по заявкам раз в месяц</li></ul>
+    </div>
+  </div>
+  <p class="note"><b style="color:var(--ink);font-weight:500">Нет сайта или он устарел?</b> Сайт с формой + заявки с разбором нейросетью — 15 900 ₽ вместо 17 900 ₽ по отдельности. Первый месяц поддержки — в подарок.</p>
+  <p class="note">Подключаю к вашему сайту, Тильде, форме ВКонтакте или Авито-ссылке. Нейросеть — YandexGPT, данные клиентов не уходят за границу. Оплата: 30% перед началом, остальное после того, как первая настоящая заявка пришла вам в Telegram.</p>
+  <div class="cta">
+    <a class="btn" href="https://wa.me/79256880017?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%C2%AB%D0%97%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8%20%D0%B1%D0%B5%D0%B7%20%D0%BF%D0%BE%D1%82%D0%B5%D1%80%D1%8C%C2%BB">Написать в WhatsApp</a>
+    <a class="btn ghost" href="https://t.me/mellchika">Telegram</a>
+    <a class="btn ghost" href="../portfolio/">Другие работы</a>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Вопросы</h2>
+  <details><summary>У меня сайт на Тильде / конструкторе — получится?</summary><p>Да. Подключаю через вебхук формы. На сайте ничего не ломается, дизайн не меняется.</p></details>
+  <details><summary>Сайта нет, заявки идут из ВКонтакте и Авито</summary><p>Можно сделать короткую страницу с формой и ставить её ссылкой в профили, или подключить заявки из формы ВКонтакте.</p></details>
+  <details><summary>Нейросеть будет сама отвечать клиентам?</summary><p>В этих пакетах — нет: она помогает менеджеру, а отвечает человек. Ответы клиенту от имени бота можно сделать отдельно, когда увидите, как работает разбор.</p></details>
+  <details><summary>А если что-то сломается?</summary><p>Если что-то не работает по моей вине, исправляю бесплатно. С поддержкой я сам замечу сбой и починю.</p></details>
+  <details><summary>Что с законом о персональных данных?</summary><p>В форме отдельная галочка согласия и ссылки на документы, данные хранятся у вас (ваша таблица и ваш Telegram). Уведомление в Роскомнадзор подаёт владелец сайта — подскажу, как это сделать.</p></details>
+</section>
+
+<footer>Демо-страница Axiom. Компании в примерах вымышленные, разбор на этой странице упрощён — в рабочей версии текст читает нейросеть.
+  <div style="margin-top:8px"><a href="privacy.html">Политика конфиденциальности</a> · <a href="soglasie.html">Согласие на обработку персональных данных</a></div>
+</footer>
+</div>
+
+<script>
+var N={
+ kuhni:{l:"Кухни",d:"kuhni-na-zakaz.ru",t:"Расчёт кухни",s:"Пришлём расчёт и запишем на замер",ex:[
+  {n:"Ольга",p:"+7 912 345-67-80",x:"Здравствуйте, нужна угловая кухня примерно 3,2 на 1,8, фасады светлые матовые, столешница под камень. Ремонт заканчиваем через две недели, хотелось бы замер на этой неделе. Бюджет до 350 тыс.",a:"Угловая кухня 3,2×1,8 м, светлые матовые фасады, столешница под камень",u:1,b:"до 350 000 ₽",nx:"Записать на замер на этой неделе"},
+  {n:"Дмитрий",p:"+7 927 111-22-33",x:"сколько стоит замер кухни? и есть ли рассрочка",a:"Спрашивает цену замера и рассрочку",u:0,b:"не указан",nx:"Назвать цену замера и условия рассрочки"},
+  {n:"Марина",p:"+7 903 555-10-20",x:"Добрый день! У меня уже есть проект кухни от другой фирмы, можете посчитать по нему? Пришлю файл. Срочности нет, переезд весной.",a:"Есть готовый проект, просит посчитать по нему",u:0,b:"не указан",nx:"Попросить файл проекта в WhatsApp"}]},
+ potolki:{l:"Потолки",d:"potolki-gorod.ru",t:"Бесплатный замер",s:"Замерщик приедет с образцами",ex:[
+  {n:"Алексей",p:"+7 917 222-33-44",x:"Нужен натяжной потолок в зал 18 м2 и спальню 12 м2, матовый белый, в зал 6 светильников. Можно завтра замер после 18?",a:"2 комнаты: зал 18 м² и спальня 12 м², матовый белый, 6 светильников",u:1,b:"не указан",nx:"Подтвердить замер завтра после 18:00"},
+  {n:"Ирина",p:"+7 960 444-55-66",x:"Сколько будет стоить потолок в ванную 4 квадрата? Затопили соседи, нужно срочно",a:"Ванная 4 м², после затопления",u:1,b:"не указан",nx:"Перезвонить сейчас, назвать цену за 4 м²"},
+  {n:"Сергей",p:"+7 909 777-88-99",x:"Интересует парящий потолок с подсветкой, пока просто прицениваюсь",a:"Парящий потолок с подсветкой, прицениваются",u:0,b:"не указан",nx:"Отправить примеры работ и цену за м²"}]},
+ remont:{l:"Ремонт",d:"remont-pro.ru",t:"Смета на ремонт",s:"Посчитаем стоимость и сроки",ex:[
+  {n:"Анна",p:"+7 915 101-20-30",x:"Купили однушку 38 м2 во вторичке, нужен ремонт под ключ: электрика, сантехника, стены, полы. Хотим заехать к марту. Бюджет около 1,2 млн",a:"Ремонт под ключ, 1-комн. 38 м², вторичка, заезд к марту",u:0,b:"≈ 1 200 000 ₽",nx:"Назначить осмотр квартиры"},
+  {n:"Павел",p:"+7 937 303-40-50",x:"Нужно положить плитку в ванной, 6 м2 пол и стены, плитка уже куплена. Когда можете?",a:"Укладка своей плитки в ванной, ~6 м²",u:1,b:"не указан",nx:"Предложить ближайшую дату и цену за м²"},
+  {n:"Елена",p:"+7 926 600-70-80",x:"Сколько стоит покраска стен в комнате 15 метров?",a:"Покраска стен, комната 15 м²",u:0,b:"не указан",nx:"Назвать цену, спросить про высоту и состояние стен"}]},
+ kliner:{l:"Клининг",d:"chisto-dom.ru",t:"Заказать уборку",s:"Приедем в удобное время",ex:[
+  {n:"Наталья",p:"+7 919 909-10-11",x:"Нужна уборка после ремонта, квартира 65 м2, 2 санузла, окна тоже помыть. Желательно в субботу",a:"Уборка после ремонта, 65 м², 2 санузла + окна",u:1,b:"не указан",nx:"Подтвердить субботу, назвать цену"},
+  {n:"Олег",p:"+7 999 120-30-40",x:"Регулярная уборка офиса 120 м2, 2 раза в неделю, вечером. Пришлите коммерческое",a:"Регулярная уборка офиса 120 м², 2 раза в неделю вечером",u:0,b:"не указан",nx:"Отправить коммерческое предложение"},
+  {n:"Ксения",p:"+7 985 500-60-70",x:"химчистка дивана сколько стоит? угловой",a:"Химчистка углового дивана",u:0,b:"не указан",nx:"Назвать цену, предложить дату"}]},
+ okna:{l:"Окна",d:"okna-teplo.ru",t:"Расчёт окон",s:"Посчитаем по вашим размерам",ex:[
+  {n:"Виктор",p:"+7 902 210-20-30",x:"Нужно поменять 3 окна в панельке и остеклить балкон 3 метра. Дует сильно, хотим до морозов",a:"Замена 3 окон в панельном доме + остекление балкона 3 м",u:1,b:"не указан",nx:"Записать на замер в ближайшие дни"},
+  {n:"Людмила",p:"+7 951 330-40-50",x:"Окно не закрывается, ручка болтается. Ремонтом занимаетесь?",a:"Ремонт: окно не закрывается, разболталась ручка",u:1,b:"не указан",nx:"Назвать цену выезда мастера"},
+  {n:"Игорь",p:"+7 908 440-50-60",x:"Дом 140 м2, нужны окна на весь дом, 14 штук, хочу тёплые. Пока сравниваю предложения",a:"Окна на частный дом, 14 шт., тёплые",u:0,b:"крупный заказ",nx:"Отправить 2–3 варианта профиля с ценами"}]},
+ mebel:{l:"Мебель",d:"mebel-po-razmeram.ru",t:"Мебель по вашим размерам",s:"Дизайн-проект бесплатно",ex:[
+  {n:"Светлана",p:"+7 916 210-11-22",x:"Нужен шкаф-купе в нишу 2,4 м, высота до потолка 2,7, зеркало на одной двери. Сколько будет примерно?",a:"Шкаф-купе в нишу 2,4 м, высота 2,7 м, одна дверь с зеркалом",u:0,b:"не указан",nx:"Дать примерную цену, предложить замер"},
+  {n:"Артём",p:"+7 977 320-30-40",x:"Детская комната: кровать-чердак, стол и шкаф. Ребёнку 8 лет. Хотим к новому году, успеете?",a:"Детская: кровать-чердак, стол, шкаф. Срок — к Новому году",u:1,b:"не указан",nx:"Сразу ответить по срокам до НГ"},
+  {n:"Галина",p:"+7 961 430-40-50",x:"гардеробная в частный дом, большая, нужен дизайнер",a:"Гардеробная в частный дом, нужен дизайн-проект",u:0,b:"крупный заказ",nx:"Записать на встречу с дизайнером"}]}
+};
+var keys=Object.keys(N), cur="kuhni", exi=0, num=127;
+var $=function(id){return document.getElementById(id)};
+var q=new URLSearchParams(location.search).get("n"); if(N[q]) cur=q;
+
+var seed={kuhni:[["Тимур","+7 917 •••-••-12","Кухня прямая 2,6 м, бюджет до 200 тыс.","обычная","до 200 000 ₽","Замер 02.12"],["Вера","+7 960 •••-••-48","Цена замера, рассрочка","обычная","—","Ответили"]],
+ potolki:[["Рустам","+7 937 •••-••-05","Кухня 9 м², глянец","обычная","—","Замер 01.12"],["Олеся","+7 912 •••-••-77","3 комнаты, парящий","срочно","—","Ответили"]],
+ remont:[["Карина","+7 903 •••-••-31","Ванная под ключ","обычная","≈ 400 000 ₽","Осмотр 03.12"],["Глеб","+7 916 •••-••-60","Покраска потолка","обычная","—","Ответили"]],
+ kliner:[["Юлия","+7 926 •••-••-19","Генеральная 2-комн.","срочно","—","Выезд 01.12"],["ООО «Сфера»","+7 495 •••-••-00","Офис 80 м², регулярно","обычная","—","КП отправлено"]],
+ okna:[["Роман","+7 902 •••-••-91","2 окна + подоконники","обычная","—","Замер 02.12"],["Нина","+7 950 •••-••-14","Регулировка окон","срочно","—","Мастер выехал"]],
+ mebel:[["Денис","+7 915 •••-••-66","Прихожая 1,8 м","обычная","—","Проект"],["Анна","+7 999 •••-••-23","Кухонный остров","обычная","крупный","Встреча 04.12"]]};
+
+function tabs(){var h="";keys.forEach(function(k){h+='<button type="button" data-k="'+k+'" aria-pressed="'+(k===cur)+'">'+N[k].l+'</button>'});$("tabs").innerHTML=h}
+function fill(){var n=N[cur],e=n.ex[exi%n.ex.length];$("domain").textContent=n.d;$("fTitle").textContent=n.t;$("fSub").textContent=n.s;$("name").value=e.n;$("phone").value=e.p;$("text").value=e.x;$("err").textContent=""}
+function rows(newRow){var h="",d=new Date(),dd=("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2);
+ if(newRow){h+='<tr class="new"><td class="num">'+newRow[0]+'</td><td>'+dd+'</td><td>'+esc(newRow[1])+'</td><td>'+esc(newRow[2])+'</td><td>'+esc(newRow[3])+'</td><td>'+newRow[4]+'</td><td>'+esc(newRow[5])+'</td><td>Новая</td></tr>'}
+ seed[cur].forEach(function(r,i){h+='<tr><td class="num">'+(127-i)+'</td><td>'+(i?"29.11":"30.11")+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+r[5]+'</td></tr>'});
+ $("rows").innerHTML=h}
+function reset(){[].forEach.call(document.querySelectorAll("#steps li"),function(li){li.className="";li.querySelector("b").textContent="—"});var m=$("msg");m.className="msg empty";m.textContent="Отправьте заявку слева — здесь появится сообщение для менеджера";$("tgTime").textContent=""}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* упрощённый разбор для демо: для готовых примеров — заранее подготовленный, для своего текста — по ключевым словам */
+function parse(txt){var n=N[cur];for(var i=0;i<n.ex.length;i++){if(n.ex[i].x===txt)return n.ex[i]}
+ var t=txt.toLowerCase(),urg=/срочно|сегодня|завтра|быстрее|на этой неделе|затоп|до морозов|к новому году/.test(t)?1:0;
+ var b=(t.match(/(\d[\d\s,.]*)\s*(тыс|млн|т\.р|₽|руб)/)||[])[0];
+ var s=txt.replace(/\s+/g," ").trim(); if(s.length>110) s=s.slice(0,107).replace(/\s\S*$/,"")+"…";
+ var nx=/сколько|цена|стоит|стоимость/.test(t)?"Назвать цену, уточнить детали":"Перезвонить и уточнить детали";
+ return {a:s,u:urg,b:b?b.trim():"не указан",nx:nx}}
+
+function send(ev){ev.preventDefault();var name=$("name").value.trim(),ph=$("phone").value.trim(),tx=$("text").value.trim();
+ if($("hp").value)return;
+ if(!name||ph.replace(/\D/g,"").length<10||!tx){$("err").textContent="Заполните имя, телефон и что нужно";return}
+ if(!$("pd").checked){$("err").textContent="Нужна галочка согласия на обработку данных";return}
+ $("err").textContent="";reset();var r=parse(tx);num++;var id=num;
+ var li=document.querySelectorAll("#steps li"),times=[0.3,1.6,2.1,2.4];
+ times.forEach(function(s,i){setTimeout(function(){li[i].className="on";li[i].querySelector("b").textContent=s.toFixed(1)+" с";
+  if(i===2) rows([id,name,ph,r.a,r.u?'<span class="tag hot">срочно</span>':'<span class="tag norm">обычная</span>',r.b]);
+  if(i===3) msg(id,name,ph,tx,r)},s*600)});
+ if(innerWidth<820) setTimeout(function(){$("msg").scrollIntoView({behavior:"smooth",block:"center"})},2000)}
+function msg(id,name,ph,tx,r){var d=new Date(),tm=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);$("tgTime").textContent=tm;
+ var m=$("msg");m.className="msg";
+ m.innerHTML='<div class="t">Заявка №'+id+' · '+N[cur].l.toLowerCase()+' '+(r.u?'<span class="tag hot">срочно</span>':'<span class="tag norm">обычная</span>')+'</div>'+
+ '<dl><dt>Клиент</dt><dd>'+esc(name)+', <a href="tel:'+esc(ph.replace(/[^\d+]/g,""))+'">'+esc(ph)+'</a></dd><dt>Что нужно</dt><dd>'+esc(r.a)+'</dd><dt>Бюджет</dt><dd>'+esc(r.b)+'</dd><dt>Следующий шаг</dt><dd>'+esc(r.nx)+'</dd></dl>'+
+ '<div class="orig">Текст клиента: «'+esc(tx)+'»</div><div class="acts"><span>Беру в работу</span><span>Позвонил</span><span>Не дозвонился</span></div>'}
+
+$("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cur=b.dataset.k;exi=0;tabs();fill();reset();rows();history.replaceState(null,"","?n="+cur)});
+$("another").addEventListener("click",function(){exi++;fill();reset();rows()});
+$("form").addEventListener("submit",send);
+tabs();fill();rows();
+</script>
+</body>
+</html>
