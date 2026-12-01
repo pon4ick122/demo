@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pon4ick122.github.io/demo/massagebar2/sitemap.xml
