@@ -51,7 +51,7 @@ progs.concat(sums).forEach(function(c){c.addEventListener('click',function(){st.
 draw();
 /* открытка: оформление, имя, пожелание, номер из YCLIENTS — только в браузере */
 var card=$('.card'),theme='cl';
-var TT={cl:'Подарочный сертификат',ny:'С Новым годом',bd:'С днём рождения'};
+var TT={cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения'};
 function deco(){
  card.className='card'+(theme==='cl'?'':' th-'+theme);
  $$('#themes .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-t')===theme)});
