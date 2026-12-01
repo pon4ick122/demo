@@ -11,17 +11,6 @@ $$('.menu a').forEach(function(a){a.addEventListener('click',function(){nav.clas
 /* разделы услуг */
 $$('.cat>button').forEach(function(b){b.addEventListener('click',function(){var c=b.parentNode;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))})});
 
-/* окна */
-function open(id,fill){var m=document.getElementById(id);if(fill)fill(m);m.classList.add('on');var x=$('.x',m);x&&x.focus()}
-$$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m||e.target.closest('[data-close]'))m.classList.remove('on')})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.modal.on').forEach(function(m){m.classList.remove('on')})});
-
-/* онлайн-запись: в рабочей версии — окно системы записи студии */
-document.addEventListener('click',function(e){
- var b=e.target.closest('[data-book]');if(!b)return;e.preventDefault();
- open('mBook',function(m){$('#bkS',m).textContent=b.getAttribute('data-book')||'любая услуга'});
-});
-
 /* motion: строки заголовка, появления при прокрутке */
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(window.gsap&&window.ScrollTrigger&&!reduce){
@@ -44,40 +33,36 @@ if(card&&!reduce&&matchMedia('(hover:hover)').matches){
  card.addEventListener('pointerleave',function(){card.style.transform=''});
 }
 
-/* сертификаты */
+/* сертификаты: витрина, покупка — в онлайн-продаже YCLIENTS студии */
 var S=$('#sertForm');if(!S)return;
-var st={mode:'sum',sum:5000,prog:null};
-var progs=$$('#progs .chip');
-function due(){var d=new Date();d.setFullYear(d.getFullYear()+1);return d.toLocaleDateString('ru-RU')}
-function val(){return st.mode==='sum'?st.sum:(st.prog?+st.prog.getAttribute('data-p'):0)}
+var progs=$$('#progs .chip'),sums=$$('#sums .chip'),pay=$('#pay');
+var st={mode:'prog',cur:progs[0]};
 function draw(){
  $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===st.mode)});
  $('#fSum').hidden=st.mode!=='sum';$('#fProg').hidden=st.mode!=='prog';
- $$('#sums .chip').forEach(function(c){c.classList.toggle('on',+c.getAttribute('data-s')===st.sum&&!$('#own').value)});
- progs.forEach(function(c){c.classList.toggle('on',c===st.prog)});
- var to=$('#cTo').value.trim(),fr=$('#cFrom').value.trim(),w=$('#cWish').value.trim();
- $('#pV').textContent=st.mode==='sum'?fmt(st.sum):(st.prog?st.prog.getAttribute('data-n'):'Выберите программу');
- $('#pTo').textContent=(to?'Для '+to:'')+(to&&fr?' · ':'')+(fr?'от '+fr:'');
- $('#pW').textContent=w?'«'+w+'»':'';
- $('#pDue').textContent='Действителен до '+due();
- var v=val(),em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('#cMail').value.trim());
- $('#pay').textContent=v?'Оплатить '+fmt(v):'Выберите сертификат';
- $('#pay').disabled=!(v&&em&&$('#cOk').checked);
+ progs.concat(sums).forEach(function(c){c.classList.toggle('on',c===st.cur)});
+ var c=st.cur;if(!c)return;
+ var isS=c.hasAttribute('data-s');$('#pV').textContent=isS?fmt(+c.getAttribute('data-s')):c.getAttribute('data-n');$('#pV').classList.toggle('nm',!isS);$('#pP').textContent=isS?'':fmt(+c.getAttribute('data-p'));
+ pay.href=c.getAttribute('data-u')||'https://o5604.yclients.com/certificates';
+ pay.textContent='Купить за '+fmt(+(c.getAttribute('data-s')||c.getAttribute('data-p')));
 }
-$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){st.mode=b.getAttribute('data-m');if(st.mode==='prog'&&!st.prog)st.prog=progs[0];draw()})});
-$$('#sums .chip').forEach(function(c){c.addEventListener('click',function(){st.sum=+c.getAttribute('data-s');$('#own').value='';draw()})});
-$('#own').addEventListener('input',function(){var n=Math.round(+this.value||0);if(n>=1000&&n<=100000)st.sum=n;draw()});
-progs.forEach(function(c){c.addEventListener('click',function(){st.prog=c;draw()})});
-$$('#sertForm input,#sertForm textarea').forEach(function(i){i.addEventListener('input',draw);i.addEventListener('change',draw)});
-/* «Подарить эту услугу» со страницы услуги: #sert?p=slug */
-var m=location.hash.match(/p=([\w-]+)/);
-if(m){var c=progs.filter(function(x){return x.getAttribute('data-k')===m[1]})[0];if(c){st.mode='prog';st.prog=c}}
-S.addEventListener('submit',function(e){
- e.preventDefault();if($('#pay').disabled||$('#cHp').value)return;
- var v=val();
- open('mPay',function(md){$('#pyS',md).textContent=(st.mode==='sum'?'на '+fmt(v):st.prog.getAttribute('data-n')+' — '+fmt(v))});
-});
-$$('[data-abon]').forEach(function(b){b.addEventListener('click',function(){
- open('mPay',function(md){$('#pyS',md).textContent='абонемент «'+b.getAttribute('data-abon')+'»'})})});
+$$('.tabs button').forEach(function(b){b.addEventListener('click',function(){st.mode=b.getAttribute('data-m');st.cur=st.mode==='sum'?sums[5]:progs[0];draw()})});
+progs.concat(sums).forEach(function(c){c.addEventListener('click',function(){st.cur=c;draw()})});
 draw();
+/* открытка: оформление, имя, пожелание, номер из YCLIENTS — только в браузере */
+var card=$('.card'),theme='cl';
+var TT={cl:'Подарочный сертификат',ny:'С Новым годом',bd:'С днём рождения'};
+function deco(){
+ card.className='card'+(theme==='cl'?'':' th-'+theme);
+ $$('#themes .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-t')===theme)});
+ $('#pT').textContent=TT[theme];
+ var to=$('#cTo').value.trim(),fr=$('#cFrom').value.trim(),w=$('#cWish').value.trim(),n=$('#cNum').value.trim();
+ $('#pTo').textContent=(to?'Для '+to:'')+(to&&fr?' · ':'')+(fr?'от '+fr:'');
+ $('#pW').textContent=w?'«'+w+'»':'Время для себя — без спешки и с чаем после';
+ $('#pN').textContent=n?'№ '+n:'подарок';
+}
+$$('#themes .chip').forEach(function(c){c.addEventListener('click',function(){theme=c.getAttribute('data-t');deco()})});
+['cTo','cFrom','cWish','cNum'].forEach(function(id){$('#'+id).addEventListener('input',deco)});
+$('#dl').addEventListener('click',function(){card.style.transform='';window.print()});
+deco();
 })();
