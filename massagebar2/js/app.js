@@ -50,10 +50,10 @@ $$('.tabs button').forEach(function(b){b.addEventListener('click',function(){st.
 progs.concat(sums).forEach(function(c){c.addEventListener('click',function(){st.cur=c;draw()})});
 draw();
 /* открытка: оформление, имя, пожелание, номер из YCLIENTS — только в браузере */
-var card=$('.card'),theme='cl';
-var TT={cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения'};
+var card=$('.card'),theme='les';
+var TT={les:'Подарок',cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения'};
 function deco(){
- card.className='card'+(theme==='cl'?'':' th-'+theme);
+ card.className='card th-'+theme;
  $$('#themes .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-t')===theme)});
  $('#pT').textContent=TT[theme];
  var to=$('#cTo').value.trim(),fr=$('#cFrom').value.trim(),w=$('#cWish').value.trim(),n=$('#cNum').value.trim();
