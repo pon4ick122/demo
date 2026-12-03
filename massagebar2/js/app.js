@@ -37,6 +37,10 @@ if(card&&!reduce&&matchMedia('(hover:hover)').matches){
 var S=$('#sertForm');if(!S)return;
 var progs=$$('#progs .chip'),sums=$$('#sums .chip'),pay=$('#pay');
 var st={mode:'prog',cur:progs[0]};
+/* пришли со страницы услуги: ?p=номер программы или ?s=номинал */
+var q=new URLSearchParams(location.search),qp=q.get('p'),qs=q.get('s');
+if(qp&&progs[+qp])st.cur=progs[+qp];
+else if(qs){var f=sums.filter(function(c){return c.getAttribute('data-s')===qs})[0];if(f){st.mode='sum';st.cur=f}}
 function draw(){
  $$('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-m')===st.mode)});
  $('#fSum').hidden=st.mode!=='sum';$('#fProg').hidden=st.mode!=='prog';
@@ -51,14 +55,15 @@ progs.concat(sums).forEach(function(c){c.addEventListener('click',function(){st.
 draw();
 /* открытка: оформление, имя, пожелание, номер из YCLIENTS — только в браузере */
 var card=$('.card'),theme='les';
-var TT={les:'Подарок',cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения'};
+var TT={les:'Подарок',cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения',w8:'С 8 Марта'};
 function deco(){
  card.className='card th-'+theme;
+ var mo=$('.card img.mono');if(mo)mo.src='brand/mono-'+(theme==='ny'?'gold':'green')+'.png';
  $$('#themes .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-t')===theme)});
  $('#pT').textContent=TT[theme];
  var to=$('#cTo').value.trim(),fr=$('#cFrom').value.trim(),w=$('#cWish').value.trim(),n=$('#cNum').value.trim();
  $('#pTo').textContent=(to?'Для '+to:'')+(to&&fr?' · ':'')+(fr?'от '+fr:'');
- $('#pW').textContent=w?'«'+w+'»':'Время для себя — без спешки и с чаем после';
+ $('#pW').textContent=w?'«'+w+'»':'Ваш билет в мир релакса и восстановления';
  $('#pN').textContent=n?'№ '+n:'подарок';
 }
 $$('#themes .chip').forEach(function(c){c.addEventListener('click',function(){theme=c.getAttribute('data-t');deco()})});
