@@ -255,3 +255,40 @@ footer .legal a{display:inline;text-decoration:underline}
 .card.th-les .les{height:auto;aspect-ratio:600/170}
 .where .enter img{height:auto}
 .team img.tph{height:auto}
+/* v5: тёмный первый экран и шапка, фото без арки, без камней */
+.topbar{background:#152a22;color:#9fb1a6;border-bottom-color:#2a4438}
+nav{background:rgba(31,58,48,.97);border-bottom-color:#2a4438}
+.logo{color:#f3ecdc}
+.menu>a,.menu>div>button{color:#e9efe9}
+.menu a:hover,.menu button:hover{color:#c8a660}
+nav>.btn.g{background:#c8a660;color:#152a22}nav>.btn.g:hover{background:#d9bb7a}
+.burger{color:#e9efe9;border-color:#3a5649}
+.hero{background:var(--g);grid-template-columns:1fr 1fr;padding:72px 5vw 84px}
+.hero h1{color:#f3ecdc}.hero h1 em{color:#c8a660}.hero .cap{color:#c8a660}
+.hero .lead{color:#c9d3cc}
+.hero .facts{color:#b9c6be}.hero .facts b{color:#f3ecdc}
+.hero .btn.g{background:#c8a660;color:#152a22}.hero .btn.g:hover{background:#d9bb7a}
+.hero .btn.o{box-shadow:inset 0 0 0 1px #c8a660;color:#f3ecdc}.hero .btn.o:hover{background:#c8a660;color:#152a22}
+.hero .ph{border-radius:14px;aspect-ratio:4/4.3;width:100%;margin:0}
+@media(max-width:1000px){
+ .menu{background:#1f3a30;border-bottom-color:#2a4438}
+ .menu>a,.menu>div>button{border-bottom-color:#2a4438}
+ .pan>div{background:transparent}.pan b{color:#f3ecdc}.pan a{color:#b9c6be}
+ .hero{grid-template-columns:1fr;padding:22px 16px 50px}
+ .hero .ph{aspect-ratio:4/3;border-radius:12px;width:100%}
+}
+/* v5: открытки — Лес, Новый год, День рождения, 8 Марта */
+.card .hd{display:none}
+.card.th-les,.card.th-ny,.card.th-bd,.card.th-w8{padding-top:0;overflow:hidden;aspect-ratio:auto}
+.card.th-les .hd,.card.th-ny .hd,.card.th-bd .hd,.card.th-w8 .hd{display:block;margin:0 -7.5% 6%;aspect-ratio:600/170;background:center/cover no-repeat;border-bottom:1px solid #d8cdb3}
+.card.th-les .hd{background-image:url(../brand/les.svg)}
+.card.th-ny .hd{background-image:url(../brand/ny.svg);border-bottom-color:#a8853f}
+.card.th-bd .hd{background-image:url(../brand/bd.svg);border-bottom-color:#efd3cb}
+.card.th-w8 .hd{background-image:url(../brand/w8.svg);border-bottom-color:#e3d9b5}
+.card.th-ny{background-image:none}
+.card.th-ny .t,.card.th-ny .pp{color:#c8a660}
+.card.th-w8{background:#fbf8ec;border-color:#e3d9b5;outline-color:#e3d9b5}
+.card.th-w8 .t,.card.th-w8 .pp{color:#a07c14}.card.th-w8 .bt{border-color:#ece3c4}
+@media(max-width:600px){.card.th-les,.card.th-ny,.card.th-bd,.card.th-w8{min-height:0}}
+.card .bt i{font-style:normal;white-space:nowrap}
+.mbook .btn.g{background:#c8a660;color:#152a22;box-shadow:0 6px 20px -8px rgba(0,0,0,.45)}
