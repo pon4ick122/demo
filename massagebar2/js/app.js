@@ -8,6 +8,15 @@ $('.burger')&&$('.burger').addEventListener('click',function(){nav.classList.tog
 $$('.dd>button').forEach(function(b){b.addEventListener('click',function(){if(innerWidth<=1000)b.parentNode.classList.toggle('open')})});
 $$('.menu a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
 
+/* телефон: разделы услуг закрыты, абонементы — первые 5 и кнопка «показать все» */
+if(innerWidth<=700){
+ $$('.cat.open').forEach(function(c){c.classList.remove('open');var b=$('button',c);b&&b.setAttribute('aria-expanded','false')});
+ var ar=$$('.abon tbody tr');
+ if(ar.length>5){ar.slice(5).forEach(function(r){r.classList.add('more-hide')});
+  var mb=document.createElement('button');mb.type='button';mb.className='btn o sm abon-more';mb.textContent='Показать все абонементы ('+ar.length+')';
+  $('.abon').insertAdjacentElement('afterend',mb);
+  mb.addEventListener('click',function(){ar.forEach(function(r){r.classList.remove('more-hide')});mb.style.display='none';window.ScrollTrigger&&ScrollTrigger.refresh()})}
+}
 /* разделы услуг */
 $$('.cat>button').forEach(function(b){b.addEventListener('click',function(){var c=b.parentNode;c.classList.toggle('open');b.setAttribute('aria-expanded',c.classList.contains('open'))})});
 
