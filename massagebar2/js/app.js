@@ -64,10 +64,10 @@ progs.concat(sums).forEach(function(c){c.addEventListener('click',function(){st.
 draw();
 /* открытка: оформление, имя, пожелание, номер из YCLIENTS — только в браузере */
 var card=$('.card'),theme='les';
-var TT={les:'Подарок',cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения',w8:'С 8 Марта'};
+var TT={les:'Подарок',cl:'Подарок',ny:'С Новым годом',bd:'С днём рождения',w8:'С 8 Марта',d23:'С 23 Февраля'};
 function deco(){
  card.className='card th-'+theme;
- var mo=$('.card img.mono');if(mo)mo.src='brand/mono-'+(theme==='ny'?'gold':'green')+'.png';
+ var mo=$('.card img.mono');if(mo)mo.src='brand/mono-'+(theme==='ny'||theme==='d23'?'gold':'green')+'.png';
  $$('#themes .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-t')===theme)});
  $('#pT').textContent=TT[theme];
  var to=$('#cTo').value.trim(),fr=$('#cFrom').value.trim(),w=$('#cWish').value.trim(),n=$('#cNum').value.trim();
