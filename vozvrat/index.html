@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Бот повторных визитов: демо</title>
+<meta name="description" content="Демо Telegram-бота: гости сами подписываются, получают напоминание и персональное предложение, а владелец видит подписки, переходы и брони.">
+<style>
+:root{--page:#ffffff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e5e5ea;--acc:#1f6feb;--chat:#d7e3ec;--in:#fff;--out:#e1fec6;--btnInk:#2a6db0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:15px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--page)}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 48px;display:grid;grid-template-columns:1fr 390px 300px;gap:40px;align-items:start}
+.tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+h1{font:600 38px/1.1 Georgia,"Times New Roman",serif;margin-bottom:14px}
+.lead{color:var(--muted);margin-bottom:22px}
+.niche{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.niche button{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+.niche button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.steps{list-style:none;display:grid;gap:8px;margin-bottom:22px;counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;counter-increment:s;display:flex;gap:10px}
+.steps li::before{content:counter(s);font-weight:600;color:var(--muted);width:16px}
+.steps li.done{background:#f5f5f7}
+.steps li.next{border-color:var(--acc)}
+.steps b{display:block;font-weight:600}.steps span{font-size:13px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--line);padding-left:10px}
+.phone{width:390px;height:760px;border-radius:44px;background:#111;padding:12px;position:sticky;top:24px}
+.screen{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:var(--chat)}
+.head{background:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #eee}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 16px Georgia,serif}
+.who b{display:block;font-size:15px}.who span{font-size:12px;color:var(--muted)}
+.feed{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.sys{align-self:center;background:rgba(0,0,0,.18);color:#fff;font-size:12px;padding:3px 10px;border-radius:10px;margin:6px 0}
+.msg{max-width:84%;padding:8px 11px;border-radius:14px;white-space:pre-line;font-size:14.5px;animation:pop .2s ease}
+.msg.in{background:var(--in);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.out{background:var(--out);align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;gap:4px;align-self:flex-start;width:84%}
+.kb div{background:rgba(255,255,255,.75);color:var(--btnInk);text-align:center;padding:7px;border-radius:8px;font-size:13.5px}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:24px}
+.panel h2{font-size:15px;margin-bottom:4px}.panel small{color:var(--muted);font-size:12px}
+.stat{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding:11px 0}
+.stat:first-of-type{margin-top:12px}
+.stat span{color:var(--muted);font-size:14px}.stat b{font:600 22px Georgia,serif}
+.price{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;font-size:13.5px;display:grid;gap:8px}
+.price div{display:flex;justify-content:space-between}
+.price .muted{color:var(--muted)}
+.foot{max-width:1180px;margin:0 auto;padding:0 24px 32px;font-size:12px;color:var(--muted)}
+.foot a{color:inherit}
+@media (max-width:1100px){.wrap{grid-template-columns:1fr}.phone,.panel{position:static;margin:0 auto}.phone{width:100%;max-width:390px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section>
+    <div class="tag">Демо · Telegram-бот</div>
+    <h1>Гость пришёл один раз. <br>Бот зовёт его снова.</h1>
+    <p class="lead" id="lead"></p>
+    <div class="niche" id="niche"></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="note">Нажимайте шаги по порядку, бот в телефоне ответит. Справа видно, что получает владелец. Все цифры и диалоги в демо примерные, настоящих данных здесь нет.</p>
+  </section>
+
+  <div class="phone"><div class="screen">
+    <div class="head"><div class="ava" id="ava"></div><div class="who"><b id="bname"></b><span>бот</span></div></div>
+    <div class="feed" id="feed"></div>
+  </div></div>
+
+  <aside class="panel">
+    <h2>Панель владельца</h2><small id="period">за 14 дней пилота</small>
+    <div class="stat"><span>Подписались на бота</span><b id="s1">0</b></div>
+    <div class="stat"><span>Получили напоминание</span><b id="s2">0</b></div>
+    <div class="stat"><span>Перешли по предложению</span><b id="s3">0</b></div>
+    <div class="stat"><span>Забронировали снова</span><b id="s4">0</b></div>
+    <div class="stat"><span>Оставили отзыв</span><b id="s5">0</b></div>
+    <div class="stat"><span>Отписались</span><b id="s6">0</b></div>
+    <div class="price">
+      <div><span>Пилот, 14 дней</span><b>0 ₽</b></div>
+      <div><span>Старт</span><b>5 000 ₽ + 2 990 ₽/мес</b></div>
+      <div><span>Стандарт</span><b>7 000 ₽ + 3 990 ₽/мес</b></div>
+      <div class="muted"><span>Данные гостей хранятся в России. Оператор данных — ваше заведение.</span></div>
+    </div>
+  </aside>
+</div>
+<p class="foot">Демонстрация. Бот присылает рекламные сообщения только тем, кто дал на это отдельное согласие, и в каждом сообщении есть кнопка «Отписаться». Отзыв просим у всех гостей одинаково, без бонуса за оценку. <a href="privacy.html">Политика конфиденциальности</a></p>
+
+<script>
+const N={
+ club:{name:'RESPAWN · компьютерный клуб',ava:'R',lead:'Для компьютерных клубов: гость отыграл сессию, а через неделю бот сам напоминает о себе. Предлагает ночной пакет, сообщает о турнире или свободных местах в буткемпе.',
+  sub:'Привет! Это бот клуба RESPAWN 🎮\nЗдесь бронь мест, турниры и акции.',
+  book:'Забронировать ПК',bookAns:'Готово: ПК №14 (RTX 4070, 240 Гц), сегодня 19:00–22:00. Место держим 15 минут.',
+  remind:'Через 2 часа ваша бронь: ПК №14, 19:00. Если планы поменялись, нажмите «Перенести».',
+  review:'Спасибо, что пришли! Как прошла игра? Если не сложно, оставьте честный отзыв о клубе на Яндекс Картах, нам это важно.',
+  back:'Давно вас не было 👀\nВ пятницу турнир 5×5 по CS2, а для вас ночной пакет 22:00–08:00 за 590 ₽ вместо 790 ₽. Действует до воскресенья.',
+  backBtn:'Забронировать ночь',period:'за 14 дней пилота · клуб на 30 ПК',stats:[184,131,47,29,18,4]},
+ massage:{name:'Студия массажа · бот записи',ava:'М',lead:'Для салонов и студий: после сеанса бот напоминает о повторном визите в нужный срок и предлагает удобное время. Запись идёт через вашу систему.',
+  sub:'Здравствуйте! Это бот студии массажа.\nЗдесь запись, напоминания и подарочные сертификаты.',
+  book:'Записаться на массаж',bookAns:'Записали: классический массаж спины, 60 мин, четверг 18:30. Ждём вас!',
+  remind:'Напоминаем: завтра в 18:30 массаж спины. Если планы поменялись, нажмите «Перенести».',
+  review:'Спасибо, что были у нас! Если не сложно, оставьте честный отзыв на Яндекс Картах, нам важно ваше мнение.',
+  back:'С прошлого сеанса прошло 3 недели, самое время для повторного курса. На этой неделе есть свободные окна в четверг и субботу, а повторный визит со скидкой 10%.',
+  backBtn:'Выбрать время',period:'за 14 дней пилота · одна студия',stats:[96,74,22,15,11,2]},
+ barber:{name:'Барбершоп · бот записи',ava:'Б',lead:'Для барбершопов: стрижка держит форму 3–4 недели, и бот напоминает о записи ровно тогда, когда отрастает.',
+  sub:'Привет! Это бот барбершопа ✂️\nЗапись к мастеру и напоминания.',
+  book:'Записаться на стрижку',bookAns:'Записали: мужская стрижка у мастера Артёма, суббота 12:00.',
+  remind:'Завтра в 12:00 стрижка у Артёма. Если планы поменялись, нажмите «Перенести».',
+  review:'Спасибо, что зашли! Если не сложно, оставьте честный отзыв на Яндекс Картах.',
+  back:'Прошло 4 недели со стрижки, обычно в это время форма уже теряется. У Артёма есть свободное окно в субботу в 12:00, как в прошлый раз.',
+  backBtn:'Записаться',period:'за 14 дней пилота · один филиал',stats:[142,108,39,27,16,3]}
+};
+const STEPS=[
+ ['Гость подписывается','QR-код на стойке или ссылка в соцсетях'],
+ ['Бронирует или записывается','две кнопки, без звонка'],
+ ['Получает напоминание','меньше неявок'],
+ ['После визита: просьба об отзыве','одинаково для всех гостей'],
+ ['Через N дней: «давно не были»','персональное предложение и кнопка отписки']];
+const q=new URLSearchParams(location.search);
+let key=N[q.get('n')]?q.get('n'):'club', step=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function el(cls,txt){const d=document.createElement('div');d.className=cls;d.textContent=txt;$('feed').appendChild(d);$('feed').scrollTop=1e6;return d}
+function kb(btns){const d=document.createElement('div');d.className='kb';btns.forEach(b=>{const x=document.createElement('div');x.textContent=b;d.appendChild(x)});$('feed').appendChild(d);$('feed').scrollTop=1e6}
+function stats(n){const s=N[key].stats;['s1','s2','s3','s4','s5','s6'].forEach((id,i)=>$(id).textContent=i<n?s[i]:0)}
+function render(){
+ const n=N[key], custom=q.get('name');
+ $('bname').textContent=custom?custom:n.name; $('ava').textContent=(custom||n.ava)[0].toUpperCase();
+ $('lead').textContent=n.lead; $('period').textContent=n.period;
+ $('niche').innerHTML=Object.entries({club:'Компьютерный клуб',massage:'Массаж и салоны',barber:'Барбершоп'}).map(([k,v])=>`<button data-k="${k}" class="${k===key?'on':''}">${esc(v)}</button>`).join('');
+ $('steps').innerHTML=STEPS.map((s,i)=>`<li data-i="${i}" class="${i<step?'done':i===step?'next':''}"><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div></li>`).join('');
+}
+function reset(){step=0;$('feed').innerHTML='';el('sys','Сегодня');stats(0);render()}
+function run(i){
+ const n=N[key];
+ if(i===0){el('msg out','/start');el('msg in',n.sub);el('msg in','Можно присылать вам напоминания о записи и персональные предложения? Отписаться можно в любой момент.');kb(['Да, присылать','Только напоминания о записи']);el('msg out','Да, присылать');stats(1)}
+ if(i===1){el('msg out',n.book);el('msg in',n.bookAns)}
+ if(i===2){el('sys','Перед визитом');el('msg in',n.remind);kb(['Буду','Перенести']);stats(2)}
+ if(i===3){el('sys','После визита');el('msg in',n.review);kb(['Оставить отзыв']);stats(5);$('s3').textContent=0;$('s4').textContent=0}
+ if(i===4){el('sys','Через 2–4 недели');el('msg in',n.back);kb([n.backBtn,'Отписаться']);el('msg out',n.backBtn);el('msg in','Отлично, ждём вас! Бронь подтверждена.');stats(6)}
+ step=i+1;render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-k]');if(b){key=b.dataset.k;reset();return}
+ const s=e.target.closest('[data-i]');if(s){const i=+s.dataset.i;if(i<step){reset();for(let j=0;j<=i;j++)run(j)}else{for(let j=step;j<=i;j++)run(j)}}
+});
+reset();
+</script>
+</body>
+</html>
