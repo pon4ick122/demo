@@ -326,3 +326,14 @@ nav>.btn.g{background:#c8a660;color:#152a22}nav>.btn.g:hover{background:#d9bb7a}
 .sgrid>*,.fl{min-width:0}
 @media(max-width:1000px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){footer .cols{grid-template-columns:1fr}footer .cols>div:not(:first-child){display:none}}
+
+/* v7: 23 Февраля (тёмная, как Новый год), 8 Марта — тюльпаны, розовая гамма */
+.card.th-d23{padding-top:0;overflow:hidden;aspect-ratio:auto;background:#1f3a30;border-color:#a8853f;outline-color:#a8853f}
+.card.th-d23 .hd{display:block;margin:0 -7.5% 6%;aspect-ratio:600/170;background:url(../brand/d23.svg) center/cover no-repeat;border-bottom:1px solid #a8853f}
+.card.th-d23 .mono,.card.th-d23 .v,.card.th-d23 .w{color:#f3ecdc}
+.card.th-d23 .t,.card.th-d23 .pp{color:#c8a660}
+.card.th-d23 .num,.card.th-d23 .to,.card.th-d23 .bt{color:#c9d3cc}.card.th-d23 .bt{border-color:#3a5649}
+.card.th-w8{background:#fdf6f4;border-color:#e8c4bf;outline-color:#e8c4bf}
+.card.th-w8 .hd{border-bottom-color:#efd3cf}
+.card.th-w8 .t,.card.th-w8 .pp{color:#b5605c}.card.th-w8 .bt{border-color:#f1dcd8}
+@media(max-width:600px){.card.th-d23{min-height:0}}
