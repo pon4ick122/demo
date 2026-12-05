@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Анна Лебедева — маникюр и педикюр, Новосибирск (демо)</title>
+<meta name="description" content="Маникюр, покрытие, педикюр. Цены, свободные окна на неделю и запись в один клик в WhatsApp или Telegram.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#1d2125;--muted:#646c74;--rule:#dadee2;--soft:#f2f4f6;--acc:#8a3b52;--acc-soft:#f6ecef}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.demo{background:var(--soft);color:var(--muted);font-size:13px;padding:8px 20px;text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+.head{display:flex;gap:16px;align-items:center;padding:28px 0 18px}
+.ava{width:72px;height:72px;border-radius:50%;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:26px;flex:none}
+h1{font-size:22px;font-weight:600;margin:0;line-height:1.2}
+.role{color:var(--muted);margin:2px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.meta a{color:inherit}
+.btns{display:grid;gap:10px;margin:20px 0}
+.btn{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+.btn small{color:var(--muted);font-weight:400}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main small{color:#f3dfe5}
+h2{font-size:17px;font-weight:600;margin:28px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.day{border-left:1px solid var(--rule);text-align:center;font-size:13px}
+.day:first-child{border-left:0}
+.day b{display:block;padding:6px 0;background:var(--soft);font-weight:500}
+.day button{display:block;width:100%;border:0;border-top:1px solid var(--rule);background:#fff;padding:8px 0;font:500 13px "IBM Plex Sans",sans-serif;color:var(--acc);cursor:pointer}
+.day button[aria-pressed=true]{background:var(--acc);color:#fff}
+.day .no{display:block;padding:8px 0;color:#b3b8bd;border-top:1px solid var(--rule)}
+.pick{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:21px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+td small{display:block;color:var(--muted);font-size:13px}
+.rev{border-left:2px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0;font-size:15px}
+.rev small{display:block;color:var(--muted);font-size:13px}
+footer{margin-top:36px;padding:20px 0 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="demo">Демо-визитка. Мастер вымышленный, номера ненастоящие.</div>
+<main class="wrap">
+  <div class="head">
+    <div class="ava" aria-hidden="true">АЛ</div>
+    <div>
+      <h1>Анна Лебедева</h1>
+      <p class="role">Маникюр, покрытие, педикюр · 6 лет опыта</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span>Новосибирск, ул. Кирова, 44, каб. 12</span>
+    <span>Пн–Сб 10:00–20:00</span>
+    <a href="https://yandex.ru/maps/?text=%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA%2C%20%D0%9A%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%2044" target="_blank" rel="noopener">Как пройти</a>
+  </div>
+
+  <div class="btns">
+    <a class="btn main" id="waMain" href="#" target="_blank" rel="noopener">Записаться в WhatsApp <small>ответ за 15 минут</small></a>
+    <a class="btn" id="tg" href="https://t.me/" target="_blank" rel="noopener">Написать в Telegram <small>@anna_nails</small></a>
+    <a class="btn" href="https://vk.com/" target="_blank" rel="noopener">Работы ВКонтакте <small>420 фото</small></a>
+    <a class="btn" href="https://yandex.ru/maps/" target="_blank" rel="noopener">Отзывы на Картах <small>4,9 · 87 отзывов</small></a>
+  </div>
+
+  <h2>Свободные окна на неделю</h2>
+  <div class="slots" id="slots"></div>
+  <p class="pick" id="pick">Выберите время — запись уйдёт в WhatsApp уже с датой.</p>
+
+  <h2>Цены</h2>
+  <table>
+    <tr><td>Маникюр без покрытия</td><td>900 ₽</td></tr>
+    <tr><td>Маникюр + однотонное покрытие<small>снятие включено</small></td><td>1 800 ₽</td></tr>
+    <tr><td>Укрепление гелем</td><td>+300 ₽</td></tr>
+    <tr><td>Дизайн<small>за 1 ноготь</small></td><td>от 50 ₽</td></tr>
+    <tr><td>Педикюр с покрытием</td><td>2 300 ₽</td></tr>
+    <tr><td>Маникюр + педикюр<small>в 4 руки, 2 часа</small></td><td>3 700 ₽</td></tr>
+  </table>
+
+  <h2>Что пишут</h2>
+  <div class="rev">Покрытие держится 4 недели, ни одного скола. Записываюсь только сюда.<small>Ольга, Яндекс Карты</small></div>
+  <div class="rev">Аккуратно, без спешки, стерильные инструменты из крафт-пакета при мне.<small>Марина, Яндекс Карты</small></div>
+
+  <footer>Демо. Анна Лебедева — вымышленный мастер, отзывы и цены придуманы для примера.<br>Сайт не собирает данные: вы сами пишете мастеру в мессенджер.
+    <div style="margin-top:8px"><a href="privacy.html">Политика конфиденциальности</a> · <a href="soglasie.html">Согласие на обработку персональных данных</a></div>
+  </footer>
+</main>
+<script>
+(function(){
+const WA='79990000000';
+const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+// свободные окна: мастер правит этот список (или подключаем таблицу)
+const FREE={1:['10:00','16:30'],2:['13:00'],3:[],4:['11:00','14:00','18:00'],5:['19:00'],6:['10:00','12:30']};
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const main=document.getElementById('waMain'),pick=document.getElementById('pick'),box=document.getElementById('slots');
+main.href=waLink('Здравствуйте, Анна! Хочу записаться на маникюр.');
+const today=new Date();let cur=null;
+for(let i=0;i<7;i++){
+  const d=new Date(today);d.setDate(today.getDate()+i);
+  const col=document.createElement('div');col.className='day';
+  col.innerHTML='<b>'+DAYS[d.getDay()]+'<br>'+d.getDate()+'</b>';
+  const times=(d.getDay()===0?[]:FREE[d.getDay()])||[];
+  if(!times.length){col.insertAdjacentHTML('beforeend','<span class="no">—</span>')}
+  times.forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+    const label=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+' в '+t;
+    b.onclick=()=>{if(cur)cur.setAttribute('aria-pressed','false');cur=b;b.setAttribute('aria-pressed','true');
+      pick.textContent='Выбрано: '+label+'. Нажмите «Записаться в WhatsApp».';
+      main.href=waLink('Здравствуйте, Анна! Хочу записаться: '+label+'.');};
+    col.appendChild(b);
+  });
+  box.appendChild(col);
+}
+})();
+</script>
+</body>
+</html>
