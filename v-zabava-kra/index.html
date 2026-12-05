@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Забава — Ресницы и брови, Краснодар (черновик визитки)</title>
+<meta name="description" content="Забава: цены, свободные окна на неделю и запись в один клик в WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#1d2125;--muted:#646c74;--rule:#dadee2;--soft:#f2f4f6;--acc:#8a3b52;--acc-soft:#f6ecef}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.demo{background:var(--soft);color:var(--muted);font-size:13px;padding:8px 20px;text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px}
+.head{display:flex;gap:16px;align-items:center;padding:28px 0 18px}
+.ava{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:26px;flex:none}
+h1{font-size:22px;font-weight:600;margin:0;line-height:1.2}
+.role{color:var(--muted);margin:2px 0 0;font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.meta a{color:inherit}
+.btns{display:grid;gap:10px;margin:20px 0}
+.btn{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--rule);border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500}
+.btn small{color:var(--muted);font-weight:400}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main small{color:#f3dfe5}
+h2{font-size:17px;font-weight:600;margin:28px 0 8px}
+.slots{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.day{border-left:1px solid var(--rule);text-align:center;font-size:13px}
+.day:first-child{border-left:0}
+.day b{display:block;padding:6px 0;background:var(--soft);font-weight:500}
+.day button{display:block;width:100%;border:0;border-top:1px solid var(--rule);background:#fff;padding:8px 0;font:500 13px "IBM Plex Sans",sans-serif;color:var(--acc);cursor:pointer}
+.day button[aria-pressed=true]{background:var(--acc);color:#fff}
+.day .no{display:block;padding:8px 0;color:#b3b8bd;border-top:1px solid var(--rule)}
+.pick{font-size:14px;color:var(--muted);margin:8px 0 0;min-height:21px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+td small{display:block;color:var(--muted);font-size:13px}
+.rev{border-left:2px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0;font-size:15px}
+.rev small{display:block;color:var(--muted);font-size:13px}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0 0}.ph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0}
+footer{margin-top:36px;padding:20px 0 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="demo">Черновик визитки для «Забава». Окна на неделю — для примера, в рабочей версии здесь ваши настоящие свободные окна.</div>
+<main class="wrap">
+  <div class="head">
+    <img class="ava" src="img/p1.jpg" alt="">
+    <div>
+      <h1>Забава</h1>
+      <p class="role">Ресницы и брови · 5,0 на Яндекс Картах</p>
+    </div>
+  </div>
+  <div class="meta">
+    <span>Восточно-Кругликовская ул., 30/2</span>
+    <span>ежедневно, 09:00–21:00</span>
+    <a href="https://yandex.ru/maps/org/zabava/202215414670/" target="_blank" rel="noopener">Как пройти</a>
+  </div>
+
+  <div class="btns">
+    <a class="btn main" id="waMain" href="#" target="_blank" rel="noopener">Записаться в WhatsApp <small>ответим быстро</small></a>
+    <a class="btn" href="https://yandex.ru/maps/org/zabava/202215414670/reviews/" target="_blank" rel="noopener">Отзывы на Картах <small>5,0 · 246 оценок</small></a>
+    <a class="btn" href="https://yandex.ru/maps/org/zabava/202215414670/gallery/" target="_blank" rel="noopener">Все работы <small>фото на Картах</small></a>
+  </div>
+  <div class="ph"><img src="img/p1.jpg" alt="Забава: работа 1" loading="lazy"><img src="img/p2.jpg" alt="Забава: работа 2" loading="lazy"><img src="img/p3.jpg" alt="Забава: работа 3" loading="lazy"></div>
+
+  <h2>Свободные окна на неделю</h2>
+  <div class="slots" id="slots"></div>
+  <p class="pick" id="pick">Выберите время — запись уйдёт в WhatsApp уже с датой.</p>
+
+  <h2>Цены</h2><table><tr><td>Обработка пальцев ног + гель-лак</td><td>2300 ₽</td></tr><tr><td>Обработка пальцев ног + гель-лак LUXIO</td><td>2600 ₽</td></tr><tr><td>Обработка пальцев ног + плёночное покрытие</td><td>3100 ₽</td></tr><tr><td>Обработка пальцев ног + покрытие лак</td><td>1900 ₽</td></tr><tr><td>Обработка пальцев ног + френч</td><td>2800 ₽</td></tr><tr><td>Обработка пальцев ног + френч LUXIO</td><td>3100 ₽</td></tr><tr><td>Обработка пальцев ног + японская полировка</td><td>2100 ₽</td></tr><tr><td>Обработка пальцев ног+бондирование ногтей</td><td>2300 ₽</td></tr></table><p class="note">Из прайса на Яндекс Картах.</p>
+
+  <h2>Что пишут</h2><div class="rev">Хожу в эту студию на маникюр и педикюр уже несколько лет и всегда остаюсь очень довольна!<small>Отзыв с Яндекс Карт</small></div><div class="rev">Хожу в данную студию к Екатерине, мастеру по бровям и ресничкам, очень приветливая и отзывчивая , трепетно относится к своей работе. девочки в студии все очень приветливые , приятная атмосфера.<small>Отзыв с Яндекс Карт</small></div>
+
+  <footer>Черновик сделан для «Забава» по открытым данным карточки на Яндекс Картах. Сайт не собирает данные: клиент сам пишет вам в WhatsApp.
+    <div style="margin-top:8px"><a href="privacy.html">Политика конфиденциальности</a> · <a href="soglasie.html">Согласие на обработку персональных данных</a></div>
+  <div class="pd-links" data-pd style="flex-basis:100%;width:100%;margin-top:14px;font-size:12px;line-height:1.6;opacity:.7"><a href="privacy.html" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a> · <a href="soglasie.html" style="color:inherit;text-decoration:underline">Согласие на обработку персональных данных</a></div></footer>
+</main>
+<script>
+(function(){
+const WA='79181478866';
+const DAYS=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+// свободные окна: мастер правит этот список (или подключаем таблицу)
+const FREE={"1": ["10:00", "13:00", "19:00"], "2": ["11:30"], "3": ["14:30"], "4": ["11:30", "13:00", "17:30"], "5": ["19:00"], "6": ["14:30", "17:30", "19:00"]};
+const waLink=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const main=document.getElementById('waMain'),pick=document.getElementById('pick'),box=document.getElementById('slots');
+main.href=waLink('Здравствуйте! Хочу записаться.');
+const today=new Date();let cur=null;
+for(let i=0;i<7;i++){
+  const d=new Date(today);d.setDate(today.getDate()+i);
+  const col=document.createElement('div');col.className='day';
+  col.innerHTML='<b>'+DAYS[d.getDay()]+'<br>'+d.getDate()+'</b>';
+  const times=(d.getDay()===0?[]:FREE[d.getDay()])||[];
+  if(!times.length){col.insertAdjacentHTML('beforeend','<span class="no">—</span>')}
+  times.forEach(t=>{
+    const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+    const label=d.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})+' в '+t;
+    b.onclick=()=>{if(cur)cur.setAttribute('aria-pressed','false');cur=b;b.setAttribute('aria-pressed','true');
+      pick.textContent='Выбрано: '+label+'. Нажмите «Записаться в WhatsApp».';
+      main.href=waLink('Здравствуйте! Хочу записаться: '+label+'.');};
+    col.appendChild(b);
+  });
+  box.appendChild(col);
+}
+})();
+</script>
+</body>
+</html>
