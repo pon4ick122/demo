@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калькулятор менеджера для оптовика упаковки: цена со скидками и КП (демо)</title>
+<meta name="description" content="Менеджер выбирает товар и количество, а калькулятор сам считает скидку от объёма, проверяет минимальную наценку и собирает коммерческое предложение в PDF. Делается в Excel или Google Таблицах по вашему прайсу.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../kalkulyator/fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#1d2125;--muted:#646c74;--rule:#dadee2;--soft:#f2f4f6;--acc:#2546b8;--acc-soft:#e9eefb;--bad:#b42318;--bad-soft:#fdecea;--ok:#1e7b3a;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.demo{background:var(--soft);color:var(--muted);font-size:13px;padding:8px 20px;text-align:center}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:600;font-size:18px}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+h1{font-weight:600;font-size:clamp(24px,4.4vw,34px);line-height:1.15;letter-spacing:-.01em;margin:30px 0 6px;max-width:26ch}
+.sub{color:var(--muted);margin:0 0 26px;max-width:64ch}
+
+.grid{display:grid;grid-template-columns:1fr 310px;gap:32px;align-items:start}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px}
+.label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.seg label{flex:1;position:relative;cursor:pointer;text-align:center;padding:9px 6px;border-left:1px solid var(--rule);font-size:14px}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0}
+.seg label:has(input:checked){background:var(--acc-soft);box-shadow:inset 0 -2px 0 var(--acc);font-weight:500}
+.seg label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:-2px}
+.seg small{display:block;color:var(--muted);font-size:12px}
+
+table.lines{width:100%;border-collapse:collapse;font-size:14px}
+.lines th{font-weight:500;color:var(--muted);font-size:12px;text-align:left;padding:0 6px 6px;border-bottom:1px solid var(--ink)}
+.lines th.r,.lines td.r{text-align:right}
+.lines td.r{white-space:nowrap}
+.lines td.c-item{width:42%}
+.lines td{padding:7px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.lines select{width:100%;min-width:0;font:inherit;font-size:14px;border:1px solid var(--rule);border-radius:5px;padding:7px 6px;background:#fff;color:var(--ink)}
+.qty{display:flex;border:1px solid var(--rule);border-radius:5px;overflow:hidden;width:118px}
+.qty button{appearance:none;border:0;background:var(--soft);width:30px;font-size:17px;color:var(--ink);cursor:pointer}
+.qty input{width:56px;border:0;text-align:center;font:500 15px "IBM Plex Sans",sans-serif;color:var(--ink);padding:6px 0;-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{color:var(--muted);font-size:12px;display:block}
+.st{font-size:12px;white-space:nowrap;display:block}
+.st.ok{color:var(--ok)}.st.warn{color:var(--warn)}.st.bad{color:var(--bad);font-weight:600}
+tr.badrow td{background:var(--bad-soft)}
+.del{appearance:none;border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:4px}
+.add{margin-top:12px;appearance:none;border:1px dashed var(--rule);background:#fff;border-radius:6px;padding:9px 14px;font:inherit;font-size:14px;color:var(--acc);cursor:pointer}
+.mgr-toggle{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-top:14px;cursor:pointer}
+.mgr-toggle input{accent-color:var(--acc);width:16px;height:16px}
+.hide-mgr .mgr{display:none}
+
+.est{position:sticky;top:20px;border:1px solid var(--ink);border-radius:8px;padding:18px 18px 20px}
+.est h2{font-size:16px;font-weight:600;margin:0 0 10px}
+.est table{width:100%;border-collapse:collapse;font-size:14px}
+.est td{padding:6px 0;border-bottom:1px dashed var(--rule)}
+.est td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
+.est .disc td{color:var(--acc)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);margin-top:8px;padding-top:12px}
+.total b{font-size:26px;font-weight:600;letter-spacing:-.01em}
+.nudge{font-size:13px;color:var(--acc);margin:8px 0 0;min-height:1em}
+.mgrbox{margin-top:16px;padding:12px;background:var(--soft);border-radius:6px;font-size:14px}
+.mgrbox .t{font-size:12px;color:var(--muted);margin-bottom:6px}
+.mgrbox .row{display:flex;justify-content:space-between}
+.verdict{margin-top:8px;font-size:13px;font-weight:600}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.btn{display:block;width:100%;margin-top:14px;padding:13px;border-radius:6px;border:0;background:var(--acc);color:#fff;text-align:center;text-decoration:none;font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer}
+.btn:hover{background:#1d3a9c}
+.btn2{display:block;margin-top:8px;padding:11px;border:1px solid var(--rule);border-radius:6px;text-align:center;color:var(--ink);text-decoration:none;font-size:14px}
+
+/* КП */
+#kp{margin:44px 0 0;border:1px solid var(--rule);border-radius:8px;padding:34px 36px;max-width:820px}
+#kp[hidden]{display:none}
+.kp-head{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:18px}
+.kp-head b{font-size:17px}
+.kp-head span{color:var(--muted);font-size:13px;text-align:right}
+#kp h2{font-size:22px;margin:0 0 2px}
+#kp .meta{color:var(--muted);font-size:14px;margin:0 0 18px}
+#kp table{width:100%;border-collapse:collapse;font-size:14px}
+#kp th{text-align:left;font-weight:500;color:var(--muted);font-size:12px;border-bottom:1px solid var(--ink);padding:0 6px 6px}
+#kp td{padding:7px 6px;border-bottom:1px solid var(--rule)}
+#kp .r{text-align:right;white-space:nowrap}
+#kp .sum td{border:0;padding:4px 6px}
+#kp .grand td{border-top:1px solid var(--ink);font-weight:600;font-size:17px;padding-top:10px}
+#kp .cond{color:var(--muted);font-size:13px;margin:18px 0 0}
+.kp-actions{display:flex;gap:10px;margin-top:20px}
+.kp-actions button{appearance:none;border:1px solid var(--ink);background:#fff;border-radius:6px;padding:10px 16px;font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+
+.owner{margin:60px 0 0;padding:30px 0;border-top:1px solid var(--rule)}
+.owner h2{font-size:22px;font-weight:600;margin:0 0 10px;max-width:34ch}
+.owner p{color:var(--muted);max-width:66ch}
+.owner ul{padding-left:20px;max-width:66ch;color:var(--muted)}
+.owner li{margin:4px 0}
+.owner b{color:var(--ink);font-weight:500}
+.pk{width:100%;max-width:780px;border-collapse:collapse;margin:20px 0;font-size:15px}
+.pk th{text-align:left;font-weight:500;font-size:13px;color:var(--muted);border-bottom:1px solid var(--ink);padding:0 10px 8px 0}
+.pk td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.pk td:last-child{white-space:nowrap;font-weight:600;text-align:right}
+.pk th:last-child{text-align:right}
+.cta{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+footer{padding:20px 0 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+
+@media (max-width:1160px){.lines .c-base{display:none}}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .est{position:static}
+  .opts{grid-template-columns:1fr}
+  .lines .c-base,.lines .c-st-h{display:none}
+  #kp{padding:22px 16px}
+}
+@media (max-width:620px){
+  .lines thead{display:none}
+  .lines tbody{display:block}
+  .lines tr{display:grid;grid-template-columns:auto 1fr 28px;grid-template-areas:"it it del" "q pr pr" "st st st";gap:8px 10px;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .lines td{border:0;padding:0;width:auto!important;display:block}
+  .lines td.c-item{grid-area:it}
+  .lines td:nth-child(2){grid-area:q}
+  .lines td.c-base{display:none}
+  .lines td.c-pr{grid-area:pr;align-self:center;text-align:right;color:var(--muted)}
+  .lines td.c-sum{display:none}
+  .lines td.c-pr{font-size:0}
+  .lines td.c-pr::after{content:attr(data-m);font-size:14px}
+  .lines td.c-st{grid-area:st}
+  .lines td:last-child{grid-area:del;align-self:center}
+  .lines .c-st .st{display:inline;margin-right:8px}
+  .lines .c-st .unit{display:inline}
+  tr.badrow td{background:none}
+  tr.badrow{background:var(--bad-soft)}
+}
+@media print{
+  body *{visibility:hidden}
+  #kp,#kp *{visibility:visible}
+  #kp{position:absolute;left:0;top:0;border:0;margin:0;padding:0;max-width:none;width:100%}
+  .kp-actions{display:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо. Компания «ПакОпт», товары и цены вымышленные. Для своей компании калькулятор собирается по вашему прайсу.</div>
+<div class="wrap">
+<header><div class="brand">ПакОпт <small>упаковочные материалы оптом</small></div><a href="#owner" style="color:var(--acc);font-size:14px">Хочу такой себе</a></header>
+
+<h1>Калькулятор менеджера: цена со скидками и КП за 30 секунд</h1>
+<p class="sub">Покупатель пишет: «Почём 36 рулонов стрейча и коробка скотча?» Менеджер выбирает позиции, и калькулятор сам считает скидку от объёма, доставку и проверяет, не продаём ли мы ниже минимальной наценки. Попробуйте изменить количество или тип клиента.</p>
+
+<div class="grid" id="app">
+<div>
+  <div class="opts">
+    <div><span class="label">Тип клиента</span><div class="seg" id="client"></div></div>
+    <div><span class="label">Доставка</span><div class="seg" id="deliv"></div></div>
+  </div>
+  <table class="lines" aria-label="Позиции заказа">
+    <thead><tr><th>Товар</th><th>Кол-во</th><th class="r c-base">Цена опт</th><th class="r">Со скидкой</th><th class="r">Сумма</th><th class="mgr c-st-h">Проверка</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <button class="add" id="add" type="button">+ Добавить позицию</button>
+  <label class="mgr-toggle"><input type="checkbox" id="mgr" checked> Показывать прибыль и проверку наценки (видит только менеджер, в КП не попадает)</label>
+</div>
+
+<aside class="est" aria-live="polite">
+  <h2>Расчёт заказа</h2>
+  <table>
+    <tr><td>Сумма по прайсу</td><td id="s-base"></td></tr>
+    <tr class="disc"><td id="s-disc-l">Скидка</td><td id="s-disc"></td></tr>
+    <tr><td>Доставка</td><td id="s-del"></td></tr>
+  </table>
+  <div class="total"><span>Итого</span><b id="s-tot"></b></div>
+  <p class="nudge" id="nudge"></p>
+  <div class="mgrbox mgr">
+    <div class="t">Только для менеджера</div>
+    <div class="row"><span>Валовая прибыль</span><b id="m-pr"></b></div>
+    <div class="row"><span>Маржа</span><b id="m-pc"></b></div>
+    <div class="verdict" id="m-v"></div>
+  </div>
+  <button class="btn" id="mk" type="button">Сформировать КП</button>
+  <a class="btn2" href="kalkulyator-upakovka.xlsx" download>Скачать этот калькулятор в Excel</a>
+</aside>
+</div>
+
+<section id="kp" hidden aria-label="Коммерческое предложение">
+  <div class="kp-head"><b>ООО «ПакОпт» (демо)</b><span>Упаковочные материалы оптом<br>компания вымышленная</span></div>
+  <h2>Коммерческое предложение</h2>
+  <p class="meta" id="kp-meta"></p>
+  <table>
+    <thead><tr><th>№</th><th>Наименование</th><th class="r">Кол-во</th><th class="r">Цена</th><th class="r">Сумма</th></tr></thead>
+    <tbody id="kp-rows"></tbody>
+    <tfoot id="kp-foot"></tfoot>
+  </table>
+  <p class="cond">Отгрузка 1–2 рабочих дня после оплаты. Предложение действительно 5 рабочих дней. Счёт выставим по запросу.</p>
+  <div class="kp-actions"><button type="button" onclick="window.print()">Сохранить в PDF / печать</button><button type="button" id="kp-close">Скрыть</button></div>
+</section>
+
+<section class="owner" id="owner">
+  <h2>Для владельца оптовой компании: такой калькулятор под ваш прайс</h2>
+  <p>Менеджеры перестают считать цену вручную и сверяться с тремя файлами. Скидки дают по правилам, ниже минимальной наценки без согласования не продают, а КП покупатель получает через минуту после вопроса.</p>
+  <ul>
+    <li><b>Работает в Excel или Google Таблицах</b>: без программ, подписок и обучения. Файл остаётся у вас.</li>
+    <li><b>Ваши правила</b>: скидки от суммы или объёма, цены для дилеров, кратность упаковки, доставка, минимальная наценка по каждой позиции.</li>
+    <li><b>КП с вашим логотипом и реквизитами</b>, сохраняется в PDF.</li>
+    <li><b>Срок</b>: 2–4 рабочих дня после того, как пришлёте прайс и правила скидок.</li>
+  </ul>
+  <table class="pk">
+    <thead><tr><th>Пакет</th><th>Что входит</th><th>Цена</th></tr></thead>
+    <tbody>
+      <tr><td>Старт</td><td>До 50 позиций, один калькулятор, базовое КП</td><td>14 900 ₽</td></tr>
+      <tr><td>Бизнес</td><td>До 300 позиций, скидки, проверка наценки, доставка, КП</td><td>24 900 ₽</td></tr>
+      <tr><td>Про</td><td>До 1000 позиций, несколько прайсов, сложные правила расчёта</td><td>34 900 ₽</td></tr>
+    </tbody>
+  </table>
+  <p>Оплата 50% до начала и 50% после приёмки. Одна доработка по согласованному заданию включена. Работаю как самозанятый, даю чек.</p>
+  <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Обсудить в WhatsApp</a>
+</section>
+
+<footer>Разработчик: Лев Р., самозанятый (НПД). Сайт не собирает персональные данные и не использует cookies; переписка в WhatsApp ведётся по правилам WhatsApp.</footer>
+</div>
+
+<script>
+const D={
+items:[
+["Стрейч-плёнка 500 мм, 17 мкм, 1,5 кг","рул",6,240,320,.18],
+["Стрейч-плёнка 500 мм, 20 мкм, 2 кг","рул",6,310,410,.18],
+["Стрейч-плёнка 500 мм, 23 мкм, 2 кг","рул",6,345,455,.18],
+["Стрейч-плёнка 500 мм, 23 мкм, вторичное сырьё","рул",6,250,320,.18],
+["Мини-стрейч 125 мм, 20 мкм","рул",24,70,98,.2],
+["Скотч прозрачный 48 мм × 66 м, 45 мкм","шт",36,38,56,.2],
+["Скотч прозрачный 48 мм × 150 м, 45 мкм","шт",36,85,118,.2],
+["Скотч коричневый 48 мм × 66 м","шт",36,40,58,.2],
+["Скотч с печатью «Хрупкое» 48 мм × 66 м","шт",36,62,89,.22],
+["Малярная лента 48 мм × 50 м","шт",24,70,99,.2],
+["ПП-лента обвязочная 12 мм × 0,55 мм, 3000 м","бух",1,640,860,.15],
+["ПЭТ-лента 16 мм × 0,8 мм, 1200 м","бух",1,1450,1890,.15],
+["Воздушно-пузырчатая плёнка 1,2 × 100 м, 2 слоя","рул",1,980,1290,.18],
+["Гофрокороб 400×300×300, Т-23","шт",20,48,68,.2],
+["Пакет-майка ПНД 30×55 (100 шт)","уп",20,110,155,.2]],
+volume:[[0,0],[10000,.03],[30000,.05],[70000,.07],[150000,.1]],
+clients:[["Новый",0],["Постоянный",.02],["Дилер",.05]],
+maxDisc:.12,
+deliv:[["Самовывоз",0,0],["По городу",900,30000],["До ТК",500,0]]
+};
+const WA='79256880017';
+const $=id=>document.getElementById(id);
+const rub=(v,d)=>v.toLocaleString('ru-RU',{minimumFractionDigits:d?2:0,maximumFractionDigits:d?2:0})+' ₽';
+const r2=v=>Math.round(v*100)/100;
+let lines=[[2,36],[5,72],[3,30],[10,2]],client=1,deliv=1;
+
+function seg(el,arr,cur,name,sub){
+  el.innerHTML=arr.map((a,i)=>`<label><input type="radio" name="${name}" value="${i}" ${i===cur?'checked':''}>${a[0]}${sub?`<small>${sub(a)}</small>`:''}</label>`).join('');
+}
+seg($('client'),D.clients,client,'cl',a=>a[1]?'−'+Math.round(a[1]*100)+'%':'без скидки');
+seg($('deliv'),D.deliv,deliv,'dl',a=>a[1]?(a[2]?`${a[1]} ₽, от ${a[2]/1000} тыс. бесплатно`:`${a[1]} ₽`):'бесплатно');
+$('client').onchange=e=>{client=+e.target.value;calc()};
+$('deliv').onchange=e=>{deliv=+e.target.value;calc()};
+
+function draw(){
+  $('rows').innerHTML=lines.map((l,i)=>`<tr data-i="${i}">
+   <td class="c-item"><select aria-label="Товар">${D.items.map((it,j)=>`<option value="${j}" ${j===l[0]?'selected':''}>${it[0]}</option>`).join('')}</select></td>
+   <td><div class="qty"><button type="button" data-d="-1" aria-label="Меньше">−</button><input inputmode="numeric" value="${l[1]}" aria-label="Количество"><button type="button" data-d="1" aria-label="Больше">+</button></div><span class="unit"></span></td>
+   <td class="r c-base"></td><td class="r c-pr"></td><td class="r c-sum"></td><td class="mgr c-st"></td>
+   <td><button class="del" type="button" aria-label="Удалить позицию">×</button></td></tr>`).join('');
+  calc();
+}
+$('rows').addEventListener('change',e=>{const i=+e.target.closest('tr').dataset.i;if(e.target.tagName==='SELECT'){lines[i][0]=+e.target.value;calc()}});
+$('rows').addEventListener('input',e=>{if(e.target.tagName==='INPUT'){const i=+e.target.closest('tr').dataset.i;lines[i][1]=Math.max(0,parseInt(e.target.value.replace(/\D/g,''))||0);calc()}});
+$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i;
+  if(e.target.dataset.d){const it=D.items[lines[i][0]];const step=it[2]>1?it[2]:1;lines[i][1]=Math.max(0,lines[i][1]+step*(+e.target.dataset.d));tr.querySelector('input').value=lines[i][1];calc()}
+  if(e.target.classList.contains('del')){lines.splice(i,1);draw()}});
+$('add').onclick=()=>{if(lines.length<10){lines.push([0,6]);draw()}};
+$('mgr').onchange=e=>document.body.classList.toggle('hide-mgr',!e.target.checked);
+
+let last;
+function calc(){
+  const base=lines.reduce((s,l)=>s+D.items[l[0]][4]*l[1],0);
+  let vol=0;for(const [f,d] of D.volume) if(base>=f) vol=d;
+  const disc=Math.min(vol+D.clients[client][1],D.maxDisc);
+  let after=0,cost=0,bad=0;
+  const trs=[...$('rows').children];
+  lines.forEach((l,i)=>{const it=D.items[l[0]];const p=r2(it[4]*(1-disc));const s=r2(p*l[1]);after+=s;cost+=it[3]*l[1];
+    const mk=p/it[3]-1;let st='OK',cls='ok';
+    if(mk<it[5]){st='Ниже минимума';cls='bad';bad++}else if(l[1]%it[2]){st='Не кратно коробке ('+it[2]+')';cls='warn'}
+    const tr=trs[i];if(!tr)return;
+    tr.querySelector('.unit').textContent=it[1]+(it[2]>1?', в коробке '+it[2]:'');
+    tr.querySelector('.c-base').textContent=rub(it[4],1);
+    tr.querySelector('.c-pr').textContent=rub(p,1);tr.querySelector('.c-pr').dataset.m=rub(p,1)+' × '+l[1]+' = '+rub(s,1);
+    tr.querySelector('.c-sum').textContent=rub(s,1);
+    tr.querySelector('.c-st').innerHTML=`<span class="st ${cls}">${st}</span><span class="unit" style="white-space:nowrap">${Math.round(mk*100)}% / мин. ${Math.round(it[5]*100)}%</span>`;
+    tr.classList.toggle('badrow',cls==='bad');
+  });
+  after=r2(after);
+  const dv=D.deliv[deliv];const del=(dv[2]&&after>=dv[2])?0:dv[1];
+  const tot=r2(after+del);
+  $('s-base').textContent=rub(base,1);
+  $('s-disc-l').textContent='Скидка '+Math.round(disc*100)+'%'+(disc?` (объём ${Math.round(vol*100)}% + клиент ${Math.round(D.clients[client][1]*100)}%)`:'');
+  $('s-disc').textContent=disc?'−'+rub(r2(base-after),1):'—';
+  $('s-del').textContent=del?rub(del):'бесплатно';
+  $('s-tot').textContent=rub(tot,1);
+  let n='';
+  if(dv[2]&&after<dv[2]&&after>0)n=`Добавьте товаров на ${rub(Math.ceil(dv[2]-after))}, и доставка станет бесплатной.`;
+  else{const nx=D.volume.find(v=>v[0]>base);if(nx&&base>0&&vol+D.clients[client][1]<D.maxDisc)n=`До скидки ${Math.round(nx[1]*100)}% от объёма не хватает ${rub(Math.ceil(nx[0]-base))} по прайсу.`}
+  $('nudge').textContent=n;
+  const pr=r2(after-cost);
+  $('m-pr').textContent=rub(pr);$('m-pc').textContent=after?(pr/after*100).toFixed(1).replace('.',',')+'%':'—';
+  const v=$('m-v');v.className='verdict '+(bad?'bad':'ok');
+  v.textContent=!lines.length?'':bad?`Позиций ниже минимальной наценки: ${bad}. Согласуйте с руководителем.`:'Цены в норме, КП можно отправлять.';
+  last={base,disc,after,del,tot};
+  if(!$('kp').hidden)kp();
+}
+function kp(){
+  const L=lines.filter(l=>l[1]>0);
+  const d=new Date();
+  $('kp-meta').textContent='от '+d.toLocaleDateString('ru-RU')+' · для ООО «Склад-Сервис» (пример) · доставка: '+D.deliv[deliv][0].toLowerCase();
+  $('kp-rows').innerHTML=L.map((l,i)=>{const it=D.items[l[0]];const p=r2(it[4]*(1-last.disc));return `<tr><td>${i+1}</td><td>${it[0]}</td><td class="r">${l[1]} ${it[1]}</td><td class="r">${rub(p,1)}</td><td class="r">${rub(r2(p*l[1]),1)}</td></tr>`}).join('');
+  $('kp-foot').innerHTML=`<tr class="sum"><td colspan="4" class="r">Сумма по прайсу</td><td class="r">${rub(last.base,1)}</td></tr>
+   <tr class="sum"><td colspan="4" class="r">Ваша скидка ${Math.round(last.disc*100)}%</td><td class="r">${last.disc?'−'+rub(r2(last.base-last.after),1):'—'}</td></tr>
+   <tr class="sum"><td colspan="4" class="r">Доставка</td><td class="r">${last.del?rub(last.del):'бесплатно'}</td></tr>
+   <tr class="grand"><td colspan="4" class="r">Итого к оплате</td><td class="r">${rub(last.tot,1)}</td></tr>`;
+}
+$('mk').onclick=()=>{$('kp').hidden=false;kp();$('kp').scrollIntoView({behavior:'smooth',block:'start'})};
+$('kp-close').onclick=()=>{$('kp').hidden=true};
+$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Посмотрел демо калькулятора для оптовика. Хочу обсудить такой под наш прайс.');
+draw();
+</script>
+</body>
+</html>
