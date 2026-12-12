@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Новогодние заказы кондитерской: даты выдачи, предоплаты, что испечь (демо)</title>
+<meta name="description" content="Таблица заказов для кондитерской на декабрь: сама считает остаток оплаты, раскладывает заказы по дням и показывает, что испечь к нужной дате. Excel или Google Таблицы, без подписок.">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../kalkulyator/fonts/fonts.css">
+<style>
+:root{--paper:#fff;--ink:#1d2125;--muted:#646c74;--rule:#dadee2;--soft:#f2f4f6;--acc:#8a3b12;--acc-soft:#fbefe8;--bad:#b42318;--bad-soft:#fdecea;--ok:#1e7b3a;--ok-soft:#e8f5ec}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.demo{background:var(--soft);color:var(--muted);font-size:13px;padding:8px 20px;text-align:center}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.brand{font-weight:600;font-size:18px}
+.brand small{font-weight:400;color:var(--muted);font-size:13px;margin-left:8px}
+h1{font-weight:600;font-size:clamp(24px,4.4vw,34px);line-height:1.15;letter-spacing:-.01em;margin:30px 0 6px;max-width:28ch}
+.sub{color:var(--muted);margin:0 0 24px;max-width:66ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);border-radius:8px;margin-bottom:26px}
+.kpi{padding:14px 16px;border-left:1px solid var(--rule)}
+.kpi:first-child{border-left:0}
+.kpi span{display:block;font-size:13px;color:var(--muted)}
+.kpi b{font-size:24px;font-weight:600;letter-spacing:-.01em}
+.kpi.bad b{color:var(--bad)}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.day{appearance:none;flex:0 0 auto;border:1px solid var(--rule);background:#fff;border-radius:6px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;text-align:center;min-width:58px;color:var(--ink)}
+.day small{display:block;font-size:11px;color:var(--muted)}
+.day i{display:block;font-style:normal;font-size:11px;color:var(--acc);font-weight:600}
+.day[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc);box-shadow:inset 0 -2px 0 var(--acc)}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:32px;align-items:start}
+h2{font-size:18px;font-weight:600;margin:0 0 10px}
+table.o{width:100%;border-collapse:collapse;font-size:14px}
+.o th{font-weight:500;color:var(--muted);font-size:12px;text-align:left;padding:0 6px 6px;border-bottom:1px solid var(--ink)}
+.o td{padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+.o .r{text-align:right;white-space:nowrap}
+.o .note{display:block;color:var(--muted);font-size:12px}
+.o select{font:inherit;font-size:13px;border:1px solid var(--rule);border-radius:5px;padding:5px 4px;background:#fff;color:var(--ink)}
+tr.ready td{background:var(--ok-soft)}
+tr.done td{color:var(--muted)}
+tr.late td{background:var(--bad-soft)}
+.empty{color:var(--muted);padding:20px 0}
+.side{position:sticky;top:20px;border:1px solid var(--ink);border-radius:8px;padding:18px}
+.side table{width:100%;border-collapse:collapse;font-size:14px}
+.side td{padding:6px 0;border-bottom:1px dashed var(--rule)}
+.side td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
+.side .left{color:var(--acc)}
+.money{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);margin-top:12px;padding-top:12px}
+.money b{font-size:24px}
+.btn2{display:block;margin-top:14px;padding:12px;border-radius:6px;background:var(--acc);color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:15px}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}
+.owner{margin:60px 0 0;padding:30px 0;border-top:1px solid var(--rule)}
+.owner h2{font-size:22px;margin:0 0 10px;max-width:36ch}
+.owner p{color:var(--muted);max-width:66ch}
+.owner ul{padding-left:20px;max-width:66ch;color:var(--muted)}
+.owner li{margin:4px 0}
+.owner b{color:var(--ink);font-weight:500}
+.pk{width:100%;max-width:780px;border-collapse:collapse;margin:20px 0;font-size:15px}
+.pk th{text-align:left;font-weight:500;font-size:13px;color:var(--muted);border-bottom:1px solid var(--ink);padding:0 10px 8px 0}
+.pk td{padding:10px 10px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.pk td:last-child,.pk th:last-child{white-space:nowrap;font-weight:600;text-align:right}
+.cta{display:inline-block;margin-top:8px;padding:13px 20px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(3){border-left:0}.kpi:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:620px){
+  .o thead{display:none}.o tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  .o td{border:0;padding:0}.o td.c-no{display:none}.o td.c-it{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="demo">Демо. Кондитерская «Сахар», клиенты и заказы вымышленные. Для вашей кондитерской таблица настраивается под ваш ассортимент.</div>
+<div class="wrap">
+<header><div class="brand">Сахар <small>торты и наборы на заказ</small></div><a href="#owner" style="color:var(--acc);font-size:14px">Хочу такую себе</a></header>
+
+<h1>Новогодние заказы: кому, к какому дню и сколько осталось получить</h1>
+<p class="sub">В декабре заказов втрое больше, и всё держится на тетрадке и переписке. Здесь каждый заказ в одной таблице: выберите день и увидите, что выдать, что испечь и сколько денег получить при выдаче. Поменяйте статус заказа, и цифры пересчитаются.</p>
+
+<div class="kpis" aria-live="polite">
+  <div class="kpi"><span>Сумма заказов</span><b id="k-sum"></b></div>
+  <div class="kpi"><span>Получено предоплат</span><b id="k-pre"></b></div>
+  <div class="kpi"><span>Осталось получить</span><b id="k-left"></b></div>
+  <div class="kpi" id="k-new-box"><span>Без предоплаты</span><b id="k-new"></b></div>
+</div>
+
+<div class="days" id="days" role="group" aria-label="День выдачи"></div>
+
+<div class="grid">
+<div>
+  <h2 id="d-title"></h2>
+  <table class="o" aria-label="Заказы на день">
+    <thead><tr><th>№</th><th>Время</th><th>Клиент и изделие</th><th class="r">Сумма</th><th class="r">Остаток</th><th>Статус</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<aside class="side" aria-live="polite">
+  <h2>Что испечь к этому дню</h2>
+  <table id="prod"></table>
+  <div class="money"><span>Получить при выдаче</span><b id="d-left"></b></div>
+  <p class="hint">Готовые и выданные позиции из списка выпечки убираются сами.</p>
+  <a class="btn2" href="novogodnie-zakazy.xlsx" download>Скачать таблицу в Excel</a>
+</aside>
+</div>
+
+<section class="owner" id="owner">
+  <h2>Для кондитерской: такая таблица под ваш ассортимент за 1–2 дня</h2>
+  <p>Ничего не теряется в переписке: каждый заказ с датой, составом, надписью и предоплатой. Утром открываете день и видите, что печь и кто приходит. Вечером видно, кто ещё не доплатил.</p>
+  <ul>
+    <li><b>Excel или Google Таблицы</b>: без программ, подписок и интернета. Файл остаётся у вас, можно открыть с телефона.</li>
+    <li><b>Сама считает</b> остаток к оплате, нагрузку по дням и список выпечки на дату.</li>
+    <li><b>Подсвечивает</b> заказы, где дата выдачи наступила, а денег нет.</li>
+    <li><b>Ваш ассортимент и цены</b>, ваш процент предоплаты, ваши статусы.</li>
+  </ul>
+  <table class="pk">
+    <thead><tr><th>Вариант</th><th>Что входит</th><th>Цена</th></tr></thead>
+    <tbody>
+      <tr><td>Шаблон</td><td>Готовая таблица, как в демо. Свой ассортимент вносите сами за 15 минут</td><td>4 900 ₽</td></tr>
+      <tr><td>С настройкой</td><td>Вношу ваш ассортимент, цены и правила предоплаты, показываю, как пользоваться</td><td>9 900 ₽</td></tr>
+      <tr><td>Расширенный</td><td>Плюс доставка и курьеры, несколько точек выдачи, правки до 31 декабря</td><td>14 900 ₽</td></tr>
+    </tbody>
+  </table>
+  <p>Шаблон: оплата 100% до передачи. Настройка: 50% до начала, 50% после приёмки. Работаю как самозанятый, даю чек.</p>
+  <a class="cta" id="wa" href="#" target="_blank" rel="noopener">Обсудить в WhatsApp</a>
+</section>
+
+<footer>Разработчик: Лев Р., самозанятый (НПД). Сайт не собирает персональные данные и не использует cookies; переписка в WhatsApp ведётся по правилам WhatsApp.</footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+const WA='79256880017';
+const $=id=>document.getElementById(id);
+const rub=v=>v.toLocaleString('ru-RU')+' ₽';
+const ST=['Новый','Предоплата','В работе','Готов','Выдан','Отменён'];
+const WD=['вс','пн','вт','ср','чт','пт','сб'];
+const price=Object.fromEntries(DATA.items.map(i=>[i[0],i[2]]));
+const O=DATA.orders.map(o=>({no:o[0],day:o[1],time:o[2],client:o[3],item:o[4],qty:o[5],st:o[6],note:o[7]}));
+O.forEach(o=>{o.sum=price[o.item]*o.qty;o.pre=o.st==='Новый'?0:Math.round(o.sum*.5/10)*10});
+const left=o=>o.st==='Отменён'||o.st==='Выдан'?0:o.sum-o.pre;
+const days=[...new Set(O.map(o=>o.day))].sort((a,b)=>a-b);
+let cur=30;
+
+function kpis(){
+  const act=O.filter(o=>o.st!=='Отменён');
+  $('k-sum').textContent=rub(act.reduce((s,o)=>s+o.sum,0));
+  $('k-pre').textContent=rub(act.reduce((s,o)=>s+o.pre,0));
+  $('k-left').textContent=rub(O.reduce((s,o)=>s+left(o),0));
+  const n=O.filter(o=>o.st==='Новый').length;
+  $('k-new').textContent=n+' поз.';$('k-new-box').classList.toggle('bad',n>0);
+}
+function drawDays(){
+  $('days').innerHTML=days.map(d=>{const dt=new Date(2026,11,d);const n=O.filter(o=>o.day===d&&o.st!=='Отменён').length;
+    return `<button class="day" type="button" data-d="${d}" aria-pressed="${d===cur}">${d}.12<small>${WD[dt.getDay()]}</small><i>${n} поз.</i></button>`}).join('');
+}
+function draw(){
+  const L=O.filter(o=>o.day===cur);
+  const dt=new Date(2026,11,cur);
+  $('d-title').textContent=`Выдача ${cur} декабря, ${WD[dt.getDay()]}`;
+  $('rows').innerHTML=L.length?L.map(o=>{const i=O.indexOf(o);const cls=o.st==='Готов'?'ready':(o.st==='Выдан'||o.st==='Отменён')?'done':'';
+    return `<tr class="${cls}"><td class="c-no">${o.no}</td><td>${o.time}</td><td class="c-it">${o.client}<span class="note">${o.item} × ${o.qty}${o.note?' · «'+o.note+'»':''}</span></td>
+    <td class="r">${rub(o.sum)}</td><td class="r">${left(o)?rub(left(o)):'—'}</td>
+    <td><select data-i="${i}" aria-label="Статус заказа ${o.no}">${ST.map(s=>`<option ${s===o.st?'selected':''}>${s}</option>`).join('')}</select></td></tr>`}).join('')
+    :'<tr><td colspan="6" class="empty">На этот день заказов нет.</td></tr>';
+  const need={};
+  L.filter(o=>o.st!=='Отменён'&&o.st!=='Выдан'&&o.st!=='Готов').forEach(o=>need[o.item]=(need[o.item]||0)+o.qty);
+  const ks=Object.keys(need);
+  $('prod').innerHTML=ks.length?ks.map(k=>`<tr><td>${k}</td><td>${need[k]}</td></tr>`).join(''):'<tr><td>Всё готово</td><td>✓</td></tr>';
+  $('d-left').textContent=rub(L.reduce((s,o)=>s+left(o),0));
+}
+$('days').onclick=e=>{const b=e.target.closest('.day');if(!b)return;cur=+b.dataset.d;drawDays();draw()};
+$('rows').onchange=e=>{const o=O[+e.target.dataset.i];o.st=e.target.value;
+  if(o.st!=='Новый'&&!o.pre)o.pre=Math.round(o.sum*.5/10)*10;
+  if(o.st==='Выдан')o.pre=o.sum;
+  kpis();drawDays();draw()};
+$('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Здравствуйте! Посмотрел демо таблицы новогодних заказов для кондитерской. Хочу обсудить такую под нас.');
+kpis();drawDays();draw();
+</script>
+</body>
+</html>
