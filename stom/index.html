@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стоматология «Смальта» — имплантация, виниры, лечение в Москве</title>
+<meta name="description" content="Стоматология «Смальта» в Москве: имплантация под ключ, виниры, лечение без боли. Цены на сайте, запись на консультацию за 2 минуты.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo">Демо-сайт: клиника, врачи и отзывы вымышлены. Так может выглядеть сайт вашей клиники.</div>
+<nav><div class="wrap">
+ <a class="logo" href="#">Смальта<span>.</span></a>
+ <div class="links"><a href="#uslugi">Услуги</a><a href="#ceny">Цены</a><a href="#vrachi">Врачи</a><a href="#raboty">Работы</a><a href="#otzyvy">Отзывы</a><a href="#kontakty">Контакты</a></div>
+ <a class="tel" href="tel:+79000000000">+7 900 000-00-00</a>
+ <a class="btn p sm" href="#zapis">Записаться</a>
+</div></nav>
+
+<header class="wrap hero">
+ <div>
+  <div class="kick">Стоматология в Москве · м. Сокол</div>
+  <h1>Имплантация и&nbsp;виниры с&nbsp;фиксированной ценой в&nbsp;договоре</h1>
+  <p class="lead">Консультация с 3D-снимком и планом лечения — бесплатно. Цена в плане не меняется, даже если работа займёт больше времени.</p>
+  <div class="cta"><a class="btn p" href="#zapis">Записаться на консультацию</a><a class="btn o" href="#ceny">Смотреть цены</a></div>
+  <div class="facts"><div><b>4,9</b><span>на Яндекс Картах</span></div><div><b>12 лет</b><span>средний стаж врачей</span></div><div><b>3 400+</b><span>установленных имплантов</span></div></div>
+ </div>
+ <div class="stage">
+  <canvas id="tooth" aria-label="3D-модель зуба с имплантом"></canvas>
+  <div class="tag" style="left:2%;top:16%">Коронка <b>цирконий</b></div>
+  <div class="tag" style="right:0;top:56%">Имплант <b>Straumann</b></div>
+ </div>
+</header>
+
+<section id="uslugi"><div class="wrap">
+ <h2>Чем занимаемся</h2>
+ <p class="sub">Под каждое направление — отдельная страница с ценами и ответами на вопросы. На неё удобно вести рекламу в Яндекс Директе.</p>
+ <div class="svc">
+  <div class="card"><span class="n">01</span><h3>Имплантация</h3><p>Под ключ: имплант, абатмент и коронка. Одноэтапная имплантация — зуб в день удаления.</p><span class="pr">от 39 900 ₽</span><a class="more" href="implantaciya.html">Подробнее →</a></div>
+  <div class="card"><span class="n">02</span><h3>Виниры</h3><p>Керамика E.max и композит. Сначала примерка будущей улыбки, потом работа.</p><span class="pr">от 24 000 ₽ / зуб</span><a class="more" href="#ceny" data-tab="1">Цены на виниры →</a></div>
+  <div class="card"><span class="n">03</span><h3>Лечение</h3><p>Кариес, каналы под микроскопом, детская стоматология. С анестезией без боли.</p><span class="pr">от 4 500 ₽</span><a class="more" href="#ceny" data-tab="2">Цены на лечение →</a></div>
+ </div>
+</div></section>
+
+<section id="ceny"><div class="wrap">
+ <h2>Цены</h2>
+ <p class="sub">Администратор меняет цены сам через панель управления, без программиста.</p>
+ <div class="tabs"><button class="on">Имплантация</button><button>Виниры</button><button>Лечение</button></div>
+ <table id="pt"></table>
+ <p class="note">Точная стоимость — после консультации и снимка. Не является публичной офертой.</p>
+</div></section>
+
+<section id="vrachi"><div class="wrap">
+ <h2>Врачи</h2>
+ <p class="sub">Карточки врачей админ добавляет сам: фото, стаж, сертификаты.</p>
+ <div class="docs">
+  <div class="doc"><div class="ph">АК</div><div class="t"><b>Алексей Королёв</b><span>Хирург-имплантолог · 16 лет</span></div></div>
+  <div class="doc"><div class="ph">МС</div><div class="t"><b>Мария Соколова</b><span>Ортопед, виниры · 11 лет</span></div></div>
+  <div class="doc"><div class="ph">ИГ</div><div class="t"><b>Илья Гаврилов</b><span>Терапевт, микроскоп · 9 лет</span></div></div>
+  <div class="doc"><div class="ph">ЕЛ</div><div class="t"><b>Елена Лаврова</b><span>Детский стоматолог · 13 лет</span></div></div>
+ </div>
+</div></section>
+
+<section id="raboty"><div class="wrap">
+ <h2>До и после</h2>
+ <p class="sub">Потяните ползунок. На реальном сайте здесь фото ваших работ с согласия пациентов.</p>
+ <div class="ba" id="ba">
+  <svg viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice"><rect width="800" height="350" fill="#7a3b3b"/><path d="M60 120 Q400 40 740 120 L740 175 Q400 150 60 175Z" fill="#b65c5c"/><g id="tb"></g><path d="M60 250 Q400 330 740 250 L740 175 Q400 200 60 175Z" fill="#b65c5c"/></svg>
+  <svg class="after" viewBox="0 0 800 350" preserveAspectRatio="xMidYMid slice"><rect width="800" height="350" fill="#7a3b3b"/><path d="M60 120 Q400 40 740 120 L740 175 Q400 150 60 175Z" fill="#c46a6a"/><g id="ta"></g><path d="M60 250 Q400 330 740 250 L740 175 Q400 200 60 175Z" fill="#c46a6a"/></svg>
+  <span class="l" style="left:14px">До</span><span class="l" style="right:14px">После: 8 виниров E.max</span>
+  <div class="bar" id="bar"></div>
+ </div>
+</div></section>
+
+<section id="otzyvy"><div class="wrap">
+ <h2>Отзывы</h2>
+ <p class="sub">Подтягиваются с Яндекс Карт — пациенты видят, что отзывы настоящие.</p>
+ <div class="revs">
+  <div class="rev"><div class="st">★★★★★</div>Боялась имплантации 5 лет. Всё сделали за одно посещение, на следующий день уже ела нормально. Цена как в договоре, без доплат.<b>Ирина</b><span>Имплантация · пример отзыва</span></div>
+  <div class="rev"><div class="st">★★★★★</div>Сначала показали, как будут выглядеть виниры, прямо во рту. Только после этого начали. Результат естественный, никто не догадывается.<b>Денис</b><span>Виниры · пример отзыва</span></div>
+  <div class="rev"><div class="st">★★★★★</div>Лечили каналы под микроскопом, ни разу не было больно. Напомнили о приёме в WhatsApp за день — удобно.<b>Ольга</b><span>Лечение · пример отзыва</span></div>
+ </div>
+</div></section>
+
+<section id="zapis"><div class="wrap book">
+ <div>
+  <h2>Запись на бесплатную консультацию</h2>
+  <p class="sub">Заявка сразу приходит администратору в WhatsApp или Telegram — перезвоним за 15 минут в рабочее время.</p>
+  <ul class="steps">
+   <li><b>1</b><div>Осмотр, 3D-снимок и план лечения с ценой</div></li>
+   <li><b>2</b><div>Цена фиксируется в договоре</div></li>
+   <li><b>3</b><div>Лечение в удобные дни, рассрочка 0% до 12 месяцев</div></li>
+  </ul>
+ </div>
+ <div>
+  <form id="f" novalidate>
+   <input name="name" placeholder="Ваше имя" required autocomplete="name">
+   <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel">
+   <select name="svc"><option>Имплантация</option><option>Виниры</option><option>Лечение</option><option>Другое / не знаю</option></select>
+   <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <label class="chk"><input type="checkbox" name="pd" required> <span>Даю <a href="soglasie.html" target="_blank">согласие на обработку персональных данных</a> в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a>. Пожалуйста, не указывайте в заявке сведения о здоровье.</span></label>
+   <button class="btn p" type="submit">Записаться</button>
+   <p class="note" id="err" style="color:#b42318;display:none"></p>
+  </form>
+  <div class="ok" id="ok"><h3>Заявка отправлена</h3><p>Это демо: на реальном сайте администратор получит её в WhatsApp или Telegram и перезвонит.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Частые вопросы</h2>
+ <details><summary>Больно ли ставить имплант?</summary><p>Операция проходит под местной анестезией и длится 30–40 минут. После — обычный дискомфорт 1–2 дня, как после удаления зуба.</p></details>
+ <details><summary>Может ли цена измениться в процессе?</summary><p>Нет. После консультации вы получаете план лечения, цена из плана фиксируется в договоре.</p></details>
+ <details><summary>Есть ли рассрочка?</summary><p>Да, рассрочка 0% до 12 месяцев без первого взноса через банк-партнёр.</p></details>
+ <details><summary>Можно ли получить налоговый вычет?</summary><p>Да, выдаём справку для вычета 13% и копию лицензии.</p></details>
+</div></section>
+
+<footer id="kontakty"><div class="wrap">
+ <div><b>Стоматология «Смальта»</b>Москва, м. Сокол, ул. Примерная, 1 (демо-адрес)<br>Ежедневно 9:00–21:00<br><br>Лицензия на медицинскую деятельность № Л041-00000-00/00000000 (пример)</div>
+ <div><b>Пациентам</b><a href="implantaciya.html">Имплантация</a><a href="#ceny">Цены</a><a href="#vrachi">Врачи</a><a href="#zapis">Запись</a></div>
+ <div><b>Документы</b><a href="privacy.html">Политика конфиденциальности</a><a href="soglasie.html">Согласие на обработку ПДн</a><a href="tel:+79000000000">+7 900 000-00-00</a></div>
+ <div class="warn">Имеются противопоказания. Необходима консультация специалиста.</div>
+</div></footer>
+<div class="mob"><a class="btn o" href="tel:+79000000000">Позвонить</a><a class="btn p" href="#zapis">Записаться</a></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+// цены
+const P=[
+ [['Консультация, 3D-снимок, план лечения','0 ₽'],['Имплант Osstem (Корея) под ключ','39 900 ₽'],['Имплант Straumann (Швейцария) под ключ','79 900 ₽'],['Синус-лифтинг','от 35 000 ₽'],['Все-на-4 / Все-на-6 (челюсть)','от 290 000 ₽']],
+ [['Примерка будущей улыбки (mock-up)','3 500 ₽'],['Композитный винир','от 12 000 ₽'],['Керамический винир E.max','от 24 000 ₽'],['Люминир','от 32 000 ₽'],['Профессиональная гигиена','6 500 ₽']],
+ [['Лечение кариеса с пломбой','от 4 500 ₽'],['Лечение каналов под микроскопом','от 14 000 ₽'],['Удаление зуба','от 3 000 ₽'],['Детский приём','от 2 500 ₽'],['Отбеливание Zoom 4','28 000 ₽']]];
+const tabs=[...document.querySelectorAll('.tabs button')],pt=document.getElementById('pt');
+function show(i){tabs.forEach((b,j)=>b.classList.toggle('on',i===j));pt.innerHTML=P[i].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}
+tabs.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+document.querySelectorAll('[data-tab]').forEach(a=>a.addEventListener('click',()=>show(+a.dataset.tab)));
+
+// до/после: зубы в SVG
+function teeth(g,after){
+ const NS='http://www.w3.org/2000/svg';let x=95;
+ const w=[58,62,66,72,86,92,92,86,72,66,62,58];
+ w.forEach((wi,i)=>{const r=document.createElementNS(NS,'rect');
+  const dy=after?0:[4,-6,8,-3,6,-8,5,-4,9,-2,6,-5][i];
+  r.setAttribute('x',x+3);r.setAttribute('y',108+Math.abs(i-5.5)*3+dy);r.setAttribute('width',wi-6);r.setAttribute('height',112-Math.abs(i-5.5)*5);r.setAttribute('rx',14);
+  r.setAttribute('fill',after?'#f7f5ef':['#d8c48f','#cdb57a','#e1cf9c','#c9ad6e'][i%4]);
+  if(!after&&(i===3||i===8)){r.setAttribute('fill','#a88d52')}
+  g.appendChild(r);x+=wi*.72+4});
+}
+teeth(document.getElementById('tb'),false);teeth(document.getElementById('ta'),true);
+const ba=document.getElementById('ba'),bar=document.getElementById('bar'),af=ba.querySelector('.after');
+function mv(e){const r=ba.getBoundingClientRect();const p=Math.min(98,Math.max(2,(e.clientX-r.left)/r.width*100));bar.style.left=p+'%';af.style.clipPath=`inset(0 0 0 ${p}%)`}
+let drag=false;ba.addEventListener('pointerdown',e=>{drag=true;ba.setPointerCapture(e.pointerId);mv(e)});ba.addEventListener('pointermove',e=>drag&&mv(e));ba.addEventListener('pointerup',()=>drag=false);
+
+// форма
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.phone.addEventListener('input',()=>{let d=f.phone.value.replace(/\D/g,'').replace(/^8/,'7');if(d&&d[0]!=='7')d='7'+d;d=d.slice(0,11);f.phone.value=d.length>1?('+7 ('+d.slice(1,4)+(d.length>4?') '+d.slice(4,7):'')+(d.length>7?'-'+d.slice(7,9):'')+(d.length>9?'-'+d.slice(9,11):'')):d?'+7':''});
+f.addEventListener('submit',e=>{e.preventDefault();
+ if(f.website.value)return;
+ const ph=f.phone.value.replace(/\D/g,'');
+ const m=!f.name.value.trim()?'Укажите имя':ph.length!==11?'Проверьте номер телефона':!f.pd.checked?'Нужно согласие на обработку персональных данных':'';
+ if(m){err.textContent=m;err.style.display='block';return}
+ err.style.display='none';f.style.display='none';document.getElementById('ok').style.display='block';});
+
+// 3D-зуб: коронка + имплант
+(function(){
+ const c=document.getElementById('tooth');if(!window.THREE)return;
+ const R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,10.5);
+ S.add(new THREE.HemisphereLight(0xffffff,0x7d8a95,.75));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(4,6,6);S.add(d);const d2=new THREE.DirectionalLight(0xdfeeff,.4);d2.position.set(-5,-2,-3);S.add(d2);
+ const G=new THREE.Group();S.add(G);
+ // коронка: деформированная сфера с бугорками
+ const cg=new THREE.SphereGeometry(1.25,96,64),p=cg.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);
+  let y=v.y;const top=Math.max(0,y);
+  const cusp=.16*Math.max(0,Math.cos(v.x*2.6))*Math.max(0,Math.cos(v.z*2.6))*top;
+  v.x*=1.05;v.z*=.95;
+  if(y>0){y=y*.62+cusp+(.06*(Math.abs(v.x)+Math.abs(v.z)))}else{y=y*.9;const k=1+y*.32;v.x*=k;v.z*=k}
+  p.setXYZ(i,v.x,y,v.z)}
+ cg.computeVertexNormals();
+ const crown=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:0xebe4d4,roughness:.32,clearcoat:.8,clearcoatRoughness:.2}));
+ crown.position.y=1.15;G.add(crown);
+ // абатмент
+ const ab=new THREE.Mesh(new THREE.CylinderGeometry(.42,.52,.6,48),new THREE.MeshStandardMaterial({color:0xd4dadf,metalness:.45,roughness:.3}));ab.position.y=-.05;G.add(ab);
+ // имплант с резьбой
+ const pts=[];for(let i=0;i<=120;i++){const t=i/120,y=-.35-t*3.1,r=(.58-.2*t*t)+.09*Math.max(0,Math.sin(t*Math.PI*26))*(t<.95?1:0);pts.push(new THREE.Vector2(Math.max(.05,r),y))}
+ pts.push(new THREE.Vector2(0,-3.5));
+ const im=new THREE.Mesh(new THREE.LatheGeometry(pts.reverse(),64),new THREE.MeshStandardMaterial({color:0xb3bec6,metalness:.5,roughness:.32}));G.add(im);
+ G.position.y=.75;G.scale.setScalar(.92);G.rotation.z=.08;
+ function size(){const w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+ addEventListener('resize',size);size();
+ let tx=0,ty=0,rx=0,ry=0,dn=false,lx=0,ly=0,auto=true;
+ c.addEventListener('pointerdown',e=>{dn=true;auto=false;lx=e.clientX;ly=e.clientY;c.style.cursor='grabbing'});
+ addEventListener('pointerup',()=>{dn=false;c.style.cursor='grab'});
+ addEventListener('pointermove',e=>{if(!dn)return;ty+=(e.clientX-lx)*.01;tx+=(e.clientY-ly)*.006;tx=Math.max(-.6,Math.min(.6,tx));lx=e.clientX;ly=e.clientY});
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ gsap.from(G.position,{y:-3,duration:1.4,ease:'power3.out'});gsap.from(G.rotation,{y:-2,duration:1.6,ease:'power3.out'});
+ let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ (function loop(){requestAnimationFrame(loop);if(!vis)return;if(auto&&!red)ty+=.004;rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;G.rotation.x=rx;G.rotation.y=ry;R.render(S,C)})();
+ // при скролле имплант «уходит» в кость
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.to(G.position,{y:1.9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+})();
+// появление блоков: класс .rv добавляется только с JS, контент виден и без него
+(function(){const els=document.querySelectorAll('section h2, .card, .doc, .rev');
+ if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el)}});
+ setTimeout(()=>els.forEach(el=>el.classList.add('in')),6000);})();
+</script>
+</body>
+</html>
