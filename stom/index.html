@@ -20,10 +20,10 @@
 <header class="wrap hero">
  <div>
   <div class="kick">Стоматология в Москве · м. Сокол</div>
-  <h1>Имплантация и&nbsp;виниры с&nbsp;фиксированной ценой в&nbsp;договоре</h1>
+  <h1><span class="ln"><span>Имплантация</span></span><span class="ln"><span>и&nbsp;виниры</span></span><span class="ln"><span>с&nbsp;фиксированной</span></span><span class="ln"><span>ценой в&nbsp;договоре</span></span></h1>
   <p class="lead">Консультация с 3D-снимком и планом лечения — бесплатно. Цена в плане не меняется, даже если работа займёт больше времени.</p>
   <div class="cta"><a class="btn p" href="#zapis">Записаться на консультацию</a><a class="btn o" href="#ceny">Смотреть цены</a></div>
-  <div class="facts"><div><b>4,9</b><span>на Яндекс Картах</span></div><div><b>12 лет</b><span>средний стаж врачей</span></div><div><b>3 400+</b><span>установленных имплантов</span></div></div>
+  <div class="facts"><div><b data-count="4.9">4,9</b><span>на Яндекс Картах</span></div><div><b data-count="12" data-suf=" лет">12 лет</b><span>средний стаж врачей</span></div><div><b data-count="3400" data-suf="+">3 400+</b><span>установленных имплантов</span></div></div>
  </div>
  <div class="stage">
   <canvas id="tooth" aria-label="3D-модель зуба с имплантом"></canvas>
@@ -36,10 +36,23 @@
  <h2>Чем занимаемся</h2>
  <p class="sub">Под каждое направление — отдельная страница с ценами и ответами на вопросы. На неё удобно вести рекламу в Яндекс Директе.</p>
  <div class="svc">
-  <div class="card"><span class="n">01</span><h3>Имплантация</h3><p>Под ключ: имплант, абатмент и коронка. Одноэтапная имплантация — зуб в день удаления.</p><span class="pr">от 39 900 ₽</span><a class="more" href="implantaciya.html">Подробнее →</a></div>
-  <div class="card"><span class="n">02</span><h3>Виниры</h3><p>Керамика E.max и композит. Сначала примерка будущей улыбки, потом работа.</p><span class="pr">от 24 000 ₽ / зуб</span><a class="more" href="#ceny" data-tab="1">Цены на виниры →</a></div>
-  <div class="card"><span class="n">03</span><h3>Лечение</h3><p>Кариес, каналы под микроскопом, детская стоматология. С анестезией без боли.</p><span class="pr">от 4 500 ₽</span><a class="more" href="#ceny" data-tab="2">Цены на лечение →</a></div>
+  <div class="card"><canvas class="m3d" data-model="implant" aria-hidden="true"></canvas><span class="n">01</span><h3>Имплантация</h3><p>Под ключ: имплант, абатмент и коронка. Одноэтапная имплантация — зуб в день удаления.</p><span class="pr">от 39 900 ₽</span><a class="more" href="implantaciya.html">Подробнее →</a></div>
+  <div class="card"><canvas class="m3d" data-model="veneer" aria-hidden="true"></canvas><span class="n">02</span><h3>Виниры</h3><p>Керамика E.max и композит. Сначала примерка будущей улыбки, потом работа.</p><span class="pr">от 24 000 ₽ / зуб</span><a class="more" href="#ceny" data-tab="1">Цены на виниры →</a></div>
+  <div class="card"><canvas class="m3d" data-model="tooth" aria-hidden="true"></canvas><span class="n">03</span><h3>Лечение</h3><p>Кариес, каналы под микроскопом, детская стоматология. С анестезией без боли.</p><span class="pr">от 4 500 ₽</span><a class="more" href="#ceny" data-tab="2">Цены на лечение →</a></div>
  </div>
+</div></section>
+
+<section id="kak" class="asm"><div class="wrap as">
+ <div class="as-txt">
+  <div class="kick">Как проходит имплантация</div>
+  <h2>Новый зуб за&nbsp;3 шага</h2>
+  <ol class="as-steps">
+   <li><b>1</b><div><h3>Имплант</h3><p>Хирург вкручивает титановый корень в кость под анестезией. 30–40 минут.</p></div></li>
+   <li><b>2</b><div><h3>Абатмент</h3><p>Через 2–4 месяца, когда имплант прижился, ставим переходник.</p></div></li>
+   <li><b>3</b><div><h3>Коронка</h3><p>Циркониевая коронка под цвет ваших зубов. Готово — жуёте как своим.</p></div></li>
+  </ol>
+ </div>
+ <canvas id="asm" aria-label="Анимация установки импланта"></canvas>
 </div></section>
 
 <section id="ceny"><div class="wrap">
@@ -125,6 +138,7 @@
 <script src="js/three.min.js"></script>
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
+<script src="js/app.js"></script>
 <script>
 // цены
 const P=[
@@ -162,45 +176,6 @@ f.addEventListener('submit',e=>{e.preventDefault();
  if(m){err.textContent=m;err.style.display='block';return}
  err.style.display='none';f.style.display='none';document.getElementById('ok').style.display='block';});
 
-// 3D-зуб: коронка + имплант
-(function(){
- const c=document.getElementById('tooth');if(!window.THREE)return;
- const R=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
- const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(32,1,.1,100);C.position.set(0,0,10.5);
- S.add(new THREE.HemisphereLight(0xffffff,0x7d8a95,.75));const d=new THREE.DirectionalLight(0xffffff,.9);d.position.set(4,6,6);S.add(d);const d2=new THREE.DirectionalLight(0xdfeeff,.4);d2.position.set(-5,-2,-3);S.add(d2);
- const G=new THREE.Group();S.add(G);
- // коронка: деформированная сфера с бугорками
- const cg=new THREE.SphereGeometry(1.25,96,64),p=cg.attributes.position,v=new THREE.Vector3();
- for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);
-  let y=v.y;const top=Math.max(0,y);
-  const cusp=.16*Math.max(0,Math.cos(v.x*2.6))*Math.max(0,Math.cos(v.z*2.6))*top;
-  v.x*=1.05;v.z*=.95;
-  if(y>0){y=y*.62+cusp+(.06*(Math.abs(v.x)+Math.abs(v.z)))}else{y=y*.9;const k=1+y*.32;v.x*=k;v.z*=k}
-  p.setXYZ(i,v.x,y,v.z)}
- cg.computeVertexNormals();
- const crown=new THREE.Mesh(cg,new THREE.MeshPhysicalMaterial({color:0xebe4d4,roughness:.32,clearcoat:.8,clearcoatRoughness:.2}));
- crown.position.y=1.15;G.add(crown);
- // абатмент
- const ab=new THREE.Mesh(new THREE.CylinderGeometry(.42,.52,.6,48),new THREE.MeshStandardMaterial({color:0xd4dadf,metalness:.45,roughness:.3}));ab.position.y=-.05;G.add(ab);
- // имплант с резьбой
- const pts=[];for(let i=0;i<=120;i++){const t=i/120,y=-.35-t*3.1,r=(.58-.2*t*t)+.09*Math.max(0,Math.sin(t*Math.PI*26))*(t<.95?1:0);pts.push(new THREE.Vector2(Math.max(.05,r),y))}
- pts.push(new THREE.Vector2(0,-3.5));
- const im=new THREE.Mesh(new THREE.LatheGeometry(pts.reverse(),64),new THREE.MeshStandardMaterial({color:0xb3bec6,metalness:.5,roughness:.32}));G.add(im);
- G.position.y=.75;G.scale.setScalar(.92);G.rotation.z=.08;
- function size(){const w=c.clientWidth,h=c.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
- addEventListener('resize',size);size();
- let tx=0,ty=0,rx=0,ry=0,dn=false,lx=0,ly=0,auto=true;
- c.addEventListener('pointerdown',e=>{dn=true;auto=false;lx=e.clientX;ly=e.clientY;c.style.cursor='grabbing'});
- addEventListener('pointerup',()=>{dn=false;c.style.cursor='grab'});
- addEventListener('pointermove',e=>{if(!dn)return;ty+=(e.clientX-lx)*.01;tx+=(e.clientY-ly)*.006;tx=Math.max(-.6,Math.min(.6,tx));lx=e.clientX;ly=e.clientY});
- const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
- gsap.from(G.position,{y:-3,duration:1.4,ease:'power3.out'});gsap.from(G.rotation,{y:-2,duration:1.6,ease:'power3.out'});
- let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
- (function loop(){requestAnimationFrame(loop);if(!vis)return;if(auto&&!red)ty+=.004;rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;G.rotation.x=rx;G.rotation.y=ry;R.render(S,C)})();
- // при скролле имплант «уходит» в кость
- gsap.registerPlugin(ScrollTrigger);
- gsap.to(G.position,{y:1.9,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-})();
 // появление блоков: класс .rv добавляется только с JS, контент виден и без него
 (function(){const els=document.querySelectorAll('section h2, .card, .doc, .rev');
  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
