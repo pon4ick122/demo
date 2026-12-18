@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сима — черновик сайта: бронь онлайн</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Сима: фото, цены, отзывы и бронь даты онлайн. Черновик сайта по данным с Яндекс Карт.">
+<meta property="og:type" content="website"><meta property="og:title" content="Сима — черновик сайта"><meta property="og:description" content="Фото, цены, отзывы и бронь новогодних дат — собрано по данным с Яндекс Карт.">
+<meta property="og:image" content="https://pon4ick122.github.io/demo/b-sima/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<style>@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(../banya-kit/fonts/lora-500-normal-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Lora;font-weight:500;font-display:swap;src:url(../banya-kit/fonts/lora-500-normal-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD}
+@font-face{font-family:Lora;font-style:italic;font-weight:500;font-display:swap;src:url(../banya-kit/fonts/lora-500-italic-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:Lora;font-style:italic;font-weight:500;font-display:swap;src:url(../banya-kit/fonts/lora-500-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../banya-kit/fonts/manrope-400-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Manrope;font-weight:400;font-display:swap;src:url(../banya-kit/fonts/manrope-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../banya-kit/fonts/manrope-600-cyrillic.woff2) format("woff2");unicode-range:U+0400-045F,U+2116}
+@font-face{font-family:Manrope;font-weight:600;font-display:swap;src:url(../banya-kit/fonts/manrope-600-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2192}
+:root{--bg:#F3F0E7;--forest:#30372F;--oak:#89694D;--sand:#B9A88F;--clay:#A66F4C;--snow:#DCE2DF;--olive:#555B4A;--line:#D7D1C5}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--forest)}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+.demo{background:#EFE6CF;color:#4a3d22;font-size:13px;text-align:center;padding:7px 14px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+em{font-style:italic;color:var(--clay)}
+.cap{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive)}
+header{position:sticky;top:0;z-index:20;background:rgba(243,240,231,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:26px;height:64px}
+.logo{font:500 21px Lora,serif;text-decoration:none;margin-right:auto}
+header a.m{text-decoration:none;font-size:14.5px;color:var(--olive)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--forest);color:#F3F0E7;padding:14px 26px;border-radius:2px;text-decoration:none;font-weight:600;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.btn:hover{background:#232a23}
+.btn.o{background:transparent;color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.hero{position:relative;height:min(860px,calc(100vh - 100px));min-height:620px;overflow:hidden}
+#srub{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,rgba(243,240,231,.92) 30%,rgba(243,240,231,0) 52%)}
+.hero .w{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .txt{max-width:520px}
+.hero h1{font-size:clamp(38px,4.1vw,62px);margin:18px 0 20px}
+.hero p.lead{font-size:18px;color:var(--olive);max-width:440px;margin-bottom:30px}
+.hero .meta{margin-top:22px;font-size:14px;color:var(--olive)}
+.hero .meta b{color:var(--forest)}
+.hero .foot{position:absolute;left:28px;right:28px;bottom:26px;z-index:2;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+.in{opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.215,.61,.355,1),transform .6s cubic-bezier(.215,.61,.355,1)}
+.ready .in{opacity:1;transform:none}
+.ready .d1{transition-delay:.35s}.ready .d2{transition-delay:.5s}.ready .d3{transition-delay:.8s}.ready .d4{transition-delay:1s}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(32px,3.6vw,52px);margin:14px 0 34px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:230px;gap:10px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;background:var(--snow)}
+.gal img:first-child{grid-row:span 2}
+.note{font-size:13px;color:var(--olive);margin-top:14px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.row{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row b{font:500 20px Lora,serif;white-space:nowrap}
+.bron{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start}
+.cal{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.mt{font:500 20px Lora,serif;margin-bottom:10px}
+.wd,.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--olive);text-align:center;padding-bottom:4px}
+.grid button{aspect-ratio:1;border:1px solid var(--line);background:#F8F6F0;font:500 14px Manrope,sans-serif;color:var(--forest);cursor:pointer;border-radius:2px}
+.grid button:hover{border-color:var(--forest)}
+.grid button:disabled{opacity:.3;cursor:default;background:transparent}
+.grid button.on{background:var(--forest);color:#F3F0E7;border-color:var(--forest)}
+.form{background:#F8F6F0;border:1px solid var(--line);padding:30px}
+.form label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive);margin:16px 0 6px}
+.form select,.form input{width:100%;padding:12px 14px;border:1px solid var(--line);background:#fff;font:16px Manrope,sans-serif;color:var(--forest);border-radius:2px}
+.form .sel{font:500 24px Lora,serif;margin-top:4px;min-height:34px}
+.form .btn{width:100%;justify-content:center;margin-top:24px}
+.form small{display:block;margin-top:12px;color:var(--olive);font-size:12.5px;line-height:1.5}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev blockquote{background:#F8F6F0;border:1px solid var(--line);padding:26px;font-size:15px}
+.rev blockquote:before{content:"«";display:block;font:500 44px/0.6 Lora,serif;color:var(--clay);margin-bottom:8px}
+.where{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.kv div{padding:14px 0;border-bottom:1px solid var(--line)}
+.kv small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--olive)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font:500 19px Lora,serif;list-style:none}
+summary:after{content:"+";float:right;color:var(--clay)}
+details[open] summary:after{content:"–"}
+details p{margin-top:10px;color:var(--olive)}
+footer{background:var(--forest);color:#DCE2DF;padding:34px 0;font-size:13.5px}
+.sticky{display:none}
+@media (max-width:820px){
+ header a.m{display:none}
+ .hero{height:auto;min-height:0}
+ .hero:before{display:none}
+ .hero .w{padding-top:36px}
+ #srub{position:relative;height:330px;margin-top:6px}
+ .hero .foot{display:none}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+ .price,.bron,.cal,.rev,.where{grid-template-columns:1fr}
+ section{padding:64px 0}
+ .sticky{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:center}
+ footer{padding-bottom:90px}
+}
+@media (prefers-reduced-motion:reduce){.in{opacity:1;transform:none;transition:none}}
+</style></head><body>
+<div class="demo">Черновик сайта для «Сима». Собран по открытым данным с Яндекс Карт, чтобы показать, как может выглядеть ваш сайт. Это не официальный сайт.</div>
+<header><div class="w"><a class="logo" href="#">Сима</a><a class="m" href="#foto">Фото</a><a class="m" href="#ceny">Цены</a><a class="m" href="#otzyvy">Отзывы</a><a class="m" href="#kontakty">Контакты</a><a class="btn" href="#bron">Забронировать</a></div></header>
+
+<div class="hero"><canvas id="srub" aria-hidden="true" data-photo="https://avatars.mds.yandex.net/get-altay/21608347/2a000001a208492ae2686ebe73a9a6903faf/XXL"></canvas>
+<div class="w"><div class="txt">
+ <div class="cap in">Баня · Москва и область</div>
+ <h1 class="in d1">Сима — <em>место, где становится тепло</em></h1>
+ <p class="lead in d2">Парная, отдых после города и бронь удобной даты в пару нажатий.</p>
+ <div class="in d3"><a class="btn" href="#bron">Выбрать дату →</a></div>
+ <div class="meta in d4"><b>★ 5,0</b> · 290 оценок на Яндекс Картах · от <b>2 000 ₽</b></div>
+</div></div>
+<div class="foot"><span>Чечёрский пр., вл5с378</span><span>Тепло · пар · тишина</span></div></div>
+
+<section id="foto"><div class="w"><div class="cap">02 · Место</div><h2>Как у нас <em>внутри</em></h2><div class="gal"><img src="https://avatars.mds.yandex.net/get-altay/20410725/2a0000019ee4bdc571e96fd4abe60ccf16ae/XXL" alt="Сима — фото 1" loading="lazy" referrerpolicy="no-referrer"><img src="https://avatars.mds.yandex.net/get-altay/16410529/2a00000199cfa4d5b85a836d73e200edd4aa/XXL" alt="Сима — фото 2" loading="lazy" referrerpolicy="no-referrer"><img src="https://avatars.mds.yandex.net/get-altay/15286626/2a00000199cfb5e898ccf407ef79b9093abc/XXL" alt="Сима — фото 3" loading="lazy" referrerpolicy="no-referrer"><img src="https://avatars.mds.yandex.net/get-altay/19766436/2a0000019d487d07cb46446f4bb3e7904516/XXL" alt="Сима — фото 4" loading="lazy" referrerpolicy="no-referrer"><img src="https://avatars.mds.yandex.net/get-altay/15389647/2a00000199cfdf786c6476fb603b2bff13ae/XXL" alt="Сима — фото 5" loading="lazy" referrerpolicy="no-referrer"></div><p class="note">Фото — с вашей карточки на Яндекс Картах. На сайте можно поставить свои лучшие снимки парной, комнаты отдыха и территории.</p></div></section>
+
+<section id="ceny"><div class="w"><div class="cap">03 · Стоимость</div><h2>Цены и <em>услуги</em></h2><div class="price"><div class="row"><span>За одного или двух человек от</span><b>2 000 ₽</b></div><div class="row"><span>За троих человек от</span><b>2 200 ₽</b></div><div class="row"><span>За четырёх человек от</span><b>2 400 ₽</b></div><div class="row"><span>Веники дубовые</span><b>600 ₽</b></div><div class="row"><span>Купель</span><b>500 ₽</b></div></div><p class="note">Цены — с карточки на Яндекс Картах. На готовом сайте вы меняете их сами.</p></div></section>
+
+<section id="bron"><div class="w"><div class="cap">04 · Бронирование</div><h2>Выберите <em>дату</em></h2>
+<div class="bron"><div><div class="cal"><div class="mon"><div class="mt">Декабрь 2026</div><div class="wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="grid"><i></i><button type="button" data-d="2026-12-01" disabled>1</button><button type="button" data-d="2026-12-02" disabled>2</button><button type="button" data-d="2026-12-03" disabled>3</button><button type="button" data-d="2026-12-04" disabled>4</button><button type="button" data-d="2026-12-05" disabled>5</button><button type="button" data-d="2026-12-06" disabled>6</button><button type="button" data-d="2026-12-07" disabled>7</button><button type="button" data-d="2026-12-08" disabled>8</button><button type="button" data-d="2026-12-09" disabled>9</button><button type="button" data-d="2026-12-10" disabled>10</button><button type="button" data-d="2026-12-11" disabled>11</button><button type="button" data-d="2026-12-12" disabled>12</button><button type="button" data-d="2026-12-13" disabled>13</button><button type="button" data-d="2026-12-14" disabled>14</button><button type="button" data-d="2026-12-15" disabled>15</button><button type="button" data-d="2026-12-16" disabled>16</button><button type="button" data-d="2026-12-17" disabled>17</button><button type="button" data-d="2026-12-18" disabled>18</button><button type="button" data-d="2026-12-19">19</button><button type="button" data-d="2026-12-20">20</button><button type="button" data-d="2026-12-21">21</button><button type="button" data-d="2026-12-22">22</button><button type="button" data-d="2026-12-23">23</button><button type="button" data-d="2026-12-24">24</button><button type="button" data-d="2026-12-25">25</button><button type="button" data-d="2026-12-26">26</button><button type="button" data-d="2026-12-27">27</button><button type="button" data-d="2026-12-28">28</button><button type="button" data-d="2026-12-29">29</button><button type="button" data-d="2026-12-30">30</button><button type="button" data-d="2026-12-31">31</button></div></div><div class="mon"><div class="mt">Январь 2027</div><div class="wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div><div class="grid"><i></i><i></i><i></i><i></i><button type="button" data-d="2027-01-01">1</button><button type="button" data-d="2027-01-02">2</button><button type="button" data-d="2027-01-03">3</button><button type="button" data-d="2027-01-04">4</button><button type="button" data-d="2027-01-05">5</button><button type="button" data-d="2027-01-06">6</button><button type="button" data-d="2027-01-07">7</button><button type="button" data-d="2027-01-08">8</button><button type="button" data-d="2027-01-09">9</button><button type="button" data-d="2027-01-10">10</button><button type="button" data-d="2027-01-11">11</button><button type="button" data-d="2027-01-12">12</button><button type="button" data-d="2027-01-13">13</button><button type="button" data-d="2027-01-14">14</button><button type="button" data-d="2027-01-15">15</button><button type="button" data-d="2027-01-16">16</button><button type="button" data-d="2027-01-17">17</button><button type="button" data-d="2027-01-18">18</button><button type="button" data-d="2027-01-19">19</button><button type="button" data-d="2027-01-20">20</button><button type="button" data-d="2027-01-21">21</button><button type="button" data-d="2027-01-22">22</button><button type="button" data-d="2027-01-23">23</button><button type="button" data-d="2027-01-24">24</button><button type="button" data-d="2027-01-25">25</button><button type="button" data-d="2027-01-26">26</button><button type="button" data-d="2027-01-27">27</button><button type="button" data-d="2027-01-28">28</button><button type="button" data-d="2027-01-29">29</button><button type="button" data-d="2027-01-30">30</button><button type="button" data-d="2027-01-31">31</button></div></div></div><p class="note">Пример оформления: на готовом сайте занятые даты отмечаете вы или они подтягиваются из вашей системы брони.</p></div>
+<form class="form" id="bf" onsubmit="return false"><div class="cap">Ваша заявка</div><div class="sel" id="seld">Дата не выбрана</div>
+<label for="tm">Время</label><select id="tm"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option selected>18:00</option><option>20:00</option><option>22:00</option></select>
+<label for="gs">Гостей</label><select id="gs"><option>2</option><option selected>4</option><option>6</option><option>8</option><option>10+</option></select>
+<a class="btn" id="go" href="https://wa.me/79821204316" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
+<small>Кнопка откроет WhatsApp с готовым текстом заявки — администратор подтвердит время. Мы ничего не храним.</small></form></div></div></section>
+
+<section id="otzyvy"><div class="w"><div class="cap">05 · 290 оценок · 5,0 на Яндекс Картах</div><h2>Что говорят <em>гости</em></h2><div class="rev"><blockquote>Были в бане первый раз вчера и такое приятное послевкусие☺️ что было приятно заметить: Это детали, которые говорят о том, что хозяева любят свое дело и</blockquote><blockquote>Были в этой небольшой русской бане — и остались в полном восторге! Несмотря на компактные размеры, внутри всё продумано: парная прогревается быстро, жар мягкий и настоящий, по-русски. Особенно понравилось, что есть веники и можно запарить травы — аромат стоял</blockquote><blockquote>Вчера посетили эту баню с друзьями, решили так отпраздновать день рождения 🥳 Уютная и чистая индивидуальная баня в нескольких минутах от метро с полотенцами, тапочками, вкусным травяным чаем, банными шапочками,</blockquote></div></div></section>
+
+<section id="kontakty"><div class="w where"><div><div class="cap">06 · Как добраться</div><h2>Ждём <em>в гости</em></h2>
+<div class="kv"><div><small>Адрес</small>Чечёрский пр., вл5с378</div><div><small>Телефон</small><a href="tel:+79821204316">+7 982 120-43-16</a></div><div><small>Часы работы</small>ежедневно, 08:00–02:00</div><div><small>На карте</small><a href="https://yandex.ru/maps/org/sima/147084195968/" target="_blank" rel="noopener">Открыть в Яндекс Картах</a></div></div>
+<p style="margin-top:28px"><a class="btn" href="#bron">Забронировать</a></p></div>
+<div><div class="cap">Вопросы</div><h2 style="font-size:32px">Частые <em>вопросы</em></h2><details><summary>Как забронировать?</summary><p>Выберите дату, время и число гостей — заявка уйдёт администратору, он подтвердит бронь.</p></details><details><summary>Можно ли подарить посещение?</summary><p>На готовом сайте можно включить подарочные сертификаты: гость выбирает сумму и получает открытку с номером.</p></details><details><summary>Что взять с собой?</summary><p>Этот блок вы заполняете сами: полотенца, тапочки, веники, что есть на месте.</p></details></div></div></section>
+
+<div class="sticky"><a class="btn" href="#bron" style="width:100%;justify-content:center">Забронировать</a></div>
+<footer><div class="w">Черновик подготовил Лев Рындин — сайты для бань, саун и загородного отдыха. Пример сданного сайта: <a href="https://pon4ick122.github.io/demo/keys/massagebar/">кейс «Массаж Бар» (masbar.ru)</a> · WhatsApp <a href="https://wa.me/79256880017">+7 925 688-00-17</a></div></footer>
+<script>
+(function(){requestAnimationFrame(function(){document.body.classList.add('ready')});
+var d=null,sel=document.getElementById('seld'),go=document.getElementById('go'),mob=true,base="https://wa.me/79821204316",nm="Сима";
+var M=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function upd(){if(!mob)return;var t='Здравствуйте! Хочу забронировать '+nm+(d?' на '+d.getDate()+' '+M[d.getMonth()]:'')+', '+document.getElementById('tm').value+', гостей: '+document.getElementById('gs').value+'.';go.href=base+'?text='+encodeURIComponent(t)}
+document.querySelectorAll('.grid button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.grid button.on').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+var p=b.dataset.d.split('-');d=new Date(+p[0],+p[1]-1,+p[2]);sel.textContent=d.getDate()+' '+M[d.getMonth()];upd()})});
+['tm','gs'].forEach(function(i){document.getElementById(i).addEventListener('change',upd)});upd();})();
+</script>
+<script src="../banya-kit/js/three.min.js" defer></script><script src="../banya-kit/js/srub.js" defer></script>
+</body></html>
