@@ -20,7 +20,7 @@
 <link rel="preload" href="fonts/manrope-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/kf.css">
 </head>
-<body data-prices="prices.csv" data-sheet="" data-wa="">
+<body data-demo="1" data-prices="prices.csv" data-sheet="" data-wa="">
 
 <header class="top">
   <span class="brand">Бани из бревна</span>
@@ -48,6 +48,7 @@
       <table class="lines" id="lines"><tbody></tbody></table>
       <p class="total"><span>Итого</span><b id="total">—</b></p>
       <p class="note">Цена по прайсу компании на сегодня. Финальную смету подтверждает менеджер после уточнения участка и доставки.</p>
+      <p class="note warn" id="noPrice" hidden>Цены сейчас не загрузились. Отправьте комплектацию — менеджер рассчитает стоимость.</p>
       <div class="actions">
         <a class="btn primary" href="#lead">Отправить комплектацию</a>
         <button class="btn" type="button" id="share">Скопировать ссылку</button>
