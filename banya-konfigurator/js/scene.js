@@ -74,6 +74,17 @@
         for (var j = 0; j < 7; j++) { var q = Math.round(j * h / 7) + 2; if (vertical) x.fillRect(q, 0, 1, h); else x.fillRect(0, q, w, 1); }
       }, true);
     }
+    /* брус: волокна вдоль, тёмные фаски сверху и снизу каждого бруска (v 0..1 на грань) */
+    function brusTex() {
+      var base = woodTex(512, 64, 24, 3, false).image;
+      return canvasTex(512, 64, function (x, w, h) {
+        x.drawImage(base, 0, 0);
+        var g = x.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, 'rgba(50,32,18,.6)'); g.addColorStop(.08, 'rgba(50,32,18,0)');
+        g.addColorStop(.92, 'rgba(50,32,18,0)'); g.addColorStop(1, 'rgba(50,32,18,.6)');
+        x.fillStyle = g; x.fillRect(0, 0, w, h);
+      }, true);
+    }
     function ringTex() {
       return canvasTex(128, 128, function (x) {
         x.fillStyle = '#F0E2CB'; x.fillRect(0, 0, 128, 128);
@@ -123,7 +134,8 @@
     var mEnd = new THREE.MeshStandardMaterial({ map: tRing, roughness: .82 });
     var mBoard = new THREE.MeshStandardMaterial({ map: tBoard, roughness: .8 });
     var mBoardV = new THREE.MeshStandardMaterial({ map: tBoardV, roughness: .8 });
-    var WOOD = [mLog, mEnd, mBoard, mBoardV];
+    var mBrus = new THREE.MeshStandardMaterial({ map: brusTex(), roughness: .8 });
+    var WOOD = [mLog, mEnd, mBoard, mBoardV, mBrus];
     var ROOF = {
       metal: { tex: roofTex('metal'), color: '#3B3F43', rough: .48, metal: .35, bump: .025 },
       soft: { tex: roofTex('soft'), color: '#6A4636', rough: .92, metal: 0, bump: .02 },
@@ -162,9 +174,25 @@
     blob.rotation.x = -Math.PI / 2; blob.position.y = .004; sc.add(blob);
 
     /* ---------- постройка ---------- */
-    var D = .24, PITCH = .205, N = 11, EXT = .3, BASE = .45, OV = .45, OVX = .45, TH = .12;
-    var TOPF = BASE + D + (N - 1) * PITCH;              /* верх длинных стен (на них лежат свесы) */
-    var TOPS = TOPF - PITCH / 2;                          /* верх торцевых стен (на полвенца ниже) */
+    var BASE = .45, OV = .45, OVX = .45, TH = .12;
+    /* стены: бревно (венцы в чашу), профилированный брус (концы на выпуск), каркас (панели с обшивкой).
+       D — толщина, PITCH — шаг венцов, EXT — выпуск концов за угол. */
+    var WALLS = {
+      log: { kind: 'log', D: .24, PITCH: .205, N: 11, EXT: .3 },
+      brus: { kind: 'brus', D: .15, PITCH: .145, N: 16, EXT: .2 },
+      karkas: { kind: 'panel', D: .2, H: 2.3, EXT: 0 }
+    };
+    var W, D, PITCH, N, EXT, FACE, TOPF, TOPS;
+    function setWall(id) {
+      W = WALLS[id] || WALLS.log; D = W.D; EXT = W.EXT; FACE = D / 2;      /* FACE — от оси стены до наружной грани */
+      if (W.kind === 'panel') { PITCH = 0; N = 0; TOPF = BASE + W.H; TOPS = TOPF; }
+      else {
+        PITCH = W.PITCH; N = W.N;
+        TOPF = W.kind === 'log' ? BASE + D + (N - 1) * PITCH : BASE + N * PITCH;   /* верх длинных стен (на них свесы) */
+        TOPS = TOPF - PITCH / 2;                                                   /* торцевые — на полвенца ниже */
+      }
+    }
+    setWall('log');
     var seg = mob ? 12 : 16;
 
     var house = null, dims = null, built = null, extraTex = [];
@@ -200,16 +228,42 @@
     }
     function log(a, b, y, c, alongX, seed) {
       var len = b - a; if (len < .15) return;
-      var m = new THREE.Mesh(logGeo(len, seed), [mLog, mEnd, mEnd]);
-      if (alongX) { m.rotation.z = -Math.PI / 2; m.position.set((a + b) / 2, y, c); }
-      else { m.rotation.x = Math.PI / 2; m.position.set(c, y, (a + b) / 2); }
+      var m;
+      if (W.kind === 'log') {
+        m = new THREE.Mesh(logGeo(len, seed), [mLog, mEnd, mEnd]);
+        if (alongX) { m.rotation.z = -Math.PI / 2; m.position.set((a + b) / 2, y, c); }
+        else { m.rotation.x = Math.PI / 2; m.position.set(c, y, (a + b) / 2); }
+      } else {                                            /* брусок: длина по локальной X, швы — тёмные фаски текстуры */
+        var g = new THREE.BoxGeometry(len, PITCH - .006, D), uv = g.attributes.uv;
+        for (var i = 8; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len + seed * .37, uv.getY(i));
+        m = new THREE.Mesh(g, [mEnd, mEnd, mBrus, mBrus, mBrus, mBrus]);
+        m.position.set(alongX ? (a + b) / 2 : c, y, alongX ? c : (a + b) / 2);
+        if (!alongX) m.rotation.y = Math.PI / 2;
+      }
       add(m, 'wall');
+    }
+    /* каркасная стена: обшивка «имитация бруса», проёмы вырезаны кусками */
+    function panelWall(u0, u1, c, alongX, openings) {
+      var cur = u0, ops = openings.slice().sort(function (p, q) { return p.u - q.u; });
+      function piece(a, b, ya, yb) {
+        var len = b - a, h = yb - ya; if (len < .01 || h < .01) return;
+        var g = new THREE.BoxGeometry(len, h, D); scaleUV(g, len, h);
+        var m = add(new THREE.Mesh(g, mBoard), 'wall');
+        m.position.set(alongX ? (a + b) / 2 : c, (ya + yb) / 2, alongX ? c : (a + b) / 2);
+        if (!alongX) m.rotation.y = Math.PI / 2;
+      }
+      ops.forEach(function (o) {
+        var a = o.u - o.w / 2, b = o.u + o.w / 2;
+        piece(cur, a, BASE, TOPF); piece(a, b, BASE, o.y0); piece(a, b, o.y1, TOPF); cur = b;
+      });
+      piece(cur, u1, BASE, TOPF);
     }
     /* стена из брёвен с проёмами: u — координата вдоль стены */
     function wall(u0, u1, c, alongX, ys, openings, seed) {
       ys.forEach(function (y, i) {
         var cuts = [];
-        openings.forEach(function (o) { if (y + D / 2 > o.y0 && y - D / 2 < o.y1) cuts.push([o.u - o.w / 2 - .06, o.u + o.w / 2 + .06]); });
+        var eh = W.kind === 'log' ? D / 2 : PITCH / 2;
+        openings.forEach(function (o) { if (y + eh > o.y0 && y - eh < o.y1) cuts.push([o.u - o.w / 2 - .06, o.u + o.w / 2 + .06]); });
         cuts.sort(function (p, q) { return p[0] - q[0]; });
         var from = u0, s = seed + i * 1.37;
         cuts.forEach(function (cu) { log(from, cu[0], y, c, alongX, s + cu[0]); from = cu[1]; });
@@ -232,8 +286,8 @@
         var sill = add(new THREE.Mesh(new THREE.BoxGeometry(o.w + .26, .05, .14), mBoard), 'trim', g); sill.position.set(0, -h / 2 - t - .02, .04);
       }
       var cy = (o.y0 + o.y1) / 2;
-      if (side === 'front') g.position.set(o.u, cy, hz + .14);
-      else { g.rotation.y = Math.PI / 2; g.position.set(hx + .14, cy, -o.u); }
+      if (side === 'front') g.position.set(o.u, cy, hz + FACE + .02);
+      else { g.rotation.y = Math.PI / 2; g.position.set(hx + FACE + .02, cy, -o.u); }
       house.add(g);
     }
     /* плита (скат кровли, балка): нижняя грань идёт от A (ниже) к B (выше) в плоскости ZY, по X от x0 до x1.
@@ -299,49 +353,61 @@
         extraTex.forEach(function (t) { t.dispose(); }); extraTex = [];
       }
       house = new THREE.Group(); dims = new THREE.Group();
-      var hx = geo.l / 2, hz = geo.w / 2, T = geo.terrace || 0;
+      setWall(geo.wall);
+      var hx = geo.l / 2, hz = geo.w / 2, T = geo.terrace || 0, top = TOPF;
       var gable = geo.roof !== 'shed';
       var A = (gable ? 30 : 12) * Math.PI / 180, tanA = Math.tan(A);
       var yb = gable
-        ? function (z) { return TOPF + .1 + (hz - Math.abs(z)) * tanA; }
-        : function (z) { return TOPF + .1 + (hz - z) * tanA; };
+        ? function (z) { return top + .1 + (hz - Math.abs(z)) * tanA; }
+        : function (z) { return top + .1 + (hz - z) * tanA; };
       var roofX0 = -hx - OVX, roofX1 = hx + Math.max(OVX, T > 0 ? T + .25 : 0);
       var eave = hz + OV;
 
       /* стены */
-      var ysF = [], ysS = [];
-      for (var i = 0; i < N; i++) { ysF.push(BASE + D / 2 + i * PITCH); if (i < N - 1) ysS.push(BASE + D / 2 + i * PITCH + PITCH / 2); }
       var wins = geo.l >= 5
         ? [{ u: -hx * .45, w: .7, y0: BASE + 1.0, y1: BASE + 1.55 }, { u: hx * .35, w: 1.1, y0: BASE + .8, y1: BASE + 1.7 }]
         : [{ u: -.35, w: .9, y0: BASE + .9, y1: BASE + 1.6 }];
       var door = { u: 0, w: .8, y0: BASE + .06, y1: BASE + 1.92 };
-      wall(-hx - EXT, hx + EXT, hz, true, ysF, wins, 1);
-      wall(-hx - EXT, hx + EXT, -hz, true, ysF, [], 2);
-      wall(-hz - EXT, hz + EXT, -hx, false, ysS, [], 3);
-      wall(-hz - EXT, hz + EXT, hx, false, ysS, [{ u: -door.u, w: door.w, y0: door.y0, y1: door.y1 }], 4);
-      /* окладной полувенец под торцами */
-      [-hx, hx].forEach(function (x) { box(.2, PITCH / 2 + .02, geo.w + .1, mLog, x, BASE + PITCH / 4, 0, 'wall'); });
+      var doorCut = [{ u: -door.u, w: door.w, y0: door.y0, y1: door.y1 }];
+      if (W.kind === 'panel') {
+        panelWall(-hx - FACE, hx + FACE, hz, true, wins);
+        panelWall(-hx - FACE, hx + FACE, -hz, true, []);
+        panelWall(-hz + FACE, hz - FACE, -hx, false, []);
+        panelWall(-hz + FACE, hz - FACE, hx, false, doorCut);
+        [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (q) {     /* угловые доски */
+          box(D + .05, TOPF - BASE, D + .05, mBoardV, q[0] * hx, (TOPF + BASE) / 2, q[1] * hz, 'wall');
+        });
+      } else {
+        var ysF = [], ysS = [], eh = W.kind === 'log' ? D / 2 : PITCH / 2;
+        for (var i = 0; i < N; i++) { var yc = BASE + eh + i * PITCH; ysF.push(yc); if (i < N - 1) ysS.push(yc + PITCH / 2); }
+        wall(-hx - EXT, hx + EXT, hz, true, ysF, wins, 1);
+        wall(-hx - EXT, hx + EXT, -hz, true, ysF, [], 2);
+        wall(-hz - EXT, hz + EXT, -hx, false, ysS, [], 3);
+        wall(-hz - EXT, hz + EXT, hx, false, ysS, doorCut, 4);
+        /* окладной полувенец под торцами */
+        [-hx, hx].forEach(function (x) { box(D * .85, PITCH / 2 + .02, geo.w + .1, W.kind === 'log' ? mLog : mBrus, x, BASE + PITCH / 4, 0, 'wall'); });
+      }
       wins.forEach(function (o) { opening(o, 'front', hx, hz, false); });
       opening(door, 'right', hx, hz, true);
 
       /* фризовая доска под свесом: закрывает зазор между верхним венцом и кровлей */
       (gable ? [1, -1] : [1]).forEach(function (sg) {
-        var zf = sg * (hz + .14), top = Math.min(yb(zf - .015), yb(zf + .015)) - .01, bot = TOPF - .1;
-        box(geo.l - .26, top - bot, .03, mBoard, 0, (top + bot) / 2, zf, 'trim');
+        var zf = sg * (hz + FACE + .02), ft = Math.min(yb(zf - .015), yb(zf + .015)) - .01, bot = TOPF - .1;
+        box(geo.l - .26, ft - bot, .03, mBoard, 0, (ft + bot) / 2, zf, 'trim');
       });
 
       /* фронтоны и зашивка */
-      var hzE = hz + .12;
+      var hzE = hz + FACE, gth = W.kind === 'panel' ? D : .1;       /* у каркаса фронтон заподлицо со стеной */
       if (gable) {
         [-hx, hx].forEach(function (x) {
-          infill([[-hzE, TOPS], [hzE, TOPS], [hzE, yb(hzE) - .01], [0, yb(0) - .01], [-hzE, yb(hzE) - .01]], x, .1, 'gable');
+          infill([[-hzE, TOPS], [hzE, TOPS], [hzE, yb(hzE) - .01], [0, yb(0) - .01], [-hzE, yb(hzE) - .01]], x, gth, 'gable');
         });
       } else {
         [-hx, hx].forEach(function (x) {
-          infill([[-hzE, TOPS], [hzE, TOPS], [hzE, yb(hzE) - .01], [-hzE, yb(-hzE) - .01]], x, .1, 'gable');
+          infill([[-hzE, TOPS], [hzE, TOPS], [hzE, yb(hzE) - .01], [-hzE, yb(-hzE) - .01]], x, gth, 'gable');
         });
-        var hb = yb(-hz + .06) - .01 - (TOPF - .06);
-        var back = new THREE.BoxGeometry(geo.l + .14, hb, .1); scaleUV(back, geo.l, hb);
+        var hb = yb(-hz + gth / 2 + .01) - .01 - (TOPF - .06);
+        var back = new THREE.BoxGeometry(geo.l + 2 * FACE, hb, gth); scaleUV(back, geo.l, hb);
         var bm = add(new THREE.Mesh(back, mBoard), 'gable'); bm.position.set(0, TOPF - .06 + hb / 2, -hz);
       }
 
@@ -386,7 +452,7 @@
 
       /* терраса под общей крышей */
       if (T > 0) {
-        var dx0 = hx + .14, dx1 = hx + T, dw = geo.w + .3, deckTh = .08;
+        var dx0 = hx + FACE + .02, dx1 = hx + T, dw = geo.w + .3, deckTh = .08;
         var deck = new THREE.BoxGeometry(dx1 - dx0, deckTh, dw); scaleUV(deck, dx1 - dx0, dw);
         var dm = add(new THREE.Mesh(deck, [mBoard, mBoard, mBoardV, mBoardV, mBoard, mBoard]), 'deck'); dm.position.set((dx0 + dx1) / 2, BASE - deckTh / 2, 0);
         /* опоры настила */
@@ -400,7 +466,7 @@
         [-hz, hz].forEach(function (z) {
           var pt = plateTop(z), pb = pt - .16;
           box(post, pb - BASE, post, mBoard, pxp, (pb + BASE) / 2, z, 'post');
-          box(pxp + post / 2 - (hx + .12), .16, .12, mBoard, (hx + .12 + pxp + post / 2) / 2, pt - .08, z, 'beam');
+          box(pxp + post / 2 - (hx + FACE), .16, .12, mBoard, (hx + FACE + pxp + post / 2) / 2, pt - .08, z, 'beam');
         });
         if (gable) {
           slab(pxp - .06, pxp + .06, eave, yb(eave), 0, yb(0), .16, mBoard, 'beam', true);
@@ -413,8 +479,8 @@
         var rh = .9, railY = BASE + rh;
         var stairW = Math.min(1.4, geo.w * .4);
         var rails = [
-          { a: [hx + EXT + .08, -hz - .1], b: [pxp - .08, -hz - .1] },
-          { a: [hx + EXT + .08, hz + .1], b: [pxp - .08, hz + .1] },
+          { a: [hx + Math.max(EXT, FACE + .05) + .08, -hz - .1], b: [pxp - .08, -hz - .1] },
+          { a: [hx + Math.max(EXT, FACE + .05) + .08, hz + .1], b: [pxp - .08, hz + .1] },
           { a: [pxp, -hz + .08], b: [pxp, -stairW / 2] },
           { a: [pxp, stairW / 2], b: [pxp, hz - .08] }
         ];
@@ -437,8 +503,8 @@
           box(.3, sh - .025, stairW - .1, mDark, dx1 + .15 + st * .3, (sh - .025) / 2, 0, 'step');
         }
       } else {
-        box(.5, .06, 1.2, mBoard, hx + .42, BASE * .55, door.u, 'step');
-        box(.42, BASE * .55 - .03, 1.1, mDark, hx + .42, (BASE * .55 - .03) / 2, door.u, 'step');
+        box(.5, .06, 1.2, mBoard, hx + FACE + .3, BASE * .55, door.u, 'step');
+        box(.42, BASE * .55 - .03, 1.1, mDark, hx + FACE + .3, (BASE * .55 - .03) / 2, door.u, 'step');
       }
 
       /* размеры на земле */
@@ -567,7 +633,7 @@
 
     var lastGeo = null;
     function set(geo) {
-      if (!lastGeo || lastGeo.w !== geo.w || lastGeo.l !== geo.l || lastGeo.roof !== geo.roof || lastGeo.terrace !== geo.terrace || lastGeo.svai !== geo.svai) build(geo);
+      if (!lastGeo || lastGeo.w !== geo.w || lastGeo.l !== geo.l || lastGeo.wall !== geo.wall || lastGeo.roof !== geo.roof || lastGeo.terrace !== geo.terrace || lastGeo.svai !== geo.svai) build(geo);
       setWood(geo.colHex || '#C49A6C'); setRoof(geo.kr);
       lastGeo = geo; dirty = true;
     }
