@@ -35,6 +35,10 @@ a{color:var(--acc)}
 .seg{display:grid;gap:6px;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
 .opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-height:56px;background:var(--bg);transition:border-color .15s}
 .opt:hover{border-color:#bdb8ad}
+.opt.off{opacity:.45;cursor:not-allowed}
+.opt.off:hover{border-color:var(--line)}
+body[data-state="loading"] .opts{opacity:.35;pointer-events:none}
+.note.warn{color:var(--err)}
 .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .opt .nm{font-weight:600;font-size:14px;line-height:1.25;overflow-wrap:anywhere;hyphens:manual}
 .opt .pr{font-size:12.5px;color:var(--mut)}
