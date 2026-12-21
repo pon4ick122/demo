@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Концепт конфигуратора бани для «СК-Бобер»</title>
+<meta name="description" content="Независимый концепт 3D-конфигуратора бани для компании «СК-Бобер».">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Конфигуратор бани — концепт для «СК-Бобер»">
+<meta property="og:description" content="Размер, крыша, терраса, кровля и пропитка. Цена пересчитывается сразу.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://pon4ick122.github.io/demo/banya-konfigurator/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../banya-konfigurator/fonts/manrope-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../banya-konfigurator/fonts/manrope-600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../banya-konfigurator/css/kf.css?v=2">
+<style>.concept{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--acc);background:#f6f5f1;font-size:13.5px;color:#3e3c38}</style>
+</head>
+<body data-prices="prices.csv" data-sheet="" data-wa="">
+
+<header class="top">
+  <span class="brand">Концепт для «СК-Бобер»</span>
+  <span class="demo">Независимый концепт</span>
+</header>
+
+<main class="kf">
+  <!-- impeccable-disable-next-line cramped-padding: холст 3D намеренно во весь блок; текст подсказки отодвинут от краёв абсолютным позиционированием (16–20 px, на телефоне 12–16 px) -->
+  <section class="view" aria-label="3D-модель бани">
+    <canvas id="bk3d" aria-label="3D-модель выбранной бани. Поворот — перетаскиванием"></canvas>
+    <p class="hint" id="hint">Поверните модель пальцем или мышью</p>
+    <p class="nogl" id="nogl" hidden>3D-модель не открылась в этом браузере. Расчёт и отправка работают.</p>
+  </section>
+
+  <aside class="panel">
+    <h1>Соберите свою баню</h1>
+    <p class="concept">Независимый концепт для компании «СК-Бобер», сделан без её участия. Размеры и цены «от» взяты с открытого сайта sk-bober.ru на 22.12.2026, цены опций условные: при подключении подставляются ваши.</p>
+    <p class="lead">Выберите размер, крышу и отделку — модель и цена меняются сразу. Это предварительный расчёт по прайсу компании, финальную смету подтверждает менеджер.</p>
+
+    <form id="opts" class="opts" autocomplete="off" onsubmit="return false">
+      <noscript><p>Для подбора комплектации включите JavaScript.</p></noscript>
+    </form>
+
+    <section class="sum" aria-labelledby="sumh">
+      <h2 id="sumh">Предварительный расчёт</h2>
+      <table class="lines" id="lines"><tbody></tbody></table>
+      <p class="total"><span>Итого</span><b id="total">—</b></p>
+      <p class="note">Цена по прайсу компании на сегодня. Финальную смету подтверждает менеджер после уточнения участка и доставки.</p>
+      <p class="note warn" id="noPrice" hidden>Цены сейчас не загрузились. Отправьте комплектацию — менеджер рассчитает стоимость.</p>
+      <div class="actions">
+        <a class="btn primary" href="#lead">Отправить комплектацию</a>
+        <button class="btn" type="button" id="share">Скопировать ссылку</button>
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+      </div>
+      <p class="status" id="shareStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="lead-form" id="lead" aria-labelledby="leadh">
+      <h2 id="leadh">Отправить менеджеру</h2>
+      <p class="mut">Менеджер получит комплектацию и предварительную цену, перезвонит и уточнит детали.</p>
+      <form id="leadForm" novalidate data-endpoint="">
+        <label class="f">Имя<input name="name" autocomplete="name" maxlength="60" required></label>
+        <label class="f">Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+7" required></label>
+        <label class="f">Комментарий <span class="mut">— необязательно</span><textarea name="comment" rows="2" maxlength="500" placeholder="Например: участок в Подмосковье, хотим к маю"></textarea></label>
+        <label class="trap" aria-hidden="true">Компания<input name="company" tabindex="-1" autocomplete="off"></label>
+        <label class="ok"><input type="checkbox" name="pd" class="pd-ok"> <span>Даю <a href="../banya-konfigurator/soglasie.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+        <button class="btn primary" type="submit">Отправить</button>
+        <p class="status" id="leadStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>Независимый концепт конфигуратора для «СК-Бобер». Не является сайтом компании, заявки не отправляются.</p>
+<div class="pd-links" data-pd style="flex-basis:100%;width:100%;margin-top:14px;font-size:12px;line-height:1.6"><a href="../banya-konfigurator/privacy.html" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a> · <a href="../banya-konfigurator/soglasie.html" style="color:inherit;text-decoration:underline">Согласие на обработку персональных данных</a></div></footer>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <span><small>Предварительно</small><b id="barTotal">—</b></span>
+  <a class="btn primary" href="#lead" tabindex="-1">Отправить</a>
+</div>
+
+<script src="../banya-konfigurator/js/three.min.js"></script>
+<script src="../banya-konfigurator/js/model.js?v=2"></script>
+<script src="../banya-konfigurator/js/scene.js?v=2"></script>
+<script src="../banya-konfigurator/js/ui.js?v=2"></script>
+</body>
+</html>
