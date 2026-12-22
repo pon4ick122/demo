@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Набросок сайта для авиационной компании</title>
+<meta name="description" content="Набросок корпоративного сайта для компании из гражданской авиации.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2323282c'/%3E%3Cpath d='M16 4v24' stroke='%23f5b700' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css?v=2">
+</head>
+<body>
+<a class="skip" href="#a">К содержанию</a>
+<header class="bar">
+  <a class="brand" href="#top">Название компании</a>
+  <nav aria-label="Разделы">
+    <a class="sign" href="#a" data-s="a" aria-label="Что делаем"><b>A</b><span>Что делаем</span></a>
+    <a class="sign" href="#b" data-s="b" aria-label="Как работаем"><b>B</b><span>Как работаем</span></a>
+    <a class="sign" href="#c" data-s="c" aria-label="Допуски"><b>C</b><span>Допуски</span></a>
+  </nav>
+  <a class="ask" href="#d">Оставить заявку</a>
+</header>
+
+<main id="world">
+  <div id="grass" aria-hidden="true"></div>
+  <div id="rwy" aria-hidden="true"></div>
+  <svg id="field" aria-hidden="true"></svg>
+  <div id="traffic" aria-hidden="true"></div>
+  <div id="shadow" class="mover" aria-hidden="true"></div>
+  <div id="plane" class="mover" aria-hidden="true"></div>
+
+  <section class="hero" id="top">
+    <div class="say">
+      <h1>Самолёт летает,<br>когда всё готово<br>на&nbsp;земле</h1>
+      <p>Запчасти, техническая поддержка, наземное обслуживание и&nbsp;обучение персонала для гражданской авиации.</p>
+      <div class="go">
+        <a class="btn" href="#d">Оставить заявку</a>
+        <a class="lnk" href="#a">Что мы делаем</a>
+      </div>
+    </div>
+    <div id="stand"></div>
+  </section>
+
+  <section class="sec left" id="a">
+    <div class="lane"></div>
+    <div class="roof">
+      <header><i class="loc" aria-hidden="true">A</i><h2>Что делаем</h2></header>
+      <div class="stands">
+        <details open>
+          <summary><b>1</b><span>Запасные части</span></summary>
+          <div><p>Подбираем по партномеру, проверяем взаимозаменяемость, привозим к&nbsp;ангару.</p>
+          <ul><li>комплектующие и&nbsp;расходники</li><li>ремонт и&nbsp;обмен агрегатов</li><li>документы на каждую позицию</li></ul></div>
+        </details>
+        <details>
+          <summary><b>2</b><span>Техническая поддержка</span></summary>
+          <div><p>Инженер на связи, пока борт стоит.</p>
+          <ul><li>разбор дефектов</li><li>работа с&nbsp;документацией</li><li>выезд к&nbsp;самолёту</li></ul></div>
+        </details>
+        <details>
+          <summary><b>3</b><span>Наземное обслуживание</span></summary>
+          <div><p>Техника и&nbsp;люди на перроне между рейсами.</p>
+          <ul><li>подготовка к&nbsp;вылету</li><li>аренда оборудования</li><li>буксировка и&nbsp;питание борта</li></ul></div>
+        </details>
+        <details>
+          <summary><b>4</b><span>Обучение персонала</span></summary>
+          <div><p>Теория в&nbsp;классе, практика у&nbsp;самолёта.</p>
+          <ul><li>инженеры и&nbsp;техники</li><li>наземные службы</li><li>повторная подготовка</li></ul></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec right" id="b">
+    <div class="roof">
+      <header><i class="loc" aria-hidden="true">B</i><h2>Как работаем</h2></header>
+      <p class="lead">Как на стоянке между рейсами: следующая работа начинается, не&nbsp;дожидаясь конца предыдущей.</p>
+      <ol class="turn" id="turn">
+        <li style="--s:0;--l:.24"><div><strong>Заявка</strong><span>форма, почта или телефон</span></div><i></i></li>
+        <li style="--s:.14;--l:.28"><div><strong>Проверка</strong><span>инженер уточняет задачу</span></div><i></i></li>
+        <li style="--s:.32;--l:.24"><div><strong>Расчёт и договор</strong><span>цена и срок до начала работ</span></div><i></i></li>
+        <li style="--s:.46;--l:.42"><div><strong>Работа</strong><span>поставка, выезд или обучение</span></div><i></i></li>
+        <li style="--s:.78;--l:.22"><div><strong>Документы</strong><span>сертификаты и закрывающие</span></div><i></i></li>
+      </ol>
+    </div>
+    <div class="lane"></div>
+  </section>
+
+  <section class="sec left" id="c">
+    <div class="lane"></div>
+    <div class="roof">
+      <header><i class="loc" aria-hidden="true">C</i><h2>Допуски и&nbsp;документы</h2></header>
+      <p class="lead">Заказчик проверяет их первым делом, поэтому они лежат на виду, а&nbsp;не в&nbsp;архиве по запросу.</p>
+      <div class="docs">
+        <figure><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#paper"/></svg><figcaption><strong>Сертификат организации</strong><span>номер, срок, скан</span></figcaption></figure>
+        <figure><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#paper"/></svg><figcaption><strong>Лицензии</strong><span>вид работ и&nbsp;кем выдана</span></figcaption></figure>
+        <figure><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#paper"/></svg><figcaption><strong>Страхование</strong><span>ответственность и&nbsp;сумма</span></figcaption></figure>
+        <figure><svg viewBox="0 0 120 84" aria-hidden="true"><use href="#paper"/></svg><figcaption><strong>Реквизиты</strong><span>карточка для договора</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec left tight" id="d">
+    <div class="lane"></div>
+    <div class="roof">
+      <header><i class="loc hold" aria-hidden="true">09-27</i><h2>Оставить заявку</h2></header>
+      <form id="form" novalidate>
+        <div class="two">
+          <label>Имя<input name="name" autocomplete="name" required></label>
+          <label>Компания<input name="org" autocomplete="organization"></label>
+        </div>
+        <label>Телефон или почта<input name="contact" required></label>
+        <label>Что нужно<textarea name="what" rows="3"></textarea></label>
+        <label class="ok"><input type="checkbox" name="agree" required><span>Согласен на <a href="soglasie.html">обработку персональных данных</a></span></label>
+        <div class="send"><button class="btn" type="submit">Отправить заявку</button><p id="err" role="alert"></p></div>
+      </form>
+      <div id="done" role="status" tabindex="-1" hidden>
+        <p>Борт на взлёте. На готовом сайте заявка в&nbsp;этот момент придёт вам на почту или в&nbsp;Telegram.</p>
+        <p class="sub">Это набросок, поэтому данные из формы никуда не&nbsp;ушли.</p>
+        <button class="lnk" type="button" id="again">Посадить обратно</button>
+      </div>
+    </div>
+  </section>
+  <div id="end" aria-hidden="true"></div>
+</main>
+
+<footer class="foot">
+  <p>Набросок. Тексты, название и&nbsp;фото заменим на ваши.</p>
+  <a href="soglasie.html">Обработка персональных данных</a>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="paper" viewBox="0 0 120 84"><path d="M.5.5H102L119.500 18V83.500H.5Z" fill="#fff" stroke="#c9c8c1"/><path d="M102 .5V18H119.500" fill="#eceae3" stroke="#c9c8c1"/><path d="M14 18H62" stroke="#23282c" stroke-width="4"/><path d="M14 31H88M14 40H100M14 49H72" stroke="#c9c8c1" stroke-width="3"/><circle cx="94" cy="62" r="13" fill="none" stroke="#3a5a86" stroke-width="2"/><circle cx="94" cy="62" r="8.500" fill="none" stroke="#3a5a86" stroke-width="1"/><path d="M14 68C22 58 26 74 33 65S46 66 54 63" fill="none" stroke="#3a5a86" stroke-width="1.600"/></symbol>
+</defs></svg>
+<script src="plane.js?v=1"></script>
+<script src="site.js?v=2"></script>
+</body>
+</html>
