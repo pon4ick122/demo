@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кольцо вокруг камня: концепция первого экрана для Brilliant24</title>
+<meta name="description" content="Независимая концепция: бриллиант в настоящем размере, который можно крутить, с ценой камня и оправы.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preload" href="f/onest-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(f/onest-400-cyrillic.woff2) format("woff2");unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:Onest;font-weight:100 900;font-display:swap;src:url(f/onest-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20BD,U+2190-21FF}
+:root{--ink:#0c1b2a;--mid:#566777;--line:#d3dce4;--soft:#f3f6f8;--blue:#0876b4;--pad:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font:400 16px/1.45 Onest,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.page{min-height:max(100svh,640px);display:grid;grid-template-rows:auto 1fr auto auto}
+header{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px);padding:20px var(--pad);border-bottom:1px solid var(--line);font-size:15px}
+.logo{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-right:auto}.logo i{font-style:normal;color:var(--blue)}
+header nav{display:flex;gap:clamp(16px,2.2vw,34px)}header nav a:hover,.tel:hover{color:var(--blue)}
+.tel{font-weight:600;white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(380px,.8fr) 1.2fr;min-height:0;position:relative}
+.txt{padding:clamp(24px,5.2vh,56px) 0 24px var(--pad);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.cut{color:var(--mid)}
+h1{font-weight:500;letter-spacing:-.055em;line-height:.92;font-size:clamp(84px,10.6vw,168px);margin:10px 0 18px -.05em;display:flex;align-items:baseline;gap:.12em;white-space:nowrap}
+h1 span{font-size:.27em;letter-spacing:-.02em;font-weight:500}
+.spec{font-size:18px;max-width:30em}.spec b{font-weight:600}
+dl{margin-top:clamp(18px,3.4vh,34px);max-width:470px;border-top:1px solid var(--ink)}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+dt small{display:block;font-size:13px;color:var(--mid);margin-top:1px}dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+dl .all{border-bottom:0;font-size:21px;font-weight:600;padding-top:14px}
+.act{display:flex;align-items:center;gap:26px;margin-top:14px;flex-wrap:wrap}
+.buy{background:var(--blue);color:#fff;font-weight:600;padding:16px 28px;border-radius:3px;transition:background .2s}.buy:hover{background:#065d8f}
+.met{display:flex;gap:12px}.met button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(12,27,42,.25);position:relative}
+.met button[aria-checked=true]:after{content:"";position:absolute;inset:-6px;border:2px solid var(--ink);border-radius:50%}
+.view{position:relative;min-height:0;min-width:0;touch-action:pan-y;cursor:grab}.view:active{cursor:grabbing}
+.view canvas,.view img,.view svg{position:absolute;inset:0;width:100%;height:100%}
+.view img{object-fit:contain}.view svg{pointer-events:none;overflow:visible}
+.view canvas{opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}.view.on canvas{opacity:1}.view.on img{visibility:hidden}
+.dim path{stroke:var(--ink);stroke-width:1.2;fill:none}.dim text{font:600 15px Onest;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.zoom{position:absolute;right:var(--pad);top:22px;display:flex;border:1px solid var(--line);border-radius:3px;background:#fff;font-size:14px;z-index:3}
+.zoom button{padding:9px 15px;color:var(--mid)}.zoom button[aria-pressed=true]{color:var(--ink);font-weight:600;background:var(--soft)}
+.ruler{background:var(--soft);padding:0 var(--pad);display:flex;align-items:flex-end;gap:0;overflow-x:auto;scrollbar-width:none}
+.ruler::-webkit-scrollbar{display:none}
+.ruler p{flex:0 0 190px;align-self:center;font-size:14px;line-height:1.35;color:var(--mid);padding-right:20px}
+.ruler button{flex:1 0 auto;min-width:92px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding:16px 8px 13px;position:relative;color:var(--mid);font-size:15px}
+.ruler svg{display:block;overflow:visible}.ruler path{fill:none;stroke:#8796a5;stroke-width:.85;transition:stroke .2s}.ruler circle{fill:#fff;stroke:#8796a5;stroke-width:1.1;transition:stroke .2s}
+.ruler button:hover path,.ruler button:hover circle{stroke:var(--ink)}
+.ruler button[aria-checked=true]{color:var(--ink);font-weight:600}.ruler button[aria-checked=true] path,.ruler button[aria-checked=true] circle{stroke:var(--blue)}
+.ruler button[aria-checked=true]:after{content:"";position:absolute;left:14%;right:14%;bottom:0;height:3px;background:var(--blue)}
+.note{padding:11px var(--pad);font-size:12.5px;color:var(--mid);display:flex;justify-content:space-between;gap:20px}
+.nab{display:none}
+@media(max-width:1080px){header nav{display:none}}
+@media(max-width:820px){
+  .view canvas{-webkit-mask-image:none;mask-image:none}
+  .nab{display:block;padding:8px 20px;font-size:14px;background:var(--soft)}.note span+span{display:none}
+  .page{min-height:0;display:flex;flex-direction:column}
+  header{padding:14px 20px}.tel{font-size:14px}
+  .hero{display:contents}
+  .view{order:1;height:min(92vw,430px)}.ruler{order:2;padding:0 8px;scroll-snap-type:x proximity}.ruler p{display:none}.ruler button{min-width:78px;scroll-snap-align:center}
+  .txt{order:3;padding:18px 20px 22px}.note{order:4;padding:12px 20px;flex-direction:column;gap:4px}
+  .cut{display:none}h1{font-size:74px;margin:0 0 8px -.04em}.spec{font-size:16px}dl{margin-top:14px;max-width:none}dl div{padding:9px 0}
+  .act{justify-content:space-between;gap:16px;flex-wrap:nowrap}.buy{padding:15px 22px;white-space:nowrap}.zoom{right:auto;left:20px;top:auto;bottom:14px;font-size:13px}.zoom button{padding:7px 12px}
+}
+@media(max-width:350px){.act{flex-wrap:wrap}}
+@media(max-height:800px) and (min-width:821px){h1{font-size:clamp(76px,8.6vw,124px);margin-bottom:12px}.ruler button{padding-top:10px}dl{margin-top:16px}dl div{padding:8px 0}}
+@media(max-height:740px) and (min-width:821px){header{padding:13px var(--pad)}.txt{padding-top:12px;padding-bottom:12px}h1{font-size:clamp(70px,7.6vw,104px);margin:6px 0 10px -.05em}dl div{padding:6px 0}.buy{padding:13px 24px}.ruler button{gap:6px;padding:8px 8px 10px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="nab">Независимая концепция, не&nbsp;официальный сайт</p>
+  <header><a class="logo" href="https://brilliant24.ru/">Brilliant<i>24</i></a>
+    <nav aria-label="Разделы"><a href="https://brilliant24.ru/cat">Бриллианты</a><a href="https://brilliant24.ru/constructor">Кольца</a><a href="https://brilliant24.ru/masterskaya">Мастерская</a><a href="https://brilliant24.ru/order">Калькулятор</a><a href="https://brilliant24.ru/standarts">Справка</a></nav>
+    <a class="tel" href="tel:+78005558681">8 800 555-86-81</a></header>
+  <main class="hero">
+    <section class="txt" aria-live="polite">
+      <p class="cut">Круглый бриллиант, 57 граней</p>
+      <h1><b id="ct" style="font-weight:inherit">1,00</b><span>карат</span></h1>
+      <p class="spec" id="spec"></p>
+      <dl><div><dt>Камень со склада<small id="no"></small></dt><dd id="pk"></dd></div><div><dt id="op"></dt><dd id="po"></dd></div><div class="all"><dt>Кольцо</dt><dd id="pa"></dd></div></dl>
+      <div class="act"><a class="buy" href="https://brilliant24.ru/constructor">Собрать кольцо</a>
+        <div class="met" role="radiogroup" aria-label="Металл"></div></div>
+    </section>
+    <div class="view" id="view"><img src="poster.webp" alt="Кольцо с круглым бриллиантом"><canvas id="cv" aria-label="Кольцо с бриллиантом, можно крутить"></canvas><svg class="dim" aria-hidden="true"><path/><text></text></svg>
+      <div class="zoom"><button aria-pressed="true" data-z="0">Кольцо</button><button aria-pressed="false" data-z="1">Камень</button></div></div>
+  </main>
+  <div class="ruler" role="radiogroup" aria-label="Вес камня"><p>Камни показаны в&nbsp;одном масштабе. Выберите свой.</p></div>
+  <div class="note"><span>Камни и&nbsp;цены: каталог brilliant24.ru на&nbsp;22&nbsp;декабря 2026</span><span>Независимая концепция, не&nbsp;официальный сайт</span></div>
+</div>
+<script src="almaz.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), rub = n => Math.round(n).toLocaleString('ru-RU').replace(/\s/g, '\u00a0') + '\u00a0₽', dec = (n, k = 2) => n.toFixed(k).replace('.', ',');
+  // вес, размер, цвет, чистота, цена, номер: настоящие камни из каталога
+  const K = [[.50, 5.03, 5.10, 'G', 'SI2', 108510, 'D24-HKR-2709136'], [.72, 5.78, 5.79, 'H', 'SI2', 141557, 'D24-HKR-2669311'], [1.00, 6.36, 6.37, 'H', 'SI2', 190012, 'D24-HKR-262706-1267'], [1.50, 7.04, 7.12, 'I', 'SI2', 425058, 'D24-HKR-260676-98'], [3.01, 9.24, 9.28, 'I', 'SI2', 2309415, 'D24-HKR-260686-1012'], [4.01, 10.12, 10.16, 'G', 'SI2', 6213031, 'D24-HKR-260648-31'], [5.05, 11.23, 11.28, 'I', 'SI2', 9380830, 'D24-MID-pk5566']];
+  const OP = c => c <= 1 ? ['Elegance', 53811] : c <= 1.5 ? ['Miss Diamond', 357261] : ['Bright', 201073];
+  const MT = [['Белое золото', [.95, .955, .96], '#e4e7ea'], ['Жёлтое золото', [1, .715, .335], '#e6bd62'], ['Розовое золото', [.98, .60, .44], '#dfa187']];
+  const view = $('#view'), cv = $('#cv'), dim = $('.dim'), ruler = $('.ruler'), quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // схема огранки сверху: площадка, звёзды, клинья
+  const facet = (R) => { const p = (r, a) => (r * R * Math.cos(a * Math.PI / 180)).toFixed(2) + ' ' + (r * R * Math.sin(a * Math.PI / 180)).toFixed(2); let d = '';
+    for (let k = 0; k < 8; k++) { const a = k * 45 + 22.5, m = a + 22.5, b = a + 45; d += `M${p(.56, a)}L${p(.56, b)}M${p(.56, a)}L${p(.77, m)}L${p(.56, b)}M${p(.77, m)}L${p(1, a)}M${p(.77, m)}L${p(1, b)}M${p(.77, m)}L${p(1, m)}`; } return d; };
+  K.forEach((k, i) => { const r = (k[1] + k[2]) / 4 * 8.4, b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', dec(k[0]) + ' карата');
+    b.innerHTML = `<svg width="${(2 * r + 2).toFixed(1)}" height="${(2 * r + 2).toFixed(1)}" viewBox="${-r - 1} ${-r - 1} ${2 * r + 2} ${2 * r + 2}"><circle r="${r}"/><path d="${facet(r)}"/></svg><span>${dec(k[0])}</span>`; b.onclick = () => pick(i); ruler.append(b); });
+  MT.forEach((m, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', m[0]); b.title = m[0]; b.style.background = m[2]; b.onclick = () => metal(i); $('.met').append(b); });
+
+  const S = { i: 2, m: 0, z: 0, yaw: .85, pitch: .70, light: .4 }, C = { s: 3.1825, ct: 1, p: 190012, o: 53811, yaw: .85, pitch: .70, light: .4, zoom: 0, metal: [...MT[0][1]] };
+  let A = null, live = true, still = 0, acc = 0, from = null, t0 = 0, scale = 1;
+  const text = () => {
+    const k = K[S.i], o = OP(k[0]); $('#ct').textContent = dec(C.ct); $('#spec').innerHTML = `<b>${dec(C.s * 2, 1)} мм</b> в диаметре, цвет ${k[3]}, чистота ${k[4]}`; $('#no').textContent = '№ ' + k[6];
+    $('#pk').textContent = rub(C.p); $('#op').innerHTML = `Оправа «${o[0]}»<small>${MT[S.m][0].toLowerCase()} 585</small>`; $('#po').textContent = 'от ' + rub(C.o); $('#pa').textContent = 'от ' + rub(C.p + C.o);
+    [...ruler.querySelectorAll('button')].forEach((b, i) => b.setAttribute('aria-checked', i === S.i)); [...$('.met').children].forEach((b, i) => b.setAttribute('aria-checked', i === S.m)); document.querySelectorAll('.zoom button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.z === S.z)); };
+  const pick = i => { S.i = i; from = { s: C.s, ct: C.ct, p: C.p, o: C.o }; t0 = performance.now(); if (quiet) t0 -= 1e4; wake(); const b = ruler.querySelectorAll('button')[i]; if (ruler.scrollWidth > ruler.clientWidth) ruler.scrollTo({ left: b.offsetLeft - ruler.clientWidth / 2 + b.offsetWidth / 2, behavior: quiet ? 'auto' : 'smooth' }); };
+  const metal = i => { S.m = i; wake(); }, zoom = z => { S.z = z; wake(); };
+  document.querySelectorAll('.zoom button').forEach(b => b.onclick = () => zoom(+b.dataset.z));
+
+  const cam = () => { const fit = 1 + Math.max(0, C.s - 2.5) * .085, z = C.zoom * C.zoom * (3 - 2 * C.zoom);
+    const f0 = 3.02 / fit, f1 = 26.5 / C.s; return { s: C.s, yaw: C.yaw, pitch: C.pitch + .1 * z, dist: 90, fov: Math.exp(Math.log(f0) * (1 - z) + Math.log(f1) * z), zoom: z, ty0: 4.1 + (C.s - 2.5) * 1.55, light: C.light, metal: C.metal }; };
+  const measure = (q, c) => { const r = [Math.cos(q.yaw), 0, -Math.sin(q.yaw)], y = c.cy, a = A.proj([-r[0] * q.s, y, -r[2] * q.s], q, c), b = A.proj([r[0] * q.s, y, r[2] * q.s], q, c), k = view.clientWidth / cv.width, t = A.proj([0, y + .35 * q.s, 0], q, c);
+    const up = q.s * Math.sin(q.pitch) * q.fov / q.dist * cv.height, h = (t[1] - up) * k - 30, x1 = a[0] * k, x2 = b[0] * k, y0 = a[1] * k;
+    dim.querySelector('path').setAttribute('d', `M${x1} ${y0 - 8}V${h - 7}M${x2} ${y0 - 8}V${h - 7}M${x1} ${h}H${x2}M${x1 + 7} ${h - 4}L${x1} ${h}L${x1 + 7} ${h + 4}M${x2 - 7} ${h - 4}L${x2} ${h}L${x2 - 7} ${h + 4}`); const x = dim.querySelector('text'); x.setAttribute('x', (x1 + x2) / 2); x.setAttribute('y', h - 11); x.textContent = dec(q.s * 2, 1) + ' мм'; };
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2) * scale, w = Math.round(view.clientWidth * d), h = Math.round(view.clientHeight * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; acc = 0; } };
+  const paint = (spp, start) => { size(); const q = cam(), c = A.draw({ ...q, from: start, keep: start > 0 }, spp); measure(q, c); text(); };
+  let raf = 0; const wake = () => { live = true; still = 0; acc = 0; if (!raf && A && !window.__video) raf = requestAnimationFrame(loop); };
+  const step = (now, dt) => { const e = 1 - Math.exp(-dt * 7), k = K[S.i], o = OP(k[0]); let go = false; const to = (a, b, n) => { const d = b - a; if (Math.abs(d) > n) go = true; return Math.abs(d) > n ? a + d * e : b; };
+    if (from) { const x = Math.min((now - t0) / 750, 1), y = 1 - Math.pow(1 - x, 4); C.s = from.s + ((k[1] + k[2]) / 4 - from.s) * y; C.ct = from.ct + (k[0] - from.ct) * y; C.p = from.p + (k[5] - from.p) * y; C.o = from.o + (o[1] - from.o) * y; go = true; if (x >= 1) from = null; }
+    C.yaw = to(C.yaw, S.yaw, .0006); C.pitch = to(C.pitch, S.pitch, .0006); C.light = to(C.light, S.light, .001); C.zoom = to(C.zoom, S.z, .002); C.metal = C.metal.map((v, j) => to(v, MT[S.m][1][j], .002)); return go; };
+  let last = 0, slow = 0; const loop = now => { const dt = Math.min((now - (last || now)) / 1000, .05); if (last && now - last > 42) { if (++slow > 8 && scale > .55) { scale *= .85; slow = 0; } } else slow = Math.max(0, slow - 1); last = now; raf = 0;
+    if (step(now, dt)) { acc = 0; paint(1, 0); raf = requestAnimationFrame(loop); } else if (acc < 48) { const keep = scale; scale = 1; paint(4, acc); acc += 4; scale = acc < 48 ? 1 : keep; raf = requestAnimationFrame(loop); } else last = 0; };
+
+  let drag = null; view.addEventListener('pointerdown', e => { if (e.target.closest('.zoom')) return; drag = [e.clientX, e.clientY, S.yaw, S.pitch]; view.setPointerCapture(e.pointerId); });
+  view.addEventListener('pointermove', e => { if (drag) { S.yaw = drag[2] - (e.clientX - drag[0]) * .006; S.pitch = Math.max(.12, Math.min(1.42, drag[3] + (e.clientY - drag[1]) * .005)); wake(); } else if (e.pointerType === 'mouse' && !quiet) { const r = view.getBoundingClientRect(); S.light = .4 + ((e.clientX - r.left) / r.width - .5) * 1.5; wake(); } });
+  ['pointerup', 'pointercancel'].forEach(n => view.addEventListener(n, () => drag = null)); addEventListener('resize', wake);
+  text();
+  const start = () => { try { size(); A = window.Almaz(cv, { keep: /video/.test(location.hash) }); } catch (e) { console.error(e); } if (!A) return; paint(1, 0); view.classList.add('on'); if (!quiet && !window.__video) S.light = 1.1; wake(); };
+  if (/video/.test(location.hash)) window.__video = true; (window.requestIdleCallback || setTimeout)(start, { timeout: 400 });
+  window.kadr = (o, spp = 12) => { Object.assign(S, o.S || {}); Object.assign(C, o.C || {}); if (!A) start(); paint(spp, 0); A.gl.finish(); }; window.kinfo = { K, OP, MT, S, C };
+})();
+</script>
+</body></html>
