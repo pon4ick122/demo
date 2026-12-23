@@ -1,0 +1,212 @@
+:root {
+  --polosa: #e1e1e3;      /* шапка сайта KOLUNDROV */
+  --zel: #6bb867;         /* фирменный зелёный: линии и метки */
+  --zel-t: #2f7330;       /* он же для текста и кнопок, чтобы читалось */
+  --krasn: #bf3928;       /* их кнопка «В корзину» */
+  --chern: #2b2b2d;
+  --ser: #5f5f66;
+  --liniya: #dcdce0;
+  --list: #f4f4f6;
+  --yant: #fdf4e0;        /* строка, которую надо исправить */
+  --yant-t: #7a4a00;
+  --yant-k: #f0b445;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--chern); font: 500 15px/1.5 Montserrat, Arial, sans-serif; font-variant-numeric: tabular-nums; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; padding-block: 36px 72px; outline: none; width: 100%; }
+.vnutri { max-width: 1288px; margin-inline: auto; padding-inline: 24px; }
+.skryto { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tolko-tel { display: none; }
+h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.2; font-weight: 700; text-wrap: balance; }
+h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.3; font-weight: 700; }
+p { margin: 0; }
+ul, ol, dl { margin: 0; padding: 0; list-style: none; }
+.vvod { max-width: 66ch; color: var(--ser); }
+.melko { font-size: 13px; color: var(--ser); }
+.pometka { padding: 8px 24px; background: var(--chern); color: #fff; font-size: 13px; text-align: center; }
+
+.shapka { background: var(--polosa); border-bottom: 5px solid var(--zel); }
+.shapka .vnutri { display: flex; align-items: center; gap: 24px; min-height: 76px; }
+.shapka img { display: block; width: 164px; height: auto; }
+.razdel { padding-left: 24px; border-left: 1px solid #b7b7bd; font-weight: 600; }
+.kto { margin-left: auto; display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.kto[hidden] { display: none; }
+
+/* Кнопки */
+.kn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border: 1px solid #a9a9b0; border-radius: 3px; background: #fff; color: var(--chern); font: 600 14px/1.25 Montserrat, Arial, sans-serif; cursor: pointer; }
+.kn:hover { border-color: var(--chern); }
+.kn.glav { background: var(--zel-t); border-color: var(--zel-t); color: #fff; }
+.kn.glav:hover { background: #255e27; }
+.kn.krasn { background: var(--krasn); border-color: var(--krasn); color: #fff; }
+.kn.krasn:hover { background: #a32e1f; }
+.kn.mal { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+.kn:disabled, .kn:disabled:hover { background: #ececef; border-color: #ececef; color: #6d6d74; cursor: not-allowed; }
+.ssylka { padding: 10px 0; border: 0; background: none; color: var(--zel-t); font: 600 14px/1.3 Montserrat, Arial, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ssylka:hover { color: var(--chern); }
+:focus-visible { outline: 3px solid #1f5fbf; outline-offset: 2px; }
+.knopki { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Вход */
+.vhod { max-width: 860px; }
+.priglasheniya { margin: 28px 0 40px; border-top: 1px solid var(--liniya); }
+.priglasheniya li { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--liniya); }
+.priglasheniya b { display: block; font-size: 20px; line-height: 1.3; }
+.priglasheniya span { color: var(--ser); }
+.priglasheniya .kn { min-width: 128px; }
+.chestno { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.chestno p { color: var(--ser); font-size: 14px; }
+
+/* Загрузка файла */
+.start { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; margin-top: 24px; align-items: start; }
+.zagr { padding: 32px; border: 2px dashed #a9a9b0; border-radius: 4px; background: var(--list); }
+.zagr.nad { border-color: var(--zel-t); background: #eef7ed; }
+.kuda { margin-top: 24px; font-size: 21px; font-weight: 700; line-height: 1.3; }
+.zagr .melko { margin-top: 6px; }
+.zagr .knopki { margin-top: 20px; }
+.listik { border-collapse: collapse; background: #fff; font-size: 13px; width: 100%; max-width: 520px; }
+.listik th, .listik td { padding: 7px 12px; border: 1px solid #cfcfd5; text-align: left; font-weight: 500; }
+.listik th { background: #e6e6e9; color: var(--ser); text-align: center; font-size: 12px; }
+.listik th:first-child { width: 36px; }
+.beda { margin-top: 16px; padding: 12px 14px; background: var(--yant); color: var(--yant-t); font-weight: 600; font-size: 14px; }
+.zagr .beda { border: 1px solid var(--yant-k); }
+.proshlye li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--liniya); }
+.proshlye li span { display: block; color: var(--ser); font-size: 14px; }
+.proshlye .melko { padding-top: 14px; border-top: 1px solid var(--liniya); }
+
+/* Проверка заказа */
+.zagolovok { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.proverka { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 32px; margin-top: 24px; align-items: start; }
+.panelka { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; min-height: 44px; }
+.filtr { display: inline-flex; border: 1px solid #a9a9b0; border-radius: 3px; overflow: hidden; }
+.filtr button { min-height: 42px; padding: 8px 16px; border: 0; background: #fff; color: var(--chern); font: 600 13px/1.2 Montserrat, Arial, sans-serif; cursor: pointer; }
+.filtr button + button { border-left: 1px solid #a9a9b0; }
+.filtr button[aria-pressed="true"] { background: var(--chern); color: #fff; }
+.filtr button:focus-visible { outline-offset: -4px; outline-color: #7db2ff; }
+
+.zakaz { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.35; }
+.zakaz thead th { padding: 9px 12px; background: #e6e6e9; color: var(--ser); font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+.zakaz td, .zakaz tbody th { padding: 10px 12px; vertical-align: middle; text-align: left; font-weight: 500; }
+.zakaz tbody { border-bottom: 1px solid var(--liniya); }
+.zakaz .nom { width: 64px; background: #ececef; color: var(--ser); text-align: center; border-right: 1px solid #cfcfd5; font-weight: 600; }
+.zakaz .art { white-space: nowrap; font-weight: 600; }
+.zakaz .nazv { min-width: 190px; }
+.zakaz small { display: block; margin-top: 3px; color: var(--ser); font-size: 12px; font-weight: 500; }
+.zakaz .cena, .zakaz .sum, .zakaz .ost { white-space: nowrap; text-align: right; }
+.zakaz thead th:nth-child(n+5) { text-align: right; }
+.zakaz .sum { font-weight: 700; }
+.zakaz .kol input { width: 74px; min-height: 40px; padding: 6px 10px; border: 1px solid #a9a9b0; border-radius: 3px; background: #fff; color: inherit; font: inherit; font-weight: 600; text-align: right; }
+.zakaz .kol input:hover { border-color: var(--chern); }
+.zakaz .kol input[aria-invalid="true"] { border: 2px solid var(--yant-t); }
+.oshibka { background: var(--yant); }
+.oshibka .nom { background: var(--yant-k); color: #3b2500; border-right-color: #d3962a; }
+.oshibka .pochinit td:first-child { background: var(--yant-k); border-right: 1px solid #d3962a; }
+.ispravlena .nom { background: #d6ecd4; color: #1f5521; border-right-color: #b0d6ad; }
+.pochinit td { padding-top: 0; }
+.pochinit p { margin-bottom: 10px; color: var(--yant-t); font-weight: 600; }
+.ubrana .art, .ubrana .nazv { color: #75757c; text-decoration: line-through; }
+.ubrana .nazv small { display: inline-block; text-decoration: none; }
+.ubrana td { color: #75757c; }
+.poisk input { width: 250px; max-width: 100%; min-height: 40px; padding: 6px 12px; border: 1px solid #8b8b92; border-radius: 3px; background: #fff; font: inherit; }
+.poisk input[aria-invalid="true"] { border: 2px solid var(--krasn); }
+
+.itog { position: sticky; top: 24px; padding: 22px; background: var(--list); border-top: 5px solid var(--zel); }
+.podpis { font-size: 13px; color: var(--ser); font-weight: 600; }
+.summa { font-size: 32px; line-height: 1.2; font-weight: 700; margin: 4px 0; white-space: nowrap; }
+.itog dl { margin: 16px 0; border-top: 1px solid #cfcfd5; }
+.itog dl div { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #cfcfd5; }
+.itog dt { color: var(--ser); }
+.itog dd { margin: 0; font-weight: 700; }
+.itog .kn { width: 100%; margin-top: 10px; }
+.sostoyanie { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ploho { color: var(--yant-t); }
+.horosho { color: var(--zel-t); }
+.itog hr { margin: 22px 0 12px; border: 0; border-top: 1px solid #cfcfd5; }
+.schet { margin: 8px 0 6px; font-size: 16px; }
+.itog .kn + .melko { margin-top: 10px; }
+
+/* Заказ отправлен */
+.gotovo { display: grid; grid-template-columns: minmax(0, 1fr) 292px; gap: 32px; margin-top: 24px; align-items: start; }
+.kartochka { border: 1px solid #bdbdc4; border-radius: 4px; padding: 24px; }
+.etapy { display: flex; gap: 3px; margin-bottom: 24px; }
+.etapy li { flex: 1; padding: 9px 10px; background: #e6e6e9; color: var(--ser); font-size: 13px; font-weight: 600; text-align: center; }
+.etapy li[aria-current] { background: var(--zel-t); color: #fff; }
+.polya { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 18px 0 22px; }
+.polya div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--liniya); }
+.polya dt { color: var(--ser); }
+.polya dd { margin: 0; font-weight: 600; text-align: right; }
+.sostav { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 10px; }
+.sostav th { padding: 8px 0; text-align: left; font-size: 12px; color: var(--ser); border-bottom: 1px solid #bdbdc4; }
+.sostav td { padding: 8px 0; border-bottom: 1px solid var(--liniya); vertical-align: top; }
+.sostav th:nth-child(n+2), .sostav td:nth-child(n+2) { text-align: right; white-space: nowrap; padding-left: 16px; }
+details { margin-top: 20px; }
+summary { padding: 10px 0; color: var(--zel-t); font-weight: 600; font-size: 14px; cursor: pointer; }
+pre { margin: 8px 0 0; padding: 16px; max-height: 340px; overflow: auto; background: var(--list); font: 13px/1.5 Consolas, "Courier New", monospace; }
+
+@media (max-width: 1080px) {
+  .start { grid-template-columns: 1fr; gap: 36px; }
+  .proverka, .gotovo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .proverka .itog { position: sticky; top: auto; bottom: 0; z-index: 2; display: grid; grid-template-columns: 1fr auto auto; gap: 2px 14px; align-items: center; padding: 12px 24px; margin-inline: -24px; box-shadow: 0 -1px 0 #bdbdc4; }
+  .proverka .itog .podpis, .proverka .itog dl, .proverka .itog .melko { display: none; }
+  .proverka .itog .summa { font-size: 22px; margin: 0; }
+  .proverka .itog .sostoyanie { grid-row: 2; grid-column: 1; font-size: 13px; }
+  .proverka .itog .kn { width: auto; margin: 0; grid-row: 1 / 3; }
+  .proverka .itog .krasn { grid-column: 3; }
+}
+@media (max-width: 760px) {
+  .ne-tel { display: none; }
+  main { padding-block: 24px 48px; }
+  .vnutri { padding-inline: 16px; }
+  h1 { font-size: 25px; }
+  .pometka { padding: 8px 16px; font-size: 12px; text-align: left; }
+  .shapka .vnutri { flex-wrap: wrap; gap: 4px 16px; padding-block: 12px; min-height: 0; }
+  .shapka img { width: 128px; }
+  .razdel { padding-left: 16px; font-size: 14px; }
+  .kto { flex-basis: 100%; margin: 0; justify-content: space-between; font-size: 13px; }
+  .priglasheniya li { align-items: stretch; flex-direction: column; gap: 14px; }
+  .chestno { grid-template-columns: 1fr; gap: 22px; }
+  .zagr { padding: 18px 16px; }
+  .listik th, .listik td { padding: 6px 8px; }
+  .listik { font-size: 12px; }
+  .kuda { font-size: 19px; margin-top: 18px; }
+  .zagr .kn { width: 100%; }
+  .zagolovok { display: block; }
+
+  .tolko-tel { display: inline; color: var(--ser); font-weight: 500; }
+  .zakaz, .zakaz tbody { display: block; }
+  .zakaz thead { display: none; }
+  .zakaz tbody { border: 1px solid #cfcfd5; border-left: 6px solid #cfcfd5; margin-bottom: 10px; padding: 10px 12px 12px; }
+  .zakaz tbody.oshibka { border-color: var(--yant-k); }
+  .zakaz tbody.ispravlena { border-left-color: var(--zel); }
+  .zakaz tr { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; }
+  .zakaz td, .zakaz tbody th { padding: 0; }
+  .zakaz .nom, .oshibka .nom, .ispravlena .nom { width: auto; background: none; border: 0; text-align: left; font-size: 13px; color: var(--ser); }
+  .zakaz .art { font-size: 13px; }
+  .zakaz .sum { grid-column: 3; grid-row: 1; }
+  .zakaz .nazv { grid-column: 1 / -1; min-width: 0; font-size: 15px; }
+  .zakaz .kol { grid-column: 1; }
+  .zakaz .ost { grid-column: 2; font-size: 13px; text-align: left; }
+  .zakaz .cena { grid-column: 3; font-size: 13px; }
+  .zakaz .kol input { min-height: 44px; }
+  .zakaz .pochinit { display: block; margin-top: 10px; }
+  .zakaz .pochinit td:first-child { display: none; }
+  .zakaz .pochinit td { display: block; }
+  .kn.mal, .ssylka, .filtr button, .poisk input, summary { min-height: 44px; }
+  summary { padding-block: 12px; }
+  .poisk, .poisk input { width: 100%; }
+  .proverka .itog { grid-template-columns: 1fr auto; margin-inline: -16px; padding: 10px 16px; }
+  .proverka .itog .krasn { grid-column: 2; grid-row: 1 / 3; }
+  .proverka .itog [data-d="pdf"] { display: none; }
+  .proverka .itog:has(.horosho) [data-d="pdf"] { display: inline-flex; grid-column: 1 / -1; grid-row: 3; margin-top: 8px; }
+  .proverka .itog .sostoyanie { font-size: 12px; }
+  .kartochka { padding: 16px; }
+  .etapy { flex-wrap: wrap; }
+  .etapy li { flex: 1 1 45%; }
+  .polya { grid-template-columns: 1fr; }
+  .summa { font-size: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kn, .zagr { transition: background-color .15s, border-color .15s; }
+  .ispravlena .nom { animation: gotovo .5s ease-out; }
+  @keyframes gotovo { from { background: var(--zel); } }
+}

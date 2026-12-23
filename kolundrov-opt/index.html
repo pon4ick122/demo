@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Оптовый кабинет KOLUNDROV: пример</title>
+<meta name="description" content="Пример кабинета оптовика: заказ из Excel, проверка строк, цены по договору, КП в PDF.">
+<link rel="icon" href="znachok.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Montserrat-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="pometka">Пример для KOLUNDROV, не официальный сайт. Товары и розничные цены с kolundrov.ru, остатки, скидки и покупатели придуманы.</p>
+<header class="shapka">
+  <div class="vnutri">
+    <img src="logo.webp" alt="KOLUNDROV" width="164" height="44">
+    <span class="razdel">Оптовый кабинет</span>
+    <div class="kto" id="kto" hidden></div>
+  </div>
+</header>
+<main id="ekran" class="vnutri" tabindex="-1"></main>
+<p class="skryto" id="golos" aria-live="polite"></p>
+<label class="skryto" for="fajl">Файл заказа</label>
+<input class="skryto" type="file" id="fajl" accept=".xlsx" tabindex="-1">
+<noscript><p class="vnutri">Кабинету нужен JavaScript. Включите его в браузере и обновите страницу.</p></noscript>
+<script src="dannye.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
