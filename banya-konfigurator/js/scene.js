@@ -416,7 +416,8 @@
       var ridgeTop;
       if (gable) {
         slab(roofX0, roofX1, eave, yb(eave), 0, yb(0), TH, roofMats, 'roof');
-        slab(roofX0, roofX1, -eave, yb(-eave), 0, yb(0), TH, roofMats, 'roof');
+        /* дальний скат идёт в обратную сторону, поэтому сверху у него грань −Z: кровля и подшивка меняются местами */
+        slab(roofX0, roofX1, -eave, yb(-eave), 0, yb(0), TH, [mBoard, mBoard, mBoard, mBoard, mBoardV, mRoof], 'roof');
         ridgeTop = yb(0) + TH / Math.cos(A);
         var rcg = new THREE.BoxGeometry(roofX1 - roofX0 + .04, .2, .2); scaleUV(rcg, roofX1 - roofX0, .2);
         var rc = add(new THREE.Mesh(rcg, mRoof), 'roof');
