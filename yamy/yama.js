@@ -1,5 +1,6 @@
 // Смотровые ямы: выбор длины, чертёж в масштабе, цены трёх производителей.
 // Цены живут в таблице на странице (data-p, data-o, data-w, data-i), скрипт читает их оттуда.
+// Рядом лежит ceny.csv: если хозяин поправил цену в Excel, страница возьмёт новую из файла.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const NB = '\u00a0', rub = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, NB);
@@ -8,13 +9,28 @@
 
   // ---------- данные из таблицы ----------
   const DATA = {};
-  $$('#tab tbody tr').forEach(tr => {
+  const prochti = () => $$('#tab tbody tr').forEach(tr => {
     const o = DATA[tr.dataset.l] = {};
     $$('td[data-p]', tr).forEach(td => {
       const d = td.dataset;
       o[d.m] = { p: +d.p, o: +d.o, w: d.w, i: +d.i, ot: d.ot === '1' };
     });
   });
+  prochti();
+  // файл цен: Excel сохраняет CSV то в UTF-8, то в windows-1251, понимаем оба
+  const izFajla = async () => {
+    if (!/^http/.test(location.protocol)) return;
+    const r = await fetch('ceny.csv', { cache: 'no-cache' }); if (!r.ok) return;
+    const b = await r.arrayBuffer(); let t = new TextDecoder('utf-8').decode(b); if (t.includes('\ufffd')) t = new TextDecoder('windows-1251').decode(b);
+    const chislo = s => +String(s || '').replace(/[^\d]/g, '') || 0, kto = Object.fromEntries(Object.entries(IMYA).map(([k, v]) => [v, k])); let n = 0;
+    t.split(/\r?\n/).slice(1).forEach(s => {
+      const [marka, l, p, o, w, i, ot] = s.split(/[;\t]/).map(x => x.trim()), m = kto[(marka || '').toUpperCase()];
+      const td = m && $(`#tab tr[data-l="${chislo(l)}"] td[data-m="${m}"]`); if (!td || !chislo(p)) return;
+      const d = td.dataset, novoe = { p: chislo(p), o: chislo(o), w: w || '', i: chislo(i), ot: ot === '1' ? '1' : '0' };
+      if (Object.keys(novoe).some(k => String(novoe[k]) !== (d[k] ?? ''))) { Object.assign(d, novoe); td.textContent = rub(novoe.p); td.className = ''; n++; }
+    });
+    if (n) { prochti(); ceny(); }
+  };
 
   const S = { l: 5000, m: 'titan', hochu: 'titan', mont: false }; // hochu: кого выбрал человек, m: у кого эта длина есть
 
@@ -147,7 +163,7 @@
       if (!d) { c.innerHTML = '<small>По чертежу</small>'; b.textContent = `Готовой ${metry(S.l)} нет, сделают под вас`; kn.textContent = 'Узнать цену'; return; }
       kn.textContent = `Заказать ${IMYA[m]} ${metry(S.l)}`;
       if (S.mont && d.i) { c.textContent = summa(d); b.textContent = `яма ${rub(d.p)} + монтаж ${d.ot ? 'от' + NB : ''}${rub(d.i)}`; }
-      else { c.textContent = rub(d.p) + NB + '₽'; b.innerHTML = S.mont ? 'монтаж посчитаем отдельно' : `<s>${rub(d.o)}${NB}₽</s> скидка 10%`; }
+      else { c.textContent = rub(d.p) + NB + '₽'; b.innerHTML = S.mont ? 'монтаж посчитаем отдельно' : (d.o > d.p ? `<s>${rub(d.o)}${NB}₽</s> скидка ${Math.round((1 - d.p / d.o) * 100)}%` : ''); }
     });
     $$('#tab tbody tr').forEach(tr => tr.classList.toggle('on', +tr.dataset.l === S.l));
     const d = DATA[S.l][S.m];
@@ -171,6 +187,14 @@
     if (e.target.closest('.kn')) $('#zayavka').scrollIntoView();
   }));
   $$('#tab tbody button').forEach(b => b.addEventListener('click', () => { postav(b.closest('tr').dataset.l); $('#vybor').scrollIntoView(); }));
+
+  $('#ugl').addEventListener('click', () => { $('#itog').innerHTML = `<b>ТИТАН угловая, длина 3${NB}м</b>Яма 129${NB}500${NB}₽, без монтажа`; $('#zayavka').scrollIntoView(); });
+  // видео грузится только по нажатию, до этого Rutube о посетителе не знает
+  const kino = $('#kino');
+  $$('.vidy button').forEach(b => b.addEventListener('click', () => { $('div', kino).innerHTML = `<iframe src="https://rutube.ru/play/embed/${b.dataset.r}/?autoStart=true" allow="autoplay; fullscreen" allowfullscreen title="${b.firstElementChild.textContent}"></iframe>`; kino.showModal(); }));
+  $('button', kino).addEventListener('click', () => kino.close());
+  kino.addEventListener('click', e => { if (e.target === kino) kino.close(); });
+  kino.addEventListener('close', () => { $('div', kino).innerHTML = ''; });
 
   $('#forma').addEventListener('submit', e => {
     e.preventDefault();
@@ -208,4 +232,5 @@
   S.mont = $('#mont').checked;
   ceny(); kVidu(true);
   new ResizeObserver(risuy).observe(svg);
+  izFajla().catch(() => {});      // нет файла или сети: остаются цены из страницы
 })();
