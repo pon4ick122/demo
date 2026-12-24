@@ -81,15 +81,16 @@
   const garazh = `<path class="stena" d="M-345,0V-262H-362V-282H362V-262H345V0H320V-262H-320V0Z"/>`;
 
   // ---------- какой вид нужен для длины ----------
-  const vid = l => l <= 5000 ? { w: 740, up: 292, dn: 236, m: 'legk', t: 'Гараж 6,4 м, машина 4,4 м' }
-    : l <= 8000 ? { w: 1010, up: 352, dn: 252, m: 'g8', t: 'Грузовик 8 м' }
-    : l <= 10000 ? { w: 1200, up: 352, dn: 262, m: 'g10', t: 'Грузовик 10 м' }
-    : { w: 1860, up: 420, dn: 300, m: 'fura', t: 'Автопоезд 16,5 м' };
+  const vid = l => l <= 5000 ? { w: 740, up: 292, dn: 248, m: 'legk', t: 'Гараж 6,4 м, машина 4,4 м' }
+    : l <= 8000 ? { w: 1010, up: 352, dn: 264, m: 'g8', t: 'Грузовик 8 м' }
+    : l <= 10000 ? { w: 1200, up: 352, dn: 274, m: 'g10', t: 'Грузовик 10 м' }
+    : { w: 1860, up: 420, dn: 312, m: 'fura', t: 'Автопоезд 16,5 м' };
 
   const svg = $('#ch');
   svg.innerHTML = `
    <defs>
     <pattern id="grunt" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#f7f4ef"/><path d="M0,0V9" stroke="#d3cabd" stroke-width="1.4"/></pattern>
+    <pattern id="pesok" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f3c94f"/><g fill="#b98a14"><circle cx="3" cy="4" r="1"/><circle cx="10" cy="2" r=".8"/><circle cx="7" cy="9" r="1"/><circle cx="12" cy="12" r=".8"/><circle cx="2" cy="12" r=".7"/></g></pattern>
     <pattern id="beton" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#e3e6e9"/><path d="M4,5l3,5h-6zM15,14l3,4h-5z" fill="none" stroke="#9aa2aa" stroke-width=".9"/><g fill="#9aa2aa"><circle cx="14" cy="5" r=".9"/><circle cx="6" cy="17" r=".9"/><circle cx="19" cy="8" r=".8"/></g></pattern>
    </defs>
    <g id="fon"></g>
@@ -105,20 +106,22 @@
     const W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
     const k = Math.min(W / now.w, H / (now.up + now.dn)), cx = W / 2;
     const gy = H - now.dn * k - Math.max(0, (H - (now.up + now.dn) * k)) * .45;
-    const L = now.L, x0 = cx - L / 2 * k, x1 = cx + L / 2 * k, gl = 150 * k, r = n => n.toFixed(1);
+    const L = now.L, x0 = cx - L / 2 * k, x1 = cx + L / 2 * k, gl = 160 * k, st = 10 * k, r = n => n.toFixed(1);
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const pol = 14 * k, b = 15 * k, bor = 10 * k;
     $('#fon').innerHTML = `
      <rect x="0" y="${r(gy)}" width="${W}" height="${r(H - gy)}" fill="url(#grunt)"/>
-     <path d="M${r(x0 - bor - b)},${r(gy)}H${r(x1 + bor + b)}V${r(gy + gl + b)}H${r(x0 - bor - b)}Z" fill="url(#beton)" stroke="#aab1b8" stroke-width="1"/>
+     <path d="M${r(x0 - bor - b)},${r(gy)}H${r(x1 + bor + b)}V${r(gy + gl)}H${r(x0 - bor - b)}Z" fill="url(#beton)" stroke="#aab1b8" stroke-width="1"/>
+     <rect x="${r(x0 - bor - b)}" y="${r(gy + gl)}" width="${r(L * k + 2 * (bor + b))}" height="${r(b)}" fill="url(#pesok)" stroke="#b98a14" stroke-width="1"/>
      <rect x="0" y="${r(gy)}" width="${r(x0 - bor)}" height="${r(pol)}" fill="#c3c9cf"/><rect x="${r(x1 + bor)}" y="${r(gy)}" width="${r(W - x1 - bor)}" height="${r(pol)}" fill="#c3c9cf"/>
      <path d="M0,${r(gy)}H${r(x0 - bor)}M${r(x1 + bor)},${r(gy)}H${W}" stroke="#1b2025" stroke-width="1.6"/>`;
     // яма: корпус, рёбра, арматура у ГУДПИТ
     const n = Math.max(2, Math.round(L / 50)); let reb = '', arm = '';
-    for (let i = 1; i < n; i++) { const x = r(x0 + (x1 - x0) * i / n); reb += `M${x},${r(gy + 3)}V${r(gy + gl)}`; }
+    for (let i = 1; i < n; i++) { const x = r(x0 + (x1 - x0) * i / n); reb += `M${x},${r(gy + 3)}V${r(gy + gl - st)}`; }
     if (S.m === 'gudpit') for (let i = 1; i < 5; i++) { const y = r(gy + gl * i / 5); arm += `M${r(x0 - bor)},${y}H${r(x1 + bor)}`; }
     $('#yama').innerHTML = `
      <rect x="${r(x0 - bor)}" y="${r(gy)}" width="${r(L * k + 2 * bor)}" height="${r(gl)}" fill="#fff" stroke="#f56900" stroke-width="1.2"/>
+     <rect x="${r(x0)}" y="${r(gy + gl - st)}" width="${r(L * k)}" height="${r(st)}" fill="url(#beton)" stroke="#aab1b8" stroke-width="1"/>
      <path d="${reb}" stroke="#f56900" stroke-width="1.2" opacity=".5"/>${arm ? `<path d="${arm}" stroke="#1b2025" stroke-width="1.4" stroke-dasharray="7 3" opacity=".6"/>` : ''}
      <path d="M${r(x0 - bor - 5)},${r(gy)}H${r(x1 + bor + 5)}M${r(x0)},${r(gy)}V${r(gy + gl)}H${r(x1)}V${r(gy)}" fill="none" stroke="#f56900" stroke-width="${k < .3 ? 3 : 4.5}"/>`;
     for (const id of ['#mir', '#mir2']) $(id).setAttribute('transform', `translate(${r(cx)},${r(gy)}) scale(${k.toFixed(4)})`);
@@ -148,7 +151,7 @@
       risuy(); if (q < 1) raf = requestAnimationFrame(shag);
     };
     T ? raf = requestAnimationFrame(shag) : shag(0);
-    $('#pod').textContent = 'Всё в одном масштабе. ' + v.t;
+    $('#pod').textContent = 'Длина ямы и машина в одном масштабе. ' + v.t + '. Колёса стоят на полу по бокам ямы';
     svg.setAttribute('aria-label', `Чертёж в масштабе: яма длиной ${metry(S.l)}, глубиной 1,5 метра. ${v.t}`);
   }
 
@@ -180,7 +183,7 @@
   }
 
   // ---------- события ----------
-  $$('.dl input').forEach(i => i.addEventListener('change', () => postav(i.value)));
+  $$('.dl input').forEach(i => i.addEventListener('change', () => { $('.dl').classList.add('vybrali'); postav(i.value); }));
   $('#mont').addEventListener('change', e => { S.mont = e.target.checked; ceny(); });
   $$('#tri article').forEach(a => a.addEventListener('click', e => {
     postav(0, a.dataset.m);
@@ -189,6 +192,23 @@
   $$('#tab tbody button').forEach(b => b.addEventListener('click', () => { postav(b.closest('tr').dataset.l); $('#vybor').scrollIntoView(); }));
 
   $('#ugl').addEventListener('click', () => { $('#itog').innerHTML = `<b>ТИТАН угловая, длина 3${NB}м</b>Яма 129${NB}500${NB}₽, без монтажа`; $('#zayavka').scrollIntoView(); });
+  // угловая и Люкс считаются той же формой, только с названием
+  let tip = '';
+  $$('[data-svoi]').forEach(b => b.addEventListener('click', () => {
+    tip = b.dataset.svoi; $('#svoi-h').textContent = tip + ': расчёт под свои размеры';
+    $('#svoi').scrollIntoView({ block: 'center' }); $('#svoi').dl.focus({ preventScroll: true });
+  }));
+  // свои размеры: переносим их в заявку внизу
+  $('#svoi').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, n = ['dl', 'sh', 'vy'].map(k => +f[k].value.replace(/\D/g, '')), o = $('#svoi-o');
+    const malo = n.findIndex(x => !x), sm = n.findIndex(x => x && x < 400);
+    ['dl', 'sh', 'vy'].forEach((k, i) => f[k].setAttribute('aria-invalid', !n[i] || n[i] < 400));
+    if (malo > -1 || sm > -1) { o.textContent = malo > -1 ? 'Впишите длину, ширину и высоту' : 'Размеры нужны в миллиметрах: 4,5 метра это 4500'; f[['dl', 'sh', 'vy'][malo > -1 ? malo : sm]].focus(); return; }
+    o.textContent = '';
+    $('#itog').innerHTML = `<b>${tip || 'Свой размер'}: ${n.map(rub).join(' × ')}${NB}мм</b>Длина × ширина × высота, цену посчитаем`;
+    $('#zayavka').scrollIntoView(); $('#forma').tel.focus({ preventScroll: true });
+  });
   // видео грузится только по нажатию, до этого Rutube о посетителе не знает
   const kino = $('#kino');
   $$('.vidy button').forEach(b => b.addEventListener('click', () => { $('div', kino).innerHTML = `<iframe src="https://rutube.ru/play/embed/${b.dataset.r}/?autoStart=true" allow="autoplay; fullscreen" allowfullscreen title="${b.firstElementChild.textContent}"></iframe>`; kino.showModal(); }));
@@ -207,23 +227,28 @@
 
   // ---------- поперечный разрез ----------
   (() => {
-    const s = 2, X = 215, Y = 74, w = 80 * s, h = 150 * s, b = 15 * s, t = (x, y, txt, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" class="pt">${txt}</text>`;
-    const q = 10 * s;
+    const s = 2, X = 205, Y = 74, w = 90 * s, h = 150 * s, b = 15 * s, t = (x, y, txt, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" class="pt">${txt}</text>`;
+    // на телефоне подписи короче, чтобы не резались
+    const k = (x, y, dl, kr) => `<g class="shir">${t(x, y, dl)}</g><g class="uzk">${t(x, y, kr)}</g>`;
+    const q = 10 * s, NY = Y + 44, NH = 32; // ниша
     $('#pop').innerHTML = `
      <rect x="0" y="${Y}" width="780" height="${440 - Y}" fill="url(#grunt)"/>
-     <path d="M${X - q - b},${Y}H${X + w + q + b}V${Y + h + b}H${X - q - b}Z" fill="url(#beton)" stroke="#aab1b8"/>
+     <path d="M${X - q - b},${Y}H${X + w + q + b}V${Y + h}H${X - q - b}Z" fill="url(#beton)" stroke="#aab1b8"/>
+     <rect x="${X - q - b}" y="${Y + h}" width="${w + 2 * (q + b)}" height="${b * .8}" fill="url(#pesok)" stroke="#b98a14" stroke-width="1"/>
      <rect x="0" y="${Y}" width="${X - q}" height="20" fill="#c3c9cf"/><rect x="${X + w + q}" y="${Y}" width="${780 - X - w - q}" height="20" fill="#c3c9cf"/>
      <path d="M0,${Y}H${X - q}M${X + w + q},${Y}H780" stroke="#1b2025" stroke-width="1.6"/>
      <rect x="${X - q}" y="${Y}" width="${w + 2 * q}" height="${h}" fill="#fff" stroke="#f56900" stroke-width="1.2"/>
-     <path d="M${X - q - 6},${Y}H${X}V${Y + h}H${X + w}V${Y}H${X + w + q + 6}" fill="none" stroke="#f56900" stroke-width="5"/>
-     <path d="${[1, 2, 3, 4].map(i => `M${X - q / 2 - 3},${Y + h * i / 5}h6M${X + w + q / 2 - 3},${Y + h * i / 5}h6`).join('')}" stroke="#1b2025" stroke-width="6"/>
+     <rect x="${X}" y="${Y + h - 26}" width="${w}" height="26" fill="url(#beton)" stroke="#aab1b8"/>
+     <rect x="${X - q - 1}" y="${NY}" width="${q + 4}" height="${NH}" fill="#fff"/>
+     <path d="M${X - q - 6},${Y}H${X}V${NY}H${X - q - 2}V${NY + NH}H${X}V${Y + h}H${X + w}V${Y}H${X + w + q + 6}" fill="none" stroke="#f56900" stroke-width="5" stroke-linejoin="round"/>
+     <path d="${[1, 2, 3, 4].map(i => (i > 1 ? `M${X - q / 2 - 3},${Y + h * i / 5}h6` : '') + `M${X + w + q / 2 - 3},${Y + h * i / 5}h6`).join('')}" stroke="#1b2025" stroke-width="6"/>
      <path class="rl" d="M${X},${Y - 6}V${Y - 34}M${X + w},${Y - 6}V${Y - 34}M${X},${Y - 27}H${X + w}M${X - 5},${Y - 22}l10,-10M${X + w - 5},${Y - 22}l10,-10"/>
      <path class="rl" d="M${X + w - 26},${Y}V${Y + h}M${X + w - 31},${Y + 5}l10,-10M${X + w - 31},${Y + h + 5}l10,-10"/>
-     <text x="${X + w / 2}" y="${Y - 38}" text-anchor="middle" class="rt" font-size="20">800 мм</text>
+     <text x="${X + w / 2}" y="${Y - 38}" text-anchor="middle" class="rt" font-size="20">900 мм</text>
      <text transform="translate(${X + w - 34},${Y + h / 2}) rotate(-90)" text-anchor="middle" class="rt" font-size="20">1${NB}500 мм</text>
-     <path class="vyn" d="M${X + w + q + b - 14},150H470M${X + w + q / 2},218H470M${X + w + q + b + 20},286H470M540,${Y + 8}V${Y - 22}"/>
-     ${t(478, 156, 'Бетон вокруг ямы')}${t(478, 224, 'Арматура в рёбрах')}${t(478, 292, 'Грунт')}${t(540, Y - 32, 'Пол гаража', 'middle')}`;
-    const uzko = matchMedia('(max-width:760px)'), okno = () => $('#pop').setAttribute('viewBox', uzko.matches ? '130 8 612 432' : '0 0 660 440');
+     <path class="vyn" d="M${X + w + q + b - 14},150H470M${X + w + q / 2},218H470M${X + w + q + b + 12},286H470M540,${Y + 8}V${Y - 22}M${X + w - 60},${Y + h - 13}L470,344M${X + w + q + b - 10},${Y + h + b * .4}L470,396M${X - q - 2},${NY + NH / 2}H142"/>
+     ${k(478, 156, 'Бетон вокруг ямы', 'Бетон')}${k(478, 224, 'Арматура в рёбрах', 'Арматура')}${t(478, 292, 'Грунт')}${k(478, 350, 'Бетонная стяжка 10 см', 'Стяжка 10 см')}${k(478, 402, 'Песчаная подушка', 'Песок')}<g class="shir">${t(136, NY + NH / 2 - 4, 'Ниша для', 'end')}${t(136, NY + NH / 2 + 17, 'инструментов', 'end')}</g><g class="uzk">${t(134, NY + NH / 2 + 8, 'Ниша', 'end')}</g>${t(540, Y - 32, 'Пол гаража', 'middle')}`;
+    const uzko = matchMedia('(max-width:760px)'), okno = () => $('#pop').setAttribute('viewBox', uzko.matches ? '58 8 592 432' : '0 0 660 440');
     okno(); uzko.addEventListener('change', okno);
   })();
 
