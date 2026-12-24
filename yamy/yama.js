@@ -248,7 +248,7 @@
      <text transform="translate(${X + w - 34},${Y + h / 2}) rotate(-90)" text-anchor="middle" class="rt" font-size="20">1${NB}500 мм</text>
      <path class="vyn" d="M${X + w + q + b - 14},150H470M${X + w + q / 2},218H470M${X + w + q + b + 12},286H470M540,${Y + 8}V${Y - 22}M${X + w - 60},${Y + h - 13}L470,344M${X + w + q + b - 10},${Y + h + b * .4}L470,396M${X - q - 2},${NY + NH / 2}H142"/>
      ${k(478, 156, 'Бетон вокруг ямы', 'Бетон')}${k(478, 224, 'Арматура в рёбрах', 'Арматура')}${t(478, 292, 'Грунт')}${k(478, 350, 'Бетонная стяжка 10 см', 'Стяжка 10 см')}${k(478, 402, 'Песчаная подушка', 'Песок')}<g class="shir">${t(136, NY + NH / 2 - 4, 'Ниша для', 'end')}${t(136, NY + NH / 2 + 17, 'инструментов', 'end')}</g><g class="uzk">${t(134, NY + NH / 2 + 8, 'Ниша', 'end')}</g>${t(540, Y - 32, 'Пол гаража', 'middle')}`;
-    const uzko = matchMedia('(max-width:760px)'), okno = () => $('#pop').setAttribute('viewBox', uzko.matches ? '58 8 592 432' : '0 0 660 440');
+    const uzko = matchMedia('(max-width:760px)'), okno = () => $('#pop').setAttribute('viewBox', uzko.matches ? '58 8 600 432' : '0 0 684 440');
     okno(); uzko.addEventListener('change', okno);
   })();
 
